@@ -45,7 +45,22 @@ export const portfolioContent = {
       casesLabel: "Dokumentierte Use Cases",
       walkthrough: "Case Study öffnen",
       repository: "Repository",
-      platform: { title: "Room 00 · Aufbau des Purple-Team-Labors", summary: "Der dokumentierte Aufbau einer isolierten Security-Laborumgebung mit Active Directory, Linux-Multifunktionsserver, Kali-Angriffsplattform und zentralem Wazuh-Monitoring.", tags: ["Room 00", "Active Directory", "Wazuh", "Kali Linux", "VMware", "RedTeamLab"], state: "Aktiver Aufbau", target: "#case-siem-implementation" },
+      
+platform: {
+  title: "Room 00 · Aufbau des Purple-Team-Labors",
+  summary: "Aufbau einer isolierten Active-Directory-Laborumgebung mit wiederherstellbarer VMware-Baseline, zwei Domänen-Clients, Kali-Angriffsplattform und zentralem Wazuh-Monitoring.",
+  tags: [
+    "Room 00",
+    "Active Directory",
+    "Wazuh",
+    "Kali Linux",
+    "VMware",
+    "RedTeamLab"
+  ],
+  state: "Aufbau bestätigt",
+  target: "#case-siem-implementation"
+},
+
       cases: [
         { id: "ad-lateral-movement", title: "Active Directory Lateral Movement", summary: "Lateral-Movement-Techniken in einer Active-Directory-Umgebung mit Wazuh und Windows-Ereignisprotokollen erkennen und einordnen.", tags: ["Wazuh", "Active Directory", "Event ID 4624", "Event ID 4688", "Event ID 4769"], state: "Abgeschlossen", date: "Januar 2026" },
         { id: "network-discovery", title: "Network Discovery Monitoring", summary: "Netzwerkerkundung, Port-Scans und Service-Enumeration als beobachtbares Verhalten modellieren und mit Detection-Logik verknüpfen.", tags: ["Kali Linux", "Wazuh", "Wireshark", "Network Monitoring"], state: "Dokumentiert", date: "Dezember 2025" },
@@ -75,7 +90,41 @@ export const portfolioContent = {
       ],
     },
     caseStudies: [
-      { id: "siem-implementation", kind: "Room 00 · Laboraufbau", title: "Room 00 · Aufbau des Purple-Team-Labors", lead: "Room 00 dokumentiert den Aufbau der isolierten Security-Laborumgebung: von der Netzwerkverbindung über die Zielsysteme bis zur zentralen Wazuh-Monitoring-Umgebung.", environment: ["VMware Workstation Pro mit VMnet0 im Bridged-Modus", "RedTeamLab-Netz 192.168.42.0/24", "Opferumgebung: DC01, Alice-PC und Bob-PC", "Angreifer-/Security-Testing-System: Kali Linux auf dem Laptop", "Wazuh-Server als zentrale Monitoring-Plattform"], scenarioTitle: "Aufbau", scenario: "Die Umgebung verbindet eine Active-Directory-Zielumgebung, einen Linux-Multifunktionsserver, eine Kali-Angriffsplattform und eine zentrale Wazuh-Monitoring-Umgebung. Room 00 endet mit dem vollständigen Golden-Baseline-Prüfprotokoll.", methodTitle: "Prüfprotokoll", method: "Geprüft werden VMware-Zuordnung, VM-Status, Netzwerk, Konnektivität, DNS, Active Directory, Serverdienste, Wazuh, Zeit-Synchronisation und die Netzwerk-Exposure-Baseline.", findingsTitle: "Abschluss", findings: "Die Golden Baseline bildet den bestätigten Referenzzustand des Labors. Für spätere Purple-Team-Fälle stehen damit nachvollziehbare Systeme, Adressen, Dienste und Telemetriequellen zur Verfügung.", lessons: ["Opfer- und Angreiferseite werden im Labor nachvollziehbar getrennt.", "Die Netzwerk- und Systemprüfung bildet die Grundlage für reproduzierbare Szenarien.", "Wazuh, Sysmon, Windows Event Logs und Linux-Logs liefern die Telemetrie-Basis."], tools: ["VMware Workstation Pro", "VMnet0 · Bridged", "Active Directory", "Kali Linux", "Wazuh", "Debian 13"] },
+      { 
+
+  id: "siem-implementation",
+  kind: "Room 00 · Lab Foundation",
+  title: "Room 00 · Aufbau des Purple-Team-Labors",
+  lead: "Room 00 dokumentiert den Aufbau einer isolierten Active-Directory-Laborumgebung. Die Infrastruktur bildet eine reproduzierbare und wiederherstellbare Grundlage für kontrollierte Angriffssimulationen, Detection-Experimente und SOC-Use-Cases.",
+  environment: [
+    "VMware Workstation Pro · VMnet0 Bridged",
+    "RedTeamLab · 192.168.42.0/24",
+    "DC-01 · 192.168.42.40 · Active Directory",
+    "Alice-PC · 192.168.42.31 · Domänen-Client",
+    "Bob-PC · 192.168.42.30 · Domänen-Client",
+    "Kali Linux · 192.168.42.100 · Angriffsplattform",
+    "Wazuh · 192.168.42.20 · Zentrales Monitoring"
+  ],
+  scenarioTitle: "Aufbau",
+  scenario: "Die Laborumgebung verbindet eine Active-Directory-Zielumgebung mit zwei Domänen-Clients, einer separaten Kali-Angriffsplattform und einem zentralen Wazuh-System. Die fünf Kernsysteme bilden den technischen Ausgangspunkt für die folgenden Purple-Team-Szenarien.",
+  methodTitle: "Infrastrukturprüfung",
+  method: "Die virtuellen Maschinen, ihre Netzwerkzuordnung und die grundlegende Erreichbarkeit wurden mit den üblichen System- und Netzwerkprüfmitteln kontrolliert. Dazu gehören unter anderem IP-Konfiguration, Routing, Konnektivität und DNS-Auflösung.",
+  findingsTitle: "Aufbau bestätigt",
+  findings: "Die Kerninfrastruktur ist eingerichtet und geprüft. VMware-Snapshots mit der Bezeichnung BASELINE-CLEAN-AD-SIEM dienen als definierte Wiederherstellungspunkte. Die Umgebung kann damit als Ausgangsbasis für Use-Case-spezifische Erweiterungen und kontrollierte Tests verwendet werden.",
+  lessons: [
+    "Eine dokumentierte Infrastruktur schafft reproduzierbare Ausgangsbedingungen.",
+    "VMware-Snapshots ermöglichen die Rückkehr zu definierten Systemzuständen.",
+    "Jeder Use Case baut auf einer bekannten Ausgangsbasis auf und kann nach Abschluss zurückgesetzt werden."
+  ],
+  tools: [
+    "VMware Workstation Pro",
+    "Active Directory",
+    "Kali Linux",
+    "Wazuh",
+    "Windows 10"
+  ]
+}
+,
       { id: "ad-lateral-movement", kind: "Blue Team Case Study", title: "Active Directory Lateral Movement Detection", lead: "Lateral-Movement-Techniken in einer Active-Directory-Umgebung mit Wazuh SIEM und Windows-Ereignisprotokollen erkennen und einordnen.", environment: ["Windows Server 2019 als Domain Controller", "3× Windows-10-Clients", "Kali Linux als Angriffssystem", "Wazuh SIEM und Splunk Forwarder"], scenarioTitle: "Szenario", scenario: "Ein kontrollierter Angriffspfad untersucht Pass-the-Hash und Kerberoasting als Techniken zur Privilegienausweitung und lateralen Bewegung.", methodTitle: "Detection-Methode", method: "Windows Security Event ID 4624, 4688 und 4769 korrelieren, um auffällige Netzwerk-Anmeldungen, Prozessstarts und Kerberos-TGS-Anfragen einzuordnen.", findingsTitle: "Evidenz", findings: "Der Use Case verbindet Authentifizierungs-, Prozess- und Kerberos-Telemetrie zu einer belastbaren Triage-Grundlage statt auf ein einzelnes Event zu vertrauen.", lessons: ["Kerberos-TGS-Anfragen auf ungewöhnliche Verschlüsselung und Service-Accounts prüfen.", "Prozesserstellung bekannter Angriffswerkzeuge mit Kontext bewerten.", "Mehrere Event-Typen korrelieren und eine Baseline als Vergleich nutzen."], tools: ["Wazuh", "Windows Event Viewer", "Splunk", "Wireshark", "PowerShell"] },
       { id: "network-discovery", kind: "Detection Engineering Case Study", title: "Network Discovery Monitoring", lead: "Netzwerkerkundung als Verhalten erfassen: Port-Scans, Service-Enumeration und Netzwerkkartierung werden zu prüfbaren Detection-Signalen.", environment: ["Kali Linux für kontrollierte Discovery-Simulationen", "Windows- und Linux-Endpoints", "Wazuh und Netzwerk-Telemetrie", "Wireshark für Paket- und Kontextanalyse"], scenarioTitle: "Szenario", scenario: "Eine kontrollierte Erkundungsphase erzeugt wiederholbare Netzwerkaktivität, die sich von normalem Betrieb abgrenzen lässt.", methodTitle: "Detection-Methode", method: "Zeitliche Häufung, Zielbreite und Port-Muster als Kontext für Netzwerkerkundung prüfen und mit Endpoint- oder Netzwerkdaten anreichern.", findingsTitle: "Evidenz", findings: "Der Use Case zeigt, dass die Qualität einer Detection nicht nur von einer Regel, sondern von Kontext, Baseline und Triage-Notizen abhängt.", lessons: ["Port-Muster und Zielbreite gemeinsam bewerten.", "Regulären Admin-Verkehr in die Baseline aufnehmen.", "Paketanalyse als Ergänzung zur Log-Telemetrie nutzen."], tools: ["Kali Linux", "Wazuh", "Wireshark", "Network Monitoring"] },
       { id: "brute-force", kind: "Blue Team Case Study", title: "Brute Force Attack Detection", lead: "Wiederholte Anmeldeversuche gegen SSH, RDP und Web-Anwendungen über Log- und Verhaltensmuster erkennen und priorisieren.", environment: ["SSH-, RDP- und Web-Authentifizierungsquellen", "Zentrale Log-Aggregation", "Wazuh für Analyse und Alerting", "Triage-Notizen für Wiederholungsfälle"], scenarioTitle: "Szenario", scenario: "Mehrere fehlgeschlagene Authentifizierungen werden als kontrollierter Testfall erzeugt und gegen reguläre Fehlerbilder abgegrenzt.", methodTitle: "Detection-Methode", method: "Fehlversuche, Zeitfenster, Quell- und Zielbeziehungen sowie mögliche Erfolgsmeldungen korrelieren.", findingsTitle: "Evidenz", findings: "Ein guter Brute-Force-Use-Case trennt fehlerhafte Anmeldung, Passwortspray und potenziell erfolgreiche Übernahme anhand des Verlaufs.", lessons: ["Fehlversuche und erfolgreiche Folgelogins zusammen betrachten.", "Zeitfenster und Quellbeziehung als Priorisierung nutzen.", "Service-Accounts und administrative Prozesse als Sonderfälle dokumentieren."], tools: ["Wazuh", "SSH", "RDP", "Log Analysis"] },
@@ -110,7 +159,21 @@ export const portfolioContent = {
     profile: { marker: "About Me", statement: "Infrastructure becomes a detection foundation when identities, endpoints, and network traffic are readable together.", body: "I am a systems integration specialist with practical experience in routing, switching, firewall and VPN operations, Windows and Active Directory administration, and VMware virtualisation. I am intentionally extending that foundation toward Blue Team work: log analysis, detection engineering, and incident-response workflows.", facts: [["PROFILE", "Aspiring SOC Analyst"], ["FOUNDATION", "Systems & Networks"], ["METHOD", "Build / Observe / Iterate"]], capabilities: ["TCP/IP · VLAN · DNS · DHCP · NAT", "Active Directory · GPO · role models", "Routers · switches · firewalls · VPN", "VMware · security labs · vulnerability scanning", "Second-level support · documentation · operations"] },
     projects: {
       marker: "Detection Case Studies", heading: ["Infrastructure as", "evidence."], intro: "The SIEM implementation provides the platform. The case studies show how telemetry becomes testable detection and triage workflows.", platformLabel: "Platform / Homelab", casesLabel: "Documented use cases", walkthrough: "Open case study", repository: "Repository",
-      platform: { title: "Room 00 · Purple-Team Lab Foundation", summary: "A documented build of an isolated security lab with Active Directory, a Linux multifunction server, a Kali security-testing platform, and centralized Wazuh monitoring.", tags: ["Room 00", "Active Directory", "Wazuh", "Kali Linux", "VMware", "RedTeamLab"], state: "Active build", target: "#case-siem-implementation" },
+      platform: {
+  title: "Room 00 · Purple Team Lab Foundation",
+  summary:
+    "Documentation of an isolated security lab environment with Active Directory, two Windows clients, a Kali testing platform and centralized Wazuh monitoring. The validated infrastructure is backed by VMware snapshots to provide a reproducible starting point for future security scenarios.",
+  tags: [
+    "Room 00",
+    "Active Directory",
+    "Wazuh",
+    "Kali Linux",
+    "VMware",
+    "RedTeamLab",
+  ],
+  state: "Build confirmed",
+  target: "#case-siem-implementation",
+},
       cases: [
         { id: "ad-lateral-movement", title: "Active Directory Lateral Movement", summary: "Detect and classify lateral movement techniques in an Active Directory environment using Wazuh and Windows event logs.", tags: ["Wazuh", "Active Directory", "Event ID 4624", "Event ID 4688", "Event ID 4769"], state: "Completed", date: "January 2026" },
         { id: "network-discovery", title: "Network Discovery Monitoring", summary: "Model network discovery, port scans, and service enumeration as observable behavior connected to detection logic.", tags: ["Kali Linux", "Wazuh", "Wireshark", "Network Monitoring"], state: "Documented", date: "December 2025" },
@@ -122,7 +185,51 @@ export const portfolioContent = {
     skills: { marker: "Capability map", heading: ["Operational foundation,", "made visible."], intro: "Capabilities from professional practice, systems integration, and active security learning.", note: "Indicators reflect the current portfolio focus. Their value is in resilient environments, clear documentation, and repeatable operating workflows — not isolated tool names.", status: "ACTIVE STATUS", active: "Practice & build", items: [["Security Operations", "SIEM · log analysis · detection · triage", 82], ["Windows & Active Directory", "GPO · roles · endpoint visibility", 88], ["Networks & Firewall", "VLAN · VPN · DNS · packet analysis", 90], ["Virtualisation", "VMware · lab architecture · servers", 86], ["Linux & Security Labs", "Kali · Wazuh · vulnerability scanning", 79], ["Automation & Documentation", "PowerShell · technical documentation", 76]] },
     learning: { marker: "Learning Journey", heading: ["Learning as a", "traceable path."], intro: "Qualifications and training that establish the current SOC direction.", items: [{ date: "01 / 2026", status: "Completed", title: "Systems Integration Specialist (IHK)", detail: "Reskilling with cadata Bildungs GmbH; IHK final examination successfully completed." }, { date: "Q1 / 2026", status: "Completed", title: "TryHackMe Pre-SOC", detail: "Foundational SOC training with hands-on security lab exercises." }, { date: "Q1 / 2026", status: "Completed", title: "SOC101 Course", detail: "Security operations centre fundamentals focused on monitoring, detection, and response." }, { date: "IN PROGRESS", status: "Planned", title: "CompTIA Network+", detail: "Network analysis, protocol hierarchies, and troubleshooting to deepen the operational foundation." }] },
     caseStudies: [
-      { id: "siem-implementation", kind: "Room 00 · Lab foundation", title: "Room 00 · Purple-Team Lab Foundation", lead: "Room 00 documents the build of an isolated security lab: from the network connection and target systems to the centralized Wazuh monitoring environment.", environment: ["VMware Workstation Pro with VMnet0 in bridged mode", "RedTeamLab network 192.168.42.0/24", "Victim environment: DC01, Alice-PC, and Bob-PC", "Attacker / security-testing system: Kali Linux on the laptop", "Wazuh server as the central monitoring platform"], scenarioTitle: "Build", scenario: "The environment connects an Active Directory target environment, a Linux multifunction server, a Kali security-testing platform, and a central Wazuh monitoring environment. Room 00 ends with the complete Golden Baseline verification protocol.", methodTitle: "Verification protocol", method: "The protocol checks VMware assignments, VM status, networking, connectivity, DNS, Active Directory, server services, Wazuh, time synchronization, and the network exposure baseline.", findingsTitle: "Completion", findings: "The Golden Baseline defines the confirmed reference state of the lab. It provides traceable systems, addresses, services, and telemetry sources for later Purple-Team scenarios.", lessons: ["The victim and attacker sides are made explicit in the lab model.", "Network and system verification support reproducible scenarios.", "Wazuh, Sysmon, Windows event logs, and Linux logs form the telemetry foundation."], tools: ["VMware Workstation Pro", "VMnet0 · Bridged", "Active Directory", "Kali Linux", "Wazuh", "Debian 13"] },
+{
+  id: "siem-implementation",
+  kind: "Room 00 · Lab Foundation",
+  title: "Room 00 · Purple Team Lab Foundation",
+
+  lead:
+    "Room 00 documents the construction of an isolated Active Directory lab environment. The infrastructure provides a reproducible and recoverable foundation for controlled attack simulations, detection experiments and SOC use cases.",
+
+  environment: [
+    "VMware Workstation Pro · VMnet0 Bridged",
+    "RedTeamLab · 192.168.42.0/24",
+    "DC-01 · 192.168.42.40 · Active Directory",
+    "Alice-PC · 192.168.42.31 · Domain client",
+    "Bob-PC · 192.168.42.30 · Domain client",
+    "Kali Linux · 192.168.42.100 · Attack platform",
+    "Wazuh · 192.168.42.20 · Centralized monitoring",
+  ],
+
+  scenarioTitle: "Lab Foundation",
+  scenario:
+    "The lab environment combines an Active Directory target environment with two domain clients, a separate Kali testing platform and a centralized Wazuh system. These five core systems form the technical starting point for subsequent Purple Team scenarios.",
+
+  methodTitle: "Infrastructure Validation",
+  method:
+    "The virtual machines, their network assignments and basic connectivity were checked using standard system and network diagnostic tools. These checks included IP configuration, routing, connectivity and DNS resolution.",
+
+  findingsTitle: "Build Confirmed",
+  findings:
+    "The core infrastructure has been deployed and checked. VMware snapshots named BASELINE-CLEAN-AD-SIEM serve as defined restore points. The environment can therefore be used as the starting point for use-case-specific extensions and controlled tests.",
+
+  lessons: [
+    "Documented infrastructure provides reproducible starting conditions.",
+    "VMware snapshots make it possible to return to defined system states.",
+    "Every use case builds on a known starting point and can be reset after completion.",
+    "Infrastructure validation and security telemetry validation are separate tasks. Agent connectivity, Sysmon functionality and event delivery to Wazuh are therefore addressed as preflight checks in Room 01.",
+  ],
+
+  tools: [
+    "VMware Workstation Pro",
+    "Active Directory",
+    "Kali Linux",
+    "Wazuh",
+    "Windows 10",
+  ],
+},
       { id: "ad-lateral-movement", kind: "Blue Team case study", title: "Active Directory Lateral Movement Detection", lead: "Detect and classify lateral movement techniques in an Active Directory environment using Wazuh SIEM and Windows event logs.", environment: ["Windows Server 2019 domain controller", "3× Windows 10 clients", "Kali Linux attack system", "Wazuh SIEM and Splunk Forwarder"], scenarioTitle: "Scenario", scenario: "A controlled attack path examines Pass-the-Hash and Kerberoasting as techniques for privilege escalation and lateral movement.", methodTitle: "Detection method", method: "Correlate Windows Security Event ID 4624, 4688, and 4769 to classify unusual network logons, process creation, and Kerberos TGS requests.", findingsTitle: "Evidence", findings: "The use case connects authentication, process, and Kerberos telemetry into a resilient triage foundation rather than relying on a single event.", lessons: ["Review Kerberos TGS requests for unusual encryption and service accounts.", "Evaluate process creation by known attack tools with context.", "Correlate multiple event types and use a baseline for comparison."], tools: ["Wazuh", "Windows Event Viewer", "Splunk", "Wireshark", "PowerShell"] },
       { id: "network-discovery", kind: "Detection engineering case study", title: "Network Discovery Monitoring", lead: "Capture network discovery as behavior: port scanning, service enumeration, and network mapping become testable detection signals.", environment: ["Kali Linux for controlled discovery simulations", "Windows and Linux endpoints", "Wazuh and network telemetry", "Wireshark for packet and context analysis"], scenarioTitle: "Scenario", scenario: "A controlled discovery phase creates repeatable network activity that can be distinguished from normal operations.", methodTitle: "Detection method", method: "Assess timing, target breadth, and port patterns as discovery context, then enrich them with endpoint or network data.", findingsTitle: "Evidence", findings: "The use case shows that a detection’s quality relies on context, a baseline, and triage notes — not only on a single rule.", lessons: ["Evaluate port patterns and target breadth together.", "Include legitimate administrative traffic in the baseline.", "Use packet analysis to enrich log telemetry."], tools: ["Kali Linux", "Wazuh", "Wireshark", "Network Monitoring"] },
       { id: "brute-force", kind: "Blue Team case study", title: "Brute Force Attack Detection", lead: "Detect repeated authentication attempts against SSH, RDP, and web applications through log and behavioral patterns.", environment: ["SSH, RDP, and web authentication sources", "Central log aggregation", "Wazuh for analysis and alerting", "Triage notes for recurring cases"], scenarioTitle: "Scenario", scenario: "Multiple failed authentications are generated as a controlled test case and differentiated from routine error patterns.", methodTitle: "Detection method", method: "Correlate failed attempts, time windows, source-target relationships, and possible subsequent successes.", findingsTitle: "Evidence", findings: "A useful brute-force use case distinguishes failed logon, password spray, and potential successful takeover through the event sequence.", lessons: ["Consider failed attempts and later successful logons together.", "Use time windows and source relationships for prioritisation.", "Document service accounts and admin processes as exceptions."], tools: ["Wazuh", "SSH", "RDP", "Log Analysis"] },
