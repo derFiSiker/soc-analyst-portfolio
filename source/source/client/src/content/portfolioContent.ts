@@ -185,59 +185,49 @@ platform: {
     skills: { marker: "Capability map", heading: ["Operational foundation,", "made visible."], intro: "Capabilities from professional practice, systems integration, and active security learning.", note: "Indicators reflect the current portfolio focus. Their value is in resilient environments, clear documentation, and repeatable operating workflows — not isolated tool names.", status: "ACTIVE STATUS", active: "Practice & build", items: [["Security Operations", "SIEM · log analysis · detection · triage", 82], ["Windows & Active Directory", "GPO · roles · endpoint visibility", 88], ["Networks & Firewall", "VLAN · VPN · DNS · packet analysis", 90], ["Virtualisation", "VMware · lab architecture · servers", 86], ["Linux & Security Labs", "Kali · Wazuh · vulnerability scanning", 79], ["Automation & Documentation", "PowerShell · technical documentation", 76]] },
     learning: { marker: "Learning Journey", heading: ["Learning as a", "traceable path."], intro: "Qualifications and training that establish the current SOC direction.", items: [{ date: "01 / 2026", status: "Completed", title: "Systems Integration Specialist (IHK)", detail: "Reskilling with cadata Bildungs GmbH; IHK final examination successfully completed." }, { date: "Q1 / 2026", status: "Completed", title: "TryHackMe Pre-SOC", detail: "Foundational SOC training with hands-on security lab exercises." }, { date: "Q1 / 2026", status: "Completed", title: "SOC101 Course", detail: "Security operations centre fundamentals focused on monitoring, detection, and response." }, { date: "IN PROGRESS", status: "Planned", title: "CompTIA Network+", detail: "Network analysis, protocol hierarchies, and troubleshooting to deepen the operational foundation." }] },
     caseStudies: [
-      {
+{
   id: "siem-implementation",
-  title: "Room 00 · Purple Team Lab Foundation",
   kind: "Room 00 · Lab Foundation",
+  title: "Room 00 · Purple Team Lab Foundation",
+
   lead:
-    "Room 00 documents the construction and validation of an isolated security lab environment. It establishes the infrastructure foundation for reproducible Purple Team scenarios, combining an Active Directory domain, Windows clients, a Kali testing platform and centralized Wazuh monitoring.",
+    "Room 00 documents the construction of an isolated Active Directory lab environment. The infrastructure provides a reproducible and recoverable foundation for controlled attack simulations, detection experiments and SOC use cases.",
 
   environment: [
-    "DC-01 · Windows Server 2019 · 192.168.42.40",
-    "Alice-PC · Windows 10 · 192.168.42.31",
-    "Bob-PC · Windows 10 · 192.168.42.30",
-    "Kali Linux · Security testing platform · 192.168.42.100",
-    "Wazuh Server · Centralized monitoring · 192.168.42.20",
-    "Lab network · 192.168.42.0/24",
-    "Virtualization platform · VMware Workstation Pro",
+    "VMware Workstation Pro · VMnet0 Bridged",
+    "RedTeamLab · 192.168.42.0/24",
+    "DC-01 · 192.168.42.40 · Active Directory",
+    "Alice-PC · 192.168.42.31 · Domain client",
+    "Bob-PC · 192.168.42.30 · Domain client",
+    "Kali Linux · 192.168.42.100 · Attack platform",
+    "Wazuh · 192.168.42.20 · Centralized monitoring",
   ],
 
+  scenarioTitle: "Lab Foundation",
   scenario:
-    "The objective was to establish a clearly defined and validated lab environment that can serve as a reliable foundation for controlled security tests. The infrastructure separates the Windows-based target environment from the Kali testing platform while providing centralized monitoring through Wazuh.",
+    "The lab environment combines an Active Directory target environment with two domain clients, a separate Kali testing platform and a centralized Wazuh system. These five core systems form the technical starting point for subsequent Purple Team scenarios.",
 
-  method: [
-    "Verify the virtual machines and their configured network settings.",
-    "Validate IP addressing, routing and network connectivity using standard network diagnostic tools.",
-    "Check internal name resolution and domain-related connectivity.",
-    "Confirm that the required lab systems are reachable within the configured environment.",
-    "Create VMware snapshots named BASELINE-CLEAN-AD-SIEM as restore points for the validated lab state.",
-  ],
+  methodTitle: "Infrastructure Validation",
+  method:
+    "The virtual machines, their network assignments and basic connectivity were checked using standard system and network diagnostic tools. These checks included IP configuration, routing, connectivity and DNS resolution.",
 
-  findings: [
-    "The five core systems required for the initial lab environment were confirmed.",
-    "IP configuration, routing, connectivity and name resolution were checked using standard diagnostic tools such as ping, ip route, ipconfig and nslookup.",
-    "VMware snapshots named BASELINE-CLEAN-AD-SIEM were created as restore points.",
-    "The infrastructure is documented as the starting point for subsequent controlled security scenarios.",
-  ],
+  findingsTitle: "Build Confirmed",
+  findings:
+    "The core infrastructure has been deployed and checked. VMware snapshots named BASELINE-CLEAN-AD-SIEM serve as defined restore points. The environment can therefore be used as the starting point for use-case-specific extensions and controlled tests.",
 
   lessons: [
-    "A clearly defined infrastructure baseline makes later security tests easier to reproduce and compare.",
-    "Network connectivity and name resolution are fundamental prerequisites for reliable Active Directory and monitoring workflows.",
-    "VMware snapshots provide a practical recovery mechanism when test scenarios modify or disrupt the lab environment.",
+    "Documented infrastructure provides reproducible starting conditions.",
+    "VMware snapshots make it possible to return to defined system states.",
+    "Every use case builds on a known starting point and can be reset after completion.",
     "Infrastructure validation and security telemetry validation are separate tasks. Agent connectivity, Sysmon functionality and event delivery to Wazuh are therefore addressed as preflight checks in Room 01.",
   ],
 
   tools: [
     "VMware Workstation Pro",
-    "Windows Server 2019",
-    "Windows 10",
     "Active Directory",
     "Kali Linux",
     "Wazuh",
-    "ping",
-    "ip route",
-    "ipconfig",
-    "nslookup",
+    "Windows 10",
   ],
 },
       { id: "ad-lateral-movement", kind: "Blue Team case study", title: "Active Directory Lateral Movement Detection", lead: "Detect and classify lateral movement techniques in an Active Directory environment using Wazuh SIEM and Windows event logs.", environment: ["Windows Server 2019 domain controller", "3× Windows 10 clients", "Kali Linux attack system", "Wazuh SIEM and Splunk Forwarder"], scenarioTitle: "Scenario", scenario: "A controlled attack path examines Pass-the-Hash and Kerberoasting as techniques for privilege escalation and lateral movement.", methodTitle: "Detection method", method: "Correlate Windows Security Event ID 4624, 4688, and 4769 to classify unusual network logons, process creation, and Kerberos TGS requests.", findingsTitle: "Evidence", findings: "The use case connects authentication, process, and Kerberos telemetry into a resilient triage foundation rather than relying on a single event.", lessons: ["Review Kerberos TGS requests for unusual encryption and service accounts.", "Evaluate process creation by known attack tools with context.", "Correlate multiple event types and use a baseline for comparison."], tools: ["Wazuh", "Windows Event Viewer", "Splunk", "Wireshark", "PowerShell"] },
