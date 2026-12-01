@@ -15,6 +15,9 @@ on:
       branch-id:
         required: true
         type: string
+    secrets:
+      IONOS_API_KEY:
+        required: true
 
 env:
   DEPLOYMENT_FOLDER: source/ionos-static
