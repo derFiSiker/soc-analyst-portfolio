@@ -12,7 +12,7 @@ const root = process.cwd();
 const staticBuild = path.join(root, "dist", "public");
 const deploymentAssets = path.join(root, "deployment-assets");
 const output = path.join(root, "ionos-static");
-const caseStudyIds = ["siem-implementation", "ad-lateral-movement", "network-discovery", "brute-force", "powershell", "ransomware"];
+const caseStudyIds = ["siem-implementation", "network-discovery", "ad-lateral-movement", "brute-force", "powershell", "ransomware"];
 const assetNames = [
   "marco-soc-hero.jpg",
   "project-siem.jpg",

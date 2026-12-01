@@ -2,11 +2,11 @@
  * SITE CONFIGURATION
  * ------------------
  * Edit this file in Visual Studio Code when the GitHub repository names or
- * Formspree endpoint change. Formspree remains disabled until a real endpoint
- * replaces the placeholder below.
+ * Formspree endpoint change. The recipient address is configured in Formspree,
+ * not in this client-side file.
  */
 
-export const formspreeEndpoint = "https://formspree.io/f/YOUR_FORM_ID";
+export const formspreeEndpoint = "https://formspree.io/f/mdegqobz";
 
 export const caseRepositorySlugs = {
   "ad-lateral-movement": "ad-lateral-movement-detection",

@@ -1,5 +1,152 @@
-# Texte in Visual Studio Code ändern
+# Website-Inhalte selbst pflegen
 
-Alle sichtbaren deutschen und englischen Website-Texte sowie die Antworten des Hero-Terminals stehen zentral in [`client/src/content/portfolioContent.ts`](client/src/content/portfolioContent.ts). Diese Datei kann direkt in Visual Studio Code geöffnet und bearbeitet werden.
+Diese Anleitung beschreibt die aktive Website unter `source/`. Die wichtigsten Texte stehen in `client/src/content/portfolioContent.ts`. Einige Inhalte liegen jedoch direkt in React-Komponenten oder in der HTML-Vorlage; die jeweiligen Stellen sind unten aufgeführt.
 
-Die Bereiche `de` und `en` enthalten die jeweiligen Sprachversionen. Ändere nur die Texte innerhalb der Anführungszeichen und lasse die technischen Schlüssel wie `hero`, `projects`, `terminal` oder `commands` unverändert. Im Bereich `terminal.commands` kann ein neuer Befehl ergänzt werden, wenn derselbe Befehl auch in der zweiten Sprache angelegt wird. Der Befehl `clear` ist bereits eingebaut und muss nicht konfiguriert werden.
+## Schnellstart
+
+1. Öffne den Ordner `source/` im Editor.
+2. Bearbeite für normale Seitentexte `client/src/content/portfolioContent.ts`.
+3. Ändere in der Regel sowohl `de` als auch `en` und lasse die technischen Schlüssel und IDs unverändert.
+4. Prüfe die Änderung lokal mit den Befehlen unter [Lokal prüfen und bauen](#lokal-prüfen-und-bauen).
+
+Die Startseite und die Detailseiten lesen Inhalte über `portfolioContent[language]`. Die Sprachumschaltung bietet derzeit `de` und `en` an.
+
+## Wo welcher Inhalt gepflegt wird
+
+| Website-Bereich | Datei und Stelle | Änderbare Inhalte und Hinweise |
+| --- | --- | --- |
+| Startseite | `client/src/content/portfolioContent.ts` → `de` / `en` → `hero`, `profile`, `skills`, `learning`, `writing`, `contact`, `terminal` | Überschriften, Einleitungen, Profiltexte, Fähigkeiten, Lernstationen, Artikel, Kontakttexte und Terminal-Antworten. Die Reihenfolge und Form der Daten beibehalten, zum Beispiel die drei `hero.titleLines` oder die Einträge unter `terminal.commands`. |
+| Lebenslauf / CV-Bereich | `client/src/content/portfolioContent.ts` → `de.cv` / `en.cv`; Darstellung in `client/src/pages/Home.tsx` | Überschrift, Kurzprofil, Berufserfahrung, Kompetenzen, Projekte und Ausbildung je Sprache. Beide `cv`-Objekte parallel pflegen. Der PDF-Button öffnet den Browser-Druckdialog; dort „Als PDF speichern“ wählen. Drucklayout und ausgeblendeter Skills-Block liegen in `client/src/index.css`. |
+| Stack im Hero | `client/src/content/portfolioContent.ts` → `stack` | Die Stack-Liste ist derzeit außerhalb von `de` und `en` definiert und daher für beide Sprachen gemeinsam. Sie wird mit den Symbolen in `client/src/pages/Home.tsx` kombiniert; beim Ändern der Anzahl auch `stackIcons` dort beachten. |
+| Projektübersicht: Room 00 | `client/src/content/portfolioContent.ts` → `projects.platform` in `de` und `en` | Titel, Kurzbeschreibung, Tags und Status des hervorgehobenen Plattformprojekts. Das Bild wird separat in `Home.tsx` als `platformImage` festgelegt. Der Link zur Room-00-Detailseite ist derzeit in `ProjectSection.tsx` fest auf `siem-implementation` gesetzt; die Daten-Eigenschaft `target` ändert diesen Link momentan nicht. |
+| Projektübersicht: Case-Study-Karten | `client/src/content/portfolioContent.ts` → `projects.cases[]` in `de` und `en` | Je Karte: `id`, `title`, `summary`, `tags`, `state` und `date`. Die Karten rendert `client/src/components/ProjectSection.tsx`. Die `id` erzeugt den Detailseiten-Link und muss mit einem Case-Study-Datensatz übereinstimmen. |
+| Case-Study-Details | `client/src/content/portfolioContent.ts` → `caseStudies[]` in `de` und `en` | Pro Studie: `kind`, `title`, `lead`, `environment`, `scenarioTitle` / `scenario`, `methodTitle` / `method`, `findingsTitle` / `findings`, `lessons` und `tools`. Die Startseite und `client/src/pages/CaseStudyPage.tsx` verwenden diese Datensätze. IDs müssen in beiden Sprachen gleich bleiben. |
+| Room-00-Architektur und Detailseiten-Labels | `client/src/pages/CaseStudyPage.tsx` → `labels` sowie der Abschnitt `room00-architecture` | Die Architekturtexte und Diagrammbeschriftungen sind lokale deutsche und englische Werte in dieser Komponente, nicht in `portfolioContent.ts`. Dort stehen auch allgemeine Detailseiten-Labels wie „Environment“, „Evidence artifacts“ und die Artefakt-Hinweise. Bei Änderungen beide Sprachvarianten pflegen. Die Architektursektion wird nur für die ID `siem-implementation` angezeigt. |
+| Navigation und gemeinsame Website-Texte | `client/src/content/portfolioContent.ts` → `navigation`, `menuOpen`, `menuClose`, `brandBackToTop`, `footer` sowie Teile von `contact` | Bezeichnungen der Startseiten-Navigation, Menütexte und Footer-Text „Nach oben“. Die Navigation wird in `client/src/pages/Home.tsx` gerendert. Einige Texte bleiben direkt in Komponenten fest eingetragen, etwa Impressum-/Datenschutzlinks und die Abschnittslabels `ENVIRONMENT`, `LESSONS LEARNED` und `TOOLS` in `Home.tsx`. Für die Case-Study-Navigation siehe die `labels` in `CaseStudyPage.tsx`. |
+| Impressum und Datenschutz | `client/src/pages/LegalPage.tsx` | Inhalte liegen direkt in den Komponenten `ImprintContent` und `PrivacyContent`. Die Rechtsseiten sind derzeit deutsch und haben keine Sprachumschaltung. |
+| SEO und Browsertexte | `client/index.html` | `<title>`, Meta-Beschreibung, Keywords, Open-Graph- und Twitter-Texte, Sprache und Favicon. Diese Angaben sind statisch und wechseln nicht mit der Seitensprache. |
+| GitHub- und Formular-Konfiguration | `client/src/config/siteConfig.ts` | `caseRepositorySlugs` ordnet Case-Study-IDs den GitHub-Repository-Slugs zu. `formspreeEndpoint` konfiguriert das Kontaktformular. Die Beschriftungen des Formulars liegen hingegen in `portfolioContent.ts`. |
+
+## Deutsch und Englisch bearbeiten
+
+Die zentrale Inhaltsdatei enthält zwei Objekte mit gleicher Schlüsselstruktur: `de` und `en`. Ändere den Textwert, nicht den Schlüssel. Wenn ein Eintrag in einer Sprache hinzukommt, ergänze die entsprechende Struktur auch in der anderen Sprache.
+
+Beispiel: Eine Beschriftung der Hero-Schaltfläche ändern:
+
+```ts
+// in de.hero
+inspect: "Case Studies ansehen",
+
+// in en.hero
+inspect: "Inspect case studies",
+```
+
+Die Werte können beispielsweise so angepasst werden:
+
+```ts
+// Beispieländerung in de.hero
+inspect: "Projekte entdecken",
+
+// passende Beispieländerung in en.hero
+inspect: "Explore projects",
+```
+
+Die Startseite und Case-Study-Seite lesen und speichern die Auswahl unter dem Local-Storage-Schlüssel `marco-soc-language`. Dadurch bleibt die zuletzt gewählte Sprache im selben Browser erhalten. Neue Übersetzungen in `portfolioContent.ts` werden über `portfolioContent[language]` ausgewählt. Texte, die direkt in `CaseStudyPage.tsx`, `Home.tsx` oder `LegalPage.tsx` stehen, folgen nicht automatisch dieser Struktur.
+
+## Projektkarte ändern
+
+Suche in `portfolioContent.ts` unter `de.projects.cases` beziehungsweise `en.projects.cases` nach der Karte anhand ihrer `id`. Ändere in beiden Sprachbereichen die passenden sichtbaren Felder. Zum Beispiel kann für `network-discovery` Titel und Zusammenfassung angepasst werden:
+
+```ts
+// Ausschnitt aus de.projects.cases
+{
+  id: "network-discovery", // unverändert lassen
+  title: "Network Discovery Monitoring",
+  summary: "Netzwerkerkundung als nachvollziehbaren Detection-Fall dokumentieren.",
+  tags: ["Kali Linux", "Wazuh", "Wireshark"],
+  state: "Dokumentiert",
+  date: "Dezember 2025",
+}
+```
+
+Übernimm dieselbe `id` und dieselbe Datenstruktur in `en.projects.cases`, aber mit englischen Texten. Eine Änderung an dieser Karte ändert nicht automatisch die Detailseite; deren Inhalte stehen zusätzlich in `caseStudies[]`.
+
+## Case Study ändern oder hinzufügen
+
+### Bestehende Case Study
+
+Suche die Studie über `id` in `de.caseStudies` und `en.caseStudies`. Ändere die gewünschten Textfelder in beiden Datensätzen. IDs und die Struktur der Felder beibehalten: Die Detailseite findet den Eintrag anhand der URL-ID. Die Projektkarte in `projects.cases[]` ist ein eigener Eintrag und muss separat gepflegt werden.
+
+### Neue Case Study
+
+Für eine neue, über die Projektübersicht erreichbare Detailseite sind folgende Stellen miteinander verbunden:
+
+1. Ergänze einen Karteneintrag in `de.projects.cases[]` und `en.projects.cases[]`.
+2. Ergänze den Detaildatensatz in `de.caseStudies[]` und `en.caseStudies[]` mit derselben neuen `id`.
+3. Ergänze diese ID in `caseStudyIds` in `scripts/build-ionos-static.mjs`. Das Skript erzeugt daraus die statischen Detailseiten für den IONOS-Export.
+4. Wenn ein GitHub-Repository verlinkt werden soll, ergänze die ID und den Repository-Slug in `caseRepositorySlugs` in `client/src/config/siteConfig.ts`. Ohne Zuordnung wird kein Repository-Link für diese Studie angezeigt.
+5. Prüfe Karte, Detailseite und direkten Aufruf der URL `/case-studies/<id>/` in beiden Sprachen.
+
+Die Room-00-Architektur erscheint nur bei `siem-implementation`. Für eine weitere spezielle Detailsektion müsste die Darstellung in `CaseStudyPage.tsx` angepasst werden; ein zusätzlicher allgemeiner Inhaltsbereich lässt sich nicht allein durch einen Datensatz hinzufügen.
+
+## Bilder und andere Assets
+
+Die vom Client direkt verwendeten öffentlichen Dateien liegen unter `client/public/assets/`. Im Code werden sie typischerweise mit einem absoluten Website-Pfad referenziert, zum Beispiel:
+
+```tsx
+<img src="/assets/marco-signal-logo.png" alt="" />
+```
+
+Das Room-00-Projektbild ist in `client/src/pages/Home.tsx` als `platformImage` angegeben. Das Hero-Hintergrundbild ist in `client/src/index.css` referenziert. Logos und der Portfolio-CV werden außerdem in `Home.tsx`, `ProjectSection.tsx` und `CaseStudyPage.tsx` verwendet. Bei einem neuen Asset zuerst die Datei unter `client/public/assets/` ablegen und die Referenz auf `/assets/dateiname.ext` setzen.
+
+Der IONOS-Export läuft über `scripts/build-ionos-static.mjs`. Er kopiert `dist/public` nach `ionos-static`, überträgt danach aber zusätzlich eine festgelegte Dateiliste aus `deployment-assets/` in `ionos-static/assets/`. Diese Kopien überschreiben gleichnamige Dateien aus dem Client-Build. Wenn eines der dort gelisteten Assets geändert wird, müssen deshalb `client/public/assets/` und `deployment-assets/` synchron gehalten werden. Neue Dateien unter `client/public/assets/` werden vom Vite-Build mitkopiert; zusätzliche Einträge in der Exportliste sind nur nötig, wenn die Datei gezielt aus `deployment-assets/` kopiert werden soll.
+
+Das Exportskript ersetzt außerdem bestimmte alte `/manus-storage/...`-Referenzen über seine Zuordnung `manuscriptToStatic`. Bei solchen Referenzen muss die Zuordnung zum Dateinamen stimmen. Die responsive Hero-Regel in `client/src/index.css` enthält derzeit noch eine solche `/manus-storage/...`-Referenz; prüfe daher die mobile Ansicht nach Änderungen am Hero-Bild besonders sorgfältig.
+
+## Projekt- und Repository-Links
+
+- Die `id` einer Karte in `projects.cases[]` wird als Pfad unter `case-studies/` verwendet.
+- Dieselbe ID muss in `caseStudies[]` in beiden Sprachen vorkommen.
+- `caseRepositorySlugs` in `client/src/config/siteConfig.ts` ordnet IDs den Repository-Namen zu. Der Link wird nur für IDs mit einer solchen Zuordnung angezeigt.
+- `caseStudyIds` in `scripts/build-ionos-static.mjs` steuert, für welche IDs das Exportskript physische `index.html`-Dateien erzeugt. Eine neue Studie muss dort ergänzt werden, damit der IONOS-Export einen direkten Seitenpfad enthält.
+- Der hervorgehobene Room-00-Kartenlink ist aktuell in `client/src/components/ProjectSection.tsx` fest auf `case-studies/siem-implementation/` gesetzt.
+
+## Kontaktformular konfigurieren
+
+Der Formspree-Endpunkt steht in `client/src/config/siteConfig.ts`:
+
+```ts
+export const formspreeEndpoint = "https://formspree.io/f/mdegqobz";
+```
+
+`hasFormspreeEndpoint()` erkennt den Platzhalter `YOUR_FORM_ID` als nicht eingerichtete Konfiguration. Die sichtbaren Feldnamen, Platzhalter und Rückmeldungen bearbeitest du in `contact` in beiden Sprachobjekten von `portfolioContent.ts`.
+
+Der Empfänger wird nicht in der Website konfiguriert: Er muss für das Formular im Formspree-Konto eingetragen und dort gegebenenfalls bestätigt werden. Im Repository ist keine IONOS-Mailbox-Adresse als Formularziel hinterlegt; trage deshalb nur die tatsächlich gewünschte und bestätigte Adresse im Provider-Konto ein. Die Website sendet die Formulardaten clientseitig an den Formspree-Endpunkt und benötigt dafür keinen SMTP-Zugang oder Mailbox-Schlüssel im Frontend. Solange `YOUR_FORM_ID` noch im Code steht, ist keine echte Übermittlung eingerichtet. Eine erfolgreiche Anzeige nach einer Testübermittlung ist erst nach Konfiguration des echten Formulars prüfbar; der lokale Build bestätigt keine E-Mail-Zustellung.
+
+## Lokal prüfen und bauen
+
+Die folgenden Befehle im Verzeichnis `source/` ausführen. Die Skripte sind in `package.json` definiert; die Projektkonfiguration verwendet pnpm und enthält `pnpm-lock.yaml`.
+
+```sh
+npm run dev
+npm run check
+npm run build
+npm run build:ionos
+```
+
+- `npm run dev` startet den Vite-Entwicklungsserver.
+- `npm run check` führt TypeScript ohne Ausgabe von Build-Dateien aus.
+- `npm run build` erstellt den Produktionsbuild unter `dist/public` und den Server-Build unter `dist/`.
+- `npm run build:ionos` baut zuerst die Website und erzeugt danach den uploadfertigen Ordner `ionos-static/`. Der Export ersetzt dessen bisherigen Inhalt.
+
+Der GitHub-Actions-Workflow `../.github/workflows/soc-analyst-portfolio-build.yaml` (relativ zu `source/`) führt den IONOS-Build im Verzeichnis `source/` aus und lädt `source/ionos-static` als Deployment-Artefakt hoch. Die Ordner `static-site/` sind nicht der in diesem Workflow konfigurierte Uploadpfad.
+
+## Nach einer Änderung prüfen
+
+- Startseite in Deutsch und Englisch laden und die geänderten Texte prüfen.
+- Bei Projektänderungen kontrollieren, ob Titel, Status, Datum, Tags und Link wie erwartet angezeigt werden.
+- Bei Case-Study-Änderungen sowohl die Karte als auch die direkte Detailseite öffnen; Sprachumschaltung und Inhalte in beiden Sprachen prüfen.
+- Bei neuen Assets Desktop- und Mobilansicht prüfen und sicherstellen, dass im Build keine Datei fehlt.
+- Bei neuen Case Studies den direkten Seitenpfad auch im erzeugten `ionos-static/` prüfen.
+- Bei Kontaktformularänderungen prüfen, ob der Formspree-Endpunkt eingerichtet ist und die Erfolg-/Fehlermeldungen in der gewählten Sprache erscheinen.
+- `npm run check` und für die Veröffentlichung `npm run build:ionos` erfolgreich ausführen.
