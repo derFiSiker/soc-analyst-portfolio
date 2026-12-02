@@ -1,7 +1,7 @@
 # Purple Team Home Lab – Golden Baseline
 
-> **Dokumentationsstand:** 10.09.2026  
-> **Status:** Konsolidierter technischer Stand vor dem Neuaufbau der WLAN-/RADIUS-Umgebung
+> **Dokumentationsstand:** 01.12.2026  
+> **Status:** Konsolidierter technischer Stand der baseline
 
 ## Dokumentationszweck
 
@@ -15,510 +15,396 @@ Die Dokumentation beschreibt nicht nur, **was** installiert wurde, sondern stell
 
 ---
 
-# 01 · Zielbild und Architektur
+00 · Purple Team Lab  Baseline
+Dokumentationszweck
+Diese Dokumentation beschreibt den aktuell bestätigten Aufbau meines persönlichen PurpleTeam Homelab.
+Sie dient als:
 
-Das Labor ist eine isolierte Security-Laborumgebung für Purple-Team-Szenarien. Die ursprüngliche Konzeption orientierte sich an *The Ultimate Kali Linux Hacking Book* von Glen D. Singh. Die heutige Umgebung ist daraus weiterentwickelt worden; historische Netzwerksegmente und alte Adressierungen sind deshalb nicht automatisch Bestandteil des aktuellen Zustands.
+Technische Referenz für den späteren Wiederaufbau,
+Grundlage für spätere öffentliche Darstellungen auf Website, GitHub und LinkedIn.
+Die Dokumentation beschreibt nicht nur, was installiert wurde, sondern stellt – soweit die vorhandenen Informationen dies zulassen – den Zusammenhang zwischen Technik → Angriff → Telemetrie → Detection → Analyse → Bewertung → Erkenntnis her.
 
-Die Umgebung verbindet eine Active-Directory-Zielumgebung, einen Linux-Multifunktionsserver, eine Kali-Angriffsplattform und eine zentrale Wazuh-Monitoringumgebung. Die spätere WLAN-/RADIUS-Umgebung wird separat neu aufgebaut und anschließend in die Baseline integriert.
+weiter geht es mit 01 · Zielbild und Architektur
 
-## Aktueller Kernbestand
+01 · Zielbild und Architektur
+Das Labor ist eine isolierte Umgebung für PurpleTeam Szenarien. Inspiriert vom Konzept, in einer Isolierten Umgebung nicht nur die Angriffe zu Simulieren sondern auch die Angriffswege zu erfassen und nach zu vollziehen, verbindet das Sicherheitslabor eine Active-Directory Zielumgebung, eine Kali-Angriffsplattform, Ein zentrales SIEM mit Wazuh und einem Multifunktionsserver für Linux Telemetriedaten.
+In einem separaten Schritt wird als erste Erweiterung die WLAN-/RADIUS-Umgebung neu aufgebaut mit 2 Netzwerkgeräten 1 Router und 1 AP 1 Zusätzliche VM ein FreeRADIUS Server.
 
-| Komponente | Aktueller Stand |
-|---|---|
-| Domain | `redteamlab.local` |
-| RedTeamLab-Netz | `192.168.42.0/24` |
-| DC01 | `192.168.42.40` |
-| Wazuh | `192.168.42.20` |
-| Bob-PC | `192.168.42.30` |
-| Alice-PC | `192.168.42.31` |
-| Kali | `192.168.42.100` |
-| Server1 | `192.168.42.213` |
+Komponente	            Adresse	      Aktueller Stand
+PurpleTeam Subnetz	192.168.42.0/24	geprüft
+DC01	                  192.168.42.40	gepruft
+Alice-PC	            192.168.42.31	geprüft
+Bob-PC	            192.168.42.30	geprüft
+Wazuh	                  192.168.42.20	geprüft
+Kali	                  192.168.42.100	geprüft
+Linux01	            192.168.42.213	geprüft
+FreeRADIUS	            192.168.42.131    eingerichtet
 
-Die aktuelle Infrastruktur wurde gegenüber der historischen Dokumentation bewusst verändert. Die dort beschriebenen Netze `172.30.1.0/24` und `10.11.12.0/24` sowie die dort beschriebenen DHCP-Server werden **nicht** als aktueller Baseline-Zustand übernommen.
+weiter geht es mit 02 · VMware Netzwerk und physische Verbindung
 
----
+02 · VMware Netzwerk und physische Verbindung
+2.1 Aktuell bestätigte Konfiguration:
+Die Verbindung zwischen der Kali-VM auf dem Laptop und der Active-Directory Umgebung auf dem Desktop erfolgt physisch über die Netzwerk Adatper von Laptop und Desktop und einem TP-Link TL-SG-108 Unmanaged Switch via Ethernet Kabel SFTP Cat6 verbunden.
+Der Hypervisor VMWare verfügt über eine Virtuellen Netzwerk Editor dort wurde ein Virtuelles Custom Netzwerk VMnet0 im Bridged-Modus eingerichtet und an die physischen Netzwerk Adapter von Laptop und Desktop gebunden. Damit ergibt sich für den zentralen und isolierten Kommunikationspfad:
 
-# 02 · VMware-Netzwerk und physische Verbindung
-
-## 2.1 Aktuell bestätigte Konfiguration
-
-Die Verbindung zwischen der Kali-VM auf dem Laptop und der Active-Directory-Umgebung auf dem Desktop erfolgt aktuell über **VMware VMnet0 im Bridged-Modus**.
-
-Damit ergibt sich für den zentralen Kommunikationspfad:
-
-```text
 Laptop
+└── Hypervisor
 └── VMware Workstation Pro
-    └── Kali Linux
-        └── VMnet0 (Bridged)
-             │
-             │ physisches LAN / Switch
-             │
+└── Kali Linux
+└── VMnet0 (Bridged)
+└── Wazuh-Server
+└── VMnet0 (Bridged)
+│
+│ physisches LAN / Switch
+│
 Desktop
-└── VMware Workstation
-    ├── DC01
-    ├── Alice-PC
-    └── Bob-PC
-```
+└── Hypervisor
+└── VMware Workstation Pro
+├── DC01
+└── VMnet0 (Bridged)
+├── Alice-PC
+└── VMnet0 (Bridged)
+|── Bob-PC
+└── VMnet0 (Bridged)
 
-Die ältere Markdown-Dokumentation bestätigt ebenfalls die Nutzung von VMnet0/Bridged für die physisch gekoppelte Dual-Host-Architektur. Die dort enthaltenen alten IP-Adressen und zusätzlichen Subnetze sind jedoch historisch. fileciteturn1file4
+Optional wird VMnet8 NAT als zweiter Netzwerkadapter eingerichtet aber der Status ist standardmäßig not connected, und ausschließlich für Updates oder dem installieren des Wazuh Agenten.
 
-## 2.2 Dokumentationsregel
+weiter geht es mit 03 · Einrichten des Domain Controller und dem Active Directory
 
-Vor dem Golden-Baseline-Snapshot werden für jede VM die tatsächlichen virtuellen Netzwerkadapter geprüft. Dabei werden insbesondere festgehalten:
+03 · Einrichten des Domain Controller und dem Active Directory
+3.1 Statische IP
+PowerShell 
 
-- verwendetes VMnet,
-- Adapteranzahl,
-- Bridged/NAT/Host-only/Custom-Zuordnung,
-- MAC-Adresse,
-- unbeabsichtigte zusätzliche Netzwerkpfade,
-- Snapshot-Zustand.
+PS C:\Users\Administrator> netsh interface ipv4 set address name="Ethernet" static 192.168.42.40 255.255.255.0
+Konfiguriert den Ethernet Adapter mit einer statischen IP-Adresse und der Subnetzmaske
 
-Es wird nicht aus der historischen Dokumentation abgeleitet, dass heute noch die alten `PenTestNet`- und `HiddenNet`-Segmente vorhanden sind.
+3.2 Hostname
+PowerShell
 
----
+PS C:\Users\Administrator> Rename-Computer -NewName "DC01" -Restart
+after reboot
 
-# 03 · Domain Controller und Active Directory
+3.3 ADDS
+PowerShell
 
-## 3.1 System
+PS C:\Users\Administrator> Install-WindowsFeature -name AD-Domain-Services -IncludeManagementTools
+Installiert die Active-Directory-Domänendienste einschließlich der Verwaltungskomponenten.
 
-**Hostname:** `dc01.redteamlab.local`  
-**IP:** `192.168.42.40`  
-**Rolle:** Windows Server / Domain Controller / Active Directory / DNS
+3.4 Active Directory Forest und Domäne
+PowerShell
 
-Die ältere Dokumentation beschreibt die ursprüngliche Einrichtung eines Windows Server 2019 Domain Controllers einschließlich AD DS und DNS. Die heutige Domäne wurde anschließend auf `redteamlab.local` angepasst. fileciteturn1file3
+PS C:\Users\Administrator> Install-ADDSForest -DomainName purpleteamlab.local -skipprechecks
+Es erscheint eine Abfrage zur Erstellung eines Safe Mode Administrator Passwort nachdem neustart
 
-## 3.2 AD DS
+3.5 Domänen User und Administrator accounts
+PowerShell
 
-```powershell
-Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
-```
+PS C:\Users\Administrator> net user gambit Password1 /add /domain
 
-**Erklärung:** Installiert die Active-Directory-Domänendienste einschließlich der Verwaltungskomponenten.
+PS C:\Users\Administrator> net user rogue Password1 /add /domain
 
-```powershell
-$SafePassword = ConvertTo-SecureString "<DSRM-PASSWORD>" -AsPlainText -Force
-Install-ADDSForest `
-  -DomainName "redteamlab.local" `
-  -DomainNetbiosName "<NETBIOS-NAME>" `
-  -SafeModeAdministratorPassword $SafePassword `
-  -InstallDns:$true `
-  -Force:$true
-```
+PS C:\Users\Administrator> net user wolverine Password123 /add /domain
 
-**Erklärung:** Erstellt die Active-Directory-Gesamtstruktur für `redteamlab.local` und installiert DNS. Das tatsächliche DSRM-Passwort wird aus Sicherheitsgründen nicht in der Dokumentation gespeichert.
+PS C:\Users\Administrator> net user sqladmin Password45 /add /domain
+3.6 Domänen User 'wolverine' mit Erhöhte Privilegien
+PowerShell
 
-## 3.3 Benutzer- und OU-Struktur
+PS C:\Users\Administrator> net localgroup "Administrators" wolverine /add
 
-Die historische Dokumentation bestätigt eine eigene Benutzer-OU sowie mindestens die Testbenutzer Alice und Bob. fileciteturn1file3
+PS C:\Users\Administrator> net group "Domain Admins" wolverine /add /domain
 
-```powershell
-New-ADOrganizationalUnit -Name "<USER-OU>" -Path "DC=redteamlab,DC=local"
-```
+PS C:\Users\Administrator> net group "Enterprise Admins" wolverine /add /domain
 
-**Erklärung:** Legt eine getrennte organisatorische Einheit für die Lab-Benutzer an.
+PS C:\Users\Administrator> net group "Group Policy Creator Owners" wolverine /add /domain
 
-```powershell
-New-ADUser -Name "<USER-NAME>" `
-  -SamAccountName "<USERNAME>" `
-  -UserPrincipalName "<USERNAME>@redteamlab.local" `
-  -Path "OU=<USER-OU>,DC=redteamlab,DC=local" `
-  -AccountPassword (Read-Host -AsSecureString "Passwort") `
-  -Enabled $true
-```
+PS C:\Users\Administrator> net group "Schema Admins" wolverine /add /domain
+3.7 Domänen User 'sqladmin' mit Erhöhte Privilegien
+PowerShell
 
-**Erklärung:** Legt einen aktivierten Testbenutzer innerhalb der Benutzer-OU an. Konkrete Kennwörter werden nicht in dieser Dokumentation gespeichert.
+PS C:\Users\Administrator> net localgroup "Administrators" sqladmin /add
 
-### Zugangsdaten
+PS C:\Users\Administrator> net group "Domain Admins" sqladmin /add /domain
 
-Alle tatsächlichen Login-Daten werden ausschließlich als Platzhalter dokumentiert, z. B.:
+PS C:\Users\Administrator> net group "Enterprise Admins" sqladmin /add /domain
 
-- `<DOMAIN-ADMIN-USER>`
-- `<DOMAIN-ADMIN-PASSWORD>`
-- `<TEST-USER-PASSWORD>`
-- `<WAZUH-ADMIN-PASSWORD>`
-- `<SERVER-ADMIN-PASSWORD>`
+PS C:\Users\Administrator> net group "Group Policy Creator Owners" sqladmin /add /domain
 
-Die im historischen Dokument enthaltenen Klartext-Passwörter werden nicht übernommen. fileciteturn2file0
+PS C:\Users\Administrator> net group "Schema Admins" sqladmin /add /domain
+3.8 New GPO
+PowerShell
 
-## 3.4 AD-Prüfung
+PS C:\Users\Administrator> New-GPO -Name DisableAVGPO -Comment "This GPO disables AV on the entire domain"
+3.9 Disabling Antimalware and real-time protection
+PowerShell
+PS C:\Users\Administrator> Set-GPRegistryValue -Name 'DisableAVGPO' -Key "HKLM\Software\Policies\Microsoft\Windows Defender" -ValueName "ServiceKeepAlive" -Type DWORD -Value 0
 
-```powershell
-Get-ADDomain
-Get-ADForest
-Get-DnsServerZone
-dcdiag
-```
+PS C:\Users\Administrator> Set-GPRegistryValue -Name 'DisableAVGPO' -Key "HKLM\Software\Policies\Microsoft\Windows Defender\Real
+-Time Protection" -ValueName "DisableRealtimeMonitoring" -Type DWORD -Value 1
+3.10 Disabling Windows Defender Antivirus, Firewalls
+PowerShell
 
-**Erklärung:** Prüft Domäne, Gesamtstruktur, DNS-Zonen und die grundlegende Funktionsfähigkeit des Domain Controllers.
+PS C:\Users\Administrator> Set-GPRegistryValue -Name DisableAVGPO -Key"HKLM\Software\Policies\Microsoft\Windows Defender" -ValueName "DisableAntiSpyware" -Type DWORD -Value 1
 
----
+PS C:\Users\Administrator> Set-GPRegistryValue -Name DisableAVGPO -Key"HKLM\Software\Policies\Microsoft\WindowsFirewall\StandardProfile" -ValueName "EnableFirewall" -Type DWORD -Value 0
 
-# 04 · Windows Clients
+PS C:\Users\Administrator> Set-GPRegistryValue -Name DisableAVGPO -Key"HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile" -ValueName "EnableFirewall" -Type DWORD -Value 0
 
-## 4.1 Alice-PC
+PS C:\Users\Administrator> Set-GPRegistryValue -Name DisableAVGPO -Key"HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile" -ValueName "EnableFirewall" -Type DWORD -Value 0
+weiter geht es mit 04 · Einrichten der Windows Clients
 
-**IP:** `192.168.42.31`  
-**Rolle:** Windows Client / Domänenmitglied
 
-## 4.2 Bob-PC
+04 · Einrichten der Windows Clients
+4.1 Alice-PC
+IP: 192.168.42.31
+Rolle: Windows Client / Domänenmitglied
 
-**IP:** `192.168.42.30`  
-**Rolle:** Windows Client / Domänenmitglied
+4.2 Bob-PC
+IP: 192.168.42.30
+Rolle: Windows Client / Domänenmitglied
 
-Die historische Dokumentation beschreibt beide Clients als Windows-10-Systeme und bestätigt ihren Beitritt zur Active-Directory-Umgebung. Die damaligen Adressen und die alte Domäne `lab.local` werden nicht übernommen. fileciteturn1file0
+4.3 Domänenbeitritt
+PowerShell
 
-## 4.3 Domänenbeitritt
+Add-Computer -DomainName "purpleteamlab.local" -Credential (Get-Credential) -Restart
+Fügt den jeweiligen Client der aktuellen Domäne hinzu. Die Zugangsdaten werden interaktiv eingegeben.
 
-```powershell
-Add-Computer -DomainName "redteamlab.local" -Credential (Get-Credential) -Restart
-```
+4.4 Validierung
+PowerShell
 
-**Erklärung:** Fügt den jeweiligen Client der aktuellen Domäne hinzu. Die Zugangsdaten werden interaktiv eingegeben.
-
-## 4.4 Validierung
-
-```powershell
-(Get-CimInstance Win32_ComputerSystem).Domain
-nltest /dsgetdc:redteamlab.local
-nslookup dc01.redteamlab.local
+(Get-CimInstance -ClassName Win32_ComputerSystem).Domain 
+nltest /dsgetdc:purpleteamlab.local 
+nslookup dc01.purpleteamlab.local 
 gpresult /r
-```
+Prüft Domänenzugehörigkeit, DC-Ermittlung, DNS-Auflösung und angewendete Gruppenrichtlinien.
 
-**Erklärung:** Prüft Domänenzugehörigkeit, DC-Ermittlung, DNS-Auflösung und angewendete Gruppenrichtlinien.
+weiter geht es mit05 · Einrichten des Debian Multifunktionsserver
 
----
+05 · Einrichten des Debian Multifunktionsserver
+5.1 System
+Hostname: Linux01
+IP: 192.168.42.213
+Betriebssystem: Debian 13
+Rolle: Multifunktionsserver / mehrere bewusst exponierte Dienste
 
-# 05 · Debian 13 Multifunktionsserver
+Der Server erweitert die Angriffsfläche des Labs und erzeugt gleichzeitig zusätzliche Linux-Telemetrie. Die bereitgestellten Dienste werden deshalb als Teil der Baseline dokumentiert.
 
-## 5.1 System
+5.2 Dienste
+Dienst	Port	Zweck
+OpenSSH	22/tcp	Remote Administration
+BIND9	53/tcp + udp	DNS Forward/Reverse
+Postfix	25/tcp	Mail
+ProFTPD	21/tcp	FTP
+Apache 2.4	80/tcp	Web
+ntpsec	123/udp	Zeitdienst
+Samba	445/tcp	SMB / Shared File Storage
+SNMPd	161/udp	Monitoring
+5.3 OpenSSH
+Bash
 
-**Hostname:** `server1.redteamlab.local`  
-**IP:** `192.168.42.213`  
-**Betriebssystem:** Debian 13  
-**Rolle:** Multifunktionsserver / Shared File Storage / mehrere bewusst exponierte Dienste
+sudo apt install openssh-server -y sudo systemctl status ssh
 
-Der Server erweitert die Angriffsfläche des Labs und erzeugt gleichzeitig zusätzliche Linux-Telemetrie. Die bereitgestellten Dienste werden deshalb als Teil der Golden Baseline dokumentiert.
+Installiert den SSH-Server und überprüft anschließend seinen Dienststatus.
 
-## 5.2 Dienste
+5.4 BIND9
+Bash
 
-| Dienst | Port | Zweck |
-|---|---|---|
-| OpenSSH | 22/tcp | Remote Administration |
-| BIND9 | 53/tcp + udp | DNS Forward/Reverse |
-| Postfix | 25/tcp | Mail |
-| ProFTPD | 21/tcp | FTP |
-| Apache 2.4 | 80/tcp | Web |
-| ntpsec | 123/udp | Zeitdienst |
-| Samba | 445/tcp | SMB / Shared File Storage |
-| SNMPd | 161/udp | Monitoring |
-
-## 5.3 OpenSSH
-
-```bash
-sudo apt install openssh-server -y
-sudo systemctl status ssh
-```
-
-**Erklärung:** Installiert den SSH-Server und überprüft anschließend seinen Dienststatus.
-
-## 5.4 BIND9
-
-```bash
 sudo apt install bind9 bind9utils -y
-```
+Installiert den DNS-Server und die zugehörigen Werkzeuge.
 
-**Erklärung:** Installiert den DNS-Server und die zugehörigen Werkzeuge.
+Die aktuelle Konfiguration enthält eine Forward-Zone purpleteamlab.local und eine Reverse-Zone für 192.168.42.0/24.
 
-Die aktuelle Konfiguration enthält eine Forward-Zone `redteamlab.local` und eine Reverse-Zone für `192.168.42.0/24`.
+Bash
 
-```bash
-sudo named-checkconf
-sudo named-checkzone redteamlab.local /etc/bind/db.redteamlab.local
-sudo named-checkzone 42.168.192.in-addr.arpa /etc/bind/db.192.168.42
+sudo named-checkconf 
+sudo named-checkzone purpleteamlab.local /etc/bind/db.purpleteamlab.local 
+sudo named-checkzone 42.168.192.in-addr.arpa /etc/bind/db.192.168.42 
 sudo systemctl restart named
-```
+Prüft Syntax und Zonendateien und startet BIND9 nach erfolgreicher Prüfung neu.
 
-**Erklärung:** Prüft Syntax und Zonendateien und startet BIND9 nach erfolgreicher Prüfung neu.
+Bash
 
-```bash
-nslookup server1.redteamlab.local 192.168.42.213
+nslookup server1.purpleteamlab.local 192.168.42.213
 nslookup 192.168.42.213 192.168.42.213
-```
+Prüft Forward- und Reverse-Auflösung des Servers.
 
-**Erklärung:** Prüft Forward- und Reverse-Auflösung des Servers.
+Architekturhinweis: Die aktuelle Server-Dokumentation beschreibt Linux01 als BIND9-Server für purpleteamlab.local, während DC01 ebenfalls die DNS-Rolle besitzt. Die genaue Rollenverteilung bzw. Weiterleitung wird vor der endgültigen Freigabe als Konsistenzpunkt geprüft.
 
-> **Architekturhinweis:** Die aktuelle Server-Dokumentation beschreibt Server1 als BIND9-Server für `redteamlab.local`, während DC01 ebenfalls die DNS-Rolle besitzt. Die genaue Rollenverteilung bzw. Weiterleitung wird vor der endgültigen Freigabe als Konsistenzpunkt geprüft und nicht stillschweigend verändert.
+5.5 Postfix
+Bash
 
-## 5.5 Postfix
-
-```bash
-sudo apt install postfix -y
-postconf mailname
+sudo apt install postfix -y postconf mailname 
 sudo systemctl status postfix
-```
+lliert den Maildienst, prüft den konfigurierten Mailnamen und kontrolliert den Dienststatus.
 
-**Erklärung:** Installiert den Maildienst, prüft den konfigurierten Mailnamen und kontrolliert den Dienststatus.
+5.6 ProFTPD
+Bash
 
-## 5.6 ProFTPD
-
-```bash
 sudo apt install proftpd -y
-```
-
-**Erklärung:** Installiert den FTP-Server. Der Dienst wird im Labor als kontrollierte zusätzliche Angriffsfläche verwendet.
+Installiert den FTP-Server. Der Dienst wird im Labor als kontrollierte zusätzliche Angriffsfläche verwendet.
 
 Konfiguration:
 
-```text
-ServerName server1.redteamlab.local
-DefaultRoot ~
-```
+Plain Text
 
-**Erklärung:** Setzt den Servernamen und begrenzt Benutzer auf ihr Home-Verzeichnis.
+ServerName server1.redteamlab.local DefaultRoot ~
+Setzt den Servernamen und begrenzt Benutzer auf ihr Home-Verzeichnis.
 
-## 5.7 Apache
+5.7 Apache
+Bash
 
-```bash
 sudo apt install apache2 -y
-```
-
-**Erklärung:** Installiert den Webserver für lokale Webtests.
+Installiert den Webserver für lokale Webtests.
 
 Bei Verwendung des dokumentierten Virtual Hosts:
 
-```bash
-sudo a2dissite 000-default.conf
-sudo a2ensite server1.conf
-sudo apache2ctl configtest
+Bash
+
+sudo a2dissite 000-default.conf 
+sudo a2ensite server1.conf 
+sudo apache2ctl configtest 
 sudo systemctl restart apache2
-```
+Aktiviert den Server1-Virtual-Host, prüft die Apache-Konfiguration und lädt Apache neu.
 
-**Erklärung:** Aktiviert den Server1-Virtual-Host, prüft die Apache-Konfiguration und lädt Apache neu.
+5.8 ntpsec
+Bash
 
-## 5.8 ntpsec
+sudo apt remove openntpd -y 
+sudo apt install ntpsec -y 
+sudo systemctl status ntpsec ntpq -p
+Stellt den Zeitdienst auf ntpsec um und prüft Dienst sowie bekannte Zeitquellen.
 
-```bash
-sudo apt remove openntpd -y
-sudo apt install ntpsec -y
-sudo systemctl status ntpsec
-ntpq -p
-```
+5.9 Samba / Shared File Storage
+Bash
 
-**Erklärung:** Stellt den Zeitdienst auf ntpsec um und prüft Dienst sowie bekannte Zeitquellen.
-
-## 5.9 Samba / Shared File Storage
-
-```bash
 sudo apt install samba smbclient -y
-```
+Installiert Samba und die Client-Werkzeuge für SMB-Tests.
 
-**Erklärung:** Installiert Samba und die Client-Werkzeuge für SMB-Tests.
+Bash
 
-```bash
-sudo mkdir -p /projekte
-sudo groupadd projekte
-sudo chown root:projekte /projekte
+sudo mkdir -p /projekte 
+sudo groupadd projekte 
+sudo chown root:projekte /projekte 
 sudo chmod 775 /projekte
-```
-
-**Erklärung:** Erstellt die gemeinsame Projektfreigabe und ordnet sie einer eigenen Unix-Gruppe zu.
+Erstellt die gemeinsame Projektfreigabe und ordnet sie einer eigenen Unix-Gruppe zu.
 
 Konfigurationsprinzip:
 
-```ini
-[global]
-    workgroup = REDTEAMLAB
-    server string = Samba %v
-    unix password sync = yes
-    passwd program = /usr/bin/passwd %u
-    security = user
-    map to guest = Bad User
+Plain Text
 
-[PROJEKTE]
-    path = /projekte
-    read only = no
-    valid users = @projekte
-    create mask = 0664
-    directory mask = 0775
-```
+[global] workgroup = REDTEAMLAB server string = Samba %v unix password sync = yes passwd program = /usr/bin/passwd %u security = user map to guest = Bad User [PROJEKTE] path = /projekte read only = no valid users = @projekte create mask = 0664 directory mask = 0775
+Die Freigabe PROJEKTE stellt den Shared-File-Bereich bereit. Der Zugriff wird über die Gruppe projekte gesteuert.
 
-**Erklärung:** Die Freigabe `PROJEKTE` stellt den Shared-File-Bereich bereit. Der Zugriff wird über die Gruppe `projekte` gesteuert.
+Bash
 
-```bash
-sudo smbpasswd -a <USERNAME>
-sudo testparm -s
-sudo systemctl restart smbd
+sudo smbpasswd -a <USERNAME> 
+sudo testparm -s 
+sudo systemctl restart smbd 
 sudo systemctl status smbd
-```
+Richtet einen Samba-Zugang für den jeweiligen Testbenutzer ein, prüft die Konfiguration und kontrolliert anschließend den SMB-Dienst.
 
-**Erklärung:** Richtet einen Samba-Zugang für den jeweiligen Testbenutzer ein, prüft die Konfiguration und kontrolliert anschließend den SMB-Dienst.
+5.10 SNMPd
+Plain Text
 
-## 5.10 SNMPd
+agentAddress udp:161 rocommunity <RO-COMMUNITY> 192.168.42.0/24 rwcommunity <RW-COMMUNITY> 192.168.42.0/24
 
+Erklärung: Stellt SNMP für Monitoringtests bereit. Der RW-Zugang ist eine bewusst vorhandene Labor-Angriffsfläche und ausdrücklich keine Produktions-Empfehlung.
 Die dokumentierte SNMP-Konfiguration umfasst einen Read-only-Community-Zugang für das Lab-Netz und zusätzlich einen Read-write-Zugang.
 
-```text
-agentAddress udp:161
-rocommunity <RO-COMMUNITY> 192.168.42.0/24
-rwcommunity <RW-COMMUNITY> 192.168.42.0/24
-```
+Bash
 
-**Erklärung:** Stellt SNMP für Monitoringtests bereit. Der RW-Zugang ist eine bewusst vorhandene Labor-Angriffsfläche und ausdrücklich keine Produktions-Empfehlung.
+sudo systemctl restart snmpd ss -ulnp | grep 161
+Lädt die Konfiguration neu und prüft, ob SNMP auf UDP/161 lauscht.
 
-```bash
-sudo systemctl restart snmpd
-ss -ulnp | grep 161
-```
+weiter geht es mit06 · Kali Linux Attack Platform
 
-**Erklärung:** Lädt die Konfiguration neu und prüft, ob SNMP auf UDP/161 lauscht.
 
----
-
-# 06 · Kali Linux Attack Platform
-
-## 6.1 System
-
-**IP:** `192.168.42.100`  
-**Rolle:** Security Testing / Angriffsplattform
+06 · Kali Linux Attack Platform
+6.1 System
+Hostname: Kali
+IP: 192.168.42.100
+Betriebssystem: Kali-2026.1
+Rolle: Security Testing / Angriffsplattform
 
 Kali dient als zentrale Plattform für Reconnaissance, Security Testing und spätere kontrollierte Angriffsszenarien.
 
-## 6.2 PimpMyKali
+weiter geht es mit 07 · Wazuh, Sysmon und Telemetrie
 
-Die historische Projektdokumentation bestätigt die Installation des PimpMyKali-Skripts. fileciteturn1file0
 
-**Status:** installiert.
+07 · Wazuh, Sysmon und Telemetrie
+7.1 Wazuh
+IP: 192.168.42.20
+Rolle: zentrale Monitoring-/SIEM-Plattform
 
-Konkrete Versionsstände oder nachträgliche Anpassungen werden nicht erfunden, sofern sie nicht in den Projektunterlagen bestätigt sind.
-
-## 6.3 WebSploit
-
-Nach aktueller Projektbestätigung ist zusätzlich die **WebSploit-Erweiterung von Omar Santos** auf der Kali-VM installiert.
-
-**Status:** installiert.
-
-Da die vorliegende historische Markdown-Datei die konkrete Installationsprozedur von WebSploit nicht enthält, wird hier bewusst keine erfundene Schrittfolge dokumentiert. Die tatsächliche Installation ist als bestehender Zustand festgehalten.
-
-## 6.4 Docker / OWASP Juice Shop
-
-Die historische Dokumentation beschreibt die Containerisierung des OWASP Juice Shop. fileciteturn1file0
-
-```bash
-sudo docker run --rm -p 3000:3000 bkimminich/juice-shop:latest
-```
-
-**Erklärung:** Startet den Juice Shop als temporären Docker-Container und veröffentlicht ihn lokal auf Port 3000.
-
-```text
-Firefox → http://127.0.0.1:3000
-```
-
-**Erklärung:** Öffnet die lokal gestartete Webanwendung im Browser. Der Juice Shop dient als kontrolliertes Ziel für Web-Security-Tests.
-
----
-
-# 07 · Wazuh, Sysmon und Telemetrie
-
-## 7.1 Wazuh
-
-**IP:** `192.168.42.20`  
-**Rolle:** zentrale Monitoring-/SIEM-Plattform
-
-Die ältere Dokumentation enthält außerdem einen VMware-spezifischen Hinweis für die Ubuntu-Server-VM:
-
-```text
-mks.enableVulkanPresentation=FALSE
-```
-
-**Erklärung:** Der Eintrag wurde in der historischen Umgebung benötigt, damit die Ubuntu-VM unter VMware Workstation korrekt startet. Er wird als historisch dokumentierter VM-Workaround behandelt und nicht als allgemeine Wazuh-Anforderung dargestellt. fileciteturn1file1
-
-## 7.2 Sysmon
-
+7.2 Sysmon
 Sysmon wird auf den Windows-Systemen eingesetzt, um zusätzliche Prozess-, Netzwerk- und Systemtelemetrie bereitzustellen. Die Daten bilden zusammen mit Windows Event Logs eine Grundlage für spätere Detection Use Cases.
 
-## 7.3 Wazuh Agents
-
-Dokumentiert werden ausschließlich tatsächlich eingerichtete Agents. Die Baseline behauptet daher nicht automatisch, dass Server1 oder Kali über einen Wazuh Agent verfügen.
+7.3 Wazuh Agents
+Dokumentiert werden ausschließlich tatsächlich eingerichtete Agents.
 
 Windows-Prüfung:
 
-```powershell
-Get-Service WazuhSvc
-```
+PowerShell
 
-**Erklärung:** Prüft, ob der Wazuh-Agent-Dienst auf einem Windows-System vorhanden ist und welchen Zustand er besitzt.
+Get-Service WazuhSvc
+Prüft, ob der Wazuh-Agent-Dienst auf einem Windows-System vorhanden ist und welchen Zustand er besitzt.
 
 Linux-Prüfung, sofern ein Agent tatsächlich installiert ist:
 
-```bash
+Bash
+
 systemctl status wazuh-agent
-```
+Prüft den Dienststatus des Linux-Wazuh-Agents.
 
-**Erklärung:** Prüft den Dienststatus des Linux-Wazuh-Agents.
-
-## 7.4 Funktionstest
-
+7.4 Funktionstest
 Vor dem Snapshot wird ein harmloses Testereignis erzeugt, beispielsweise über eine konfigurierte FIM-Änderung oder einen definierten Login-/Logout-Test.
 
-**Prüfkette:**
-
-```text
+Prüfkette:
 Endpunkt
-  ↓
+↓
 Sysmon / Windows Event Log bzw. Linux-Log
-  ↓
+↓
 Wazuh Agent
-  ↓
+↓
 Wazuh Manager
-  ↓
+↓
 Indexer
-  ↓
+↓
 Dashboard
-```
 
-**Erklärung:** Damit wird die gesamte Telemetrie-Kette geprüft und nicht lediglich die Installation eines Dienstes.
+Damit wird die gesamte Telemetrie-Kette geprüft und nicht lediglich die Installation eines Dienstes.
 
----
+weiter geht es mit 08 · Telemetrie- und Detection-Baseline
 
-# 08 · Telemetrie- und Detection-Baseline
+08 · Telemetrie- und Detection-Baseline
 
 Die Golden Baseline bildet den Referenzzustand für spätere Purple-Team-Fälle.
 
-| Quelle | Beispiel | Zweck |
-|---|---|---|
-| Windows Event Logs | Anmeldung / Systemereignisse | Grundlegende Windows-Telemetrie |
-| Sysmon | Prozess-/Netzwerkereignisse | Verhaltensanalyse |
-| Wazuh Agent | Agent Events | zentrale Sammlung |
-| Server1 | Dienst-/Systemlogs | Linux-Telemetrie |
-| Nmap | offene Dienste | Exposure-Baseline |
+Quelle	            Beispiel	                  Zweck
+Windows Event Logs	Anmeldung / Systemereignisse	Grundlegende Windows-Telemetrie
+Sysmon	            Prozess-/Netzwerkereignisse	Verhaltensanalyse
+Wazuh Agent	            Agent Events	            zentrale Sammlung
+Linux01	            Dienst-/Systemlogs	      Linux-Telemetrie
+Nmap	                  offene Dienste	            Exposure-Baseline
 
-Der spätere Use Case soll nicht bei einem Alert beginnen und dort enden. Ziel ist eine nachvollziehbare Kette von Angriff über Telemetrie und Detection bis zur Analyse und Bewertung.
+Der spätere Use Case soll nicht bei einem Alert beginnen und dort enden. 
+Ziel ist eine nachvollziehbare Kette von Angriff über Telemetrie und Detection bis zur Analyse und Bewertung.
 
----
+weiter geht es mit 09 · WLAN - LANCOM - RADIUS
 
-# 09 · WLAN / LANCOM / RADIUS – späterer Ausbau
+09 · WLAN - LANCOM - RADIUS
+Geplanter Aufbau
+•LANCOM Router 730-4G+
+•LANCOM LW500 Access Point
+•eigene RADIUS-VM
+•RADIUS-Authentifizierung
+•Einbindung des LANCOM Routers
+•Einbindung des LANCOM AP
+•Enterprise-WLAN / 802.1X, soweit für den tatsächlichen Aufbau vorgesehen
+•Authentifizierungstests
+•Fehlerszenarien
+•Telemetrie und Monitoring
 
-Dieser Bereich wird **noch nicht als fertiger Bestandteil der aktuellen Golden Baseline freigegeben**.
-
-## Geplanter Aufbau
-
-- LANCOM Router
-- LANCOM LW500 Access Point
-- eigene RADIUS-VM
-- RADIUS-Authentifizierung
-- Einbindung des LANCOM Routers
-- Einbindung des LANCOM AP
-- Enterprise-WLAN / 802.1X, soweit für den tatsächlichen Aufbau vorgesehen
-- Authentifizierungstests
-- Fehlerszenarien
-- Telemetrie und Monitoring
-
-Die historische Datei enthält einen früheren Ubuntu-RADIUS-Server sowie frühere LANCOM-Adressen und Zugangsdaten. Diese Werte werden **nicht** als aktuelle Konfiguration übernommen. fileciteturn2file0
-
-Der RADIUS-Server wird nach dem aktuellen Stand neu aufgebaut. Anschließend wird die WLAN-Umgebung geprüft und als Erweiterung in diese Golden Baseline aufgenommen.
-
----
+weiter geht es mit 10 · Vollständiges Baseline-Prüfprotokoll
 
 # 10 · Vollständiges Golden-Baseline-Prüfprotokoll
 
