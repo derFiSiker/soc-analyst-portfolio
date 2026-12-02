@@ -6,7 +6,7 @@ import Home from "./pages/Home";
 import CaseStudyPage from "./pages/CaseStudyPage";
 import LegalPage from "./pages/LegalPage";
 
-/** Signal Trace: global dark theme required for the carbon, slate, and acid-green SOC portfolio experience. */
+/** Signal Trace: global dark theme required for the carbon, slate, and BVB09 Yellow SOC portfolio experience. */
 
 
 function Router() {

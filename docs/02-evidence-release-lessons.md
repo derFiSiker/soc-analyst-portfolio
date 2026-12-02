@@ -1,74 +1,32 @@
-# Room 00 · Evidenz, Release Gate und Lessons Learned
+# Room 00 · Evidenz und Release Gate
 
-## Evidenzprinzip
+## Aktueller Stand im Repository
 
-Die Evidenz soll eine Aussage belegen, nicht möglichst viele Bildschirmfotos sammeln. Jede Datei erhält einen Zeitstempel und einen kurzen Zweck. Rohlogs bleiben lokal; veröffentlicht werden nur bereinigte Auszüge.
+Im Verzeichnis `evidence/` liegt derzeit nur `README.md`; technische Screenshots, Exporte und Netzwerkprüfungen sind nicht eingecheckt. Es gibt damit aktuell keine Evidenzdateien, anhand derer ein vollständiger Room-00-Abschluss geprüft werden kann. Die Vorlagen für Register und Timeline liegen unter `templates/`.
 
-| Evidenz | Mindestinhalt | Datei |
-|---|---|---|
-| Topologie | RedTeamLab, VMnet4, Rollen und IPs | `evidence/topology-sanitized.png` |
-| Wazuh-Gesundheit | drei aktive Dienste oder Dashboard-Zustand | `evidence/wazuh-health-sanitized.png` |
-| Agenten | DC-01 und ALICE-01 mit Status Active | `evidence/agents-active-sanitized.png` |
-| Netzwerk | Ping/HTTP-Nachweis ohne private Hostdetails | `evidence/network-validation.txt` |
-| Timeline | Vorbereitung, Enrollment, Baseline, Abschluss | `docs/timeline.md` |
-| Grenzen | nicht überwachte Systeme und offene Baseline-Punkte | `docs/limitations.md` |
+## Evidenzregeln
 
-## Bereinigung vor GitHub
-
-Vor dem Commit müssen Passwörter, Wazuh-Enrollment-Keys, API-Tokens, Session-Cookies, MAC-Adressen, private Hostpfade und unnötige personenbezogene Daten entfernt werden. Auch Screenshots aus VMware sollten keine privaten Desktopbereiche zeigen. Falls ein Secret versehentlich committed wurde, reicht das Löschen der Datei nicht; das Secret muss widerrufen beziehungsweise rotiert werden.
+Jeder Nachweis soll eine konkrete Aussage stützen. Im Register `templates/evidence-index.md` die ID, Datei, Quelle, Zeit samt Zeitzone, Zweck und Einschränkungen eintragen. Originale unverändert halten; öffentliche Kopien vorab bereinigen. Zugangsdaten, Tokens, Cookies, Schlüssel, MAC-Adressen und private Hostpfade nicht veröffentlichen. Rohlogs und personenbezogene Daten gehören nicht in das öffentliche Repository.
 
 ## Release Gate
 
+Status offen lassen, bis aktuelle Nachweise vorliegen. Eine ausgefüllte Checkliste ersetzt keine technische Evidenz.
+
 | Bereich | Prüfschritt | Status |
 |---|---|---|
-| Scope | Nur eigene VMs und RedTeamLab betroffen | [ ] |
-| Snapshots | Start-Snapshots und Zwischen-Snapshots vorhanden | [ ] |
-| WAZUH-01 | Manager, Indexer, Dashboard `active` | [ ] |
-| WAZUH-01 | Dashboard unter `192.168.42.20` erreichbar | [ ] |
-| DC-01 | `192.168.42.40/24` und Wazuh-Agent `Active` | [ ] |
-| ALICE-01 | reale IP dokumentiert und Agent `Active` | [ ] |
-| NAT | nach Downloads getrennt | [ ] |
-| DNS/Zeit | relevante Auflösung und Zeitstatus geprüft | [ ] |
-| Evidenz | Screenshots und Ausgaben bereinigt | [ ] |
-| Dokumentation | Timeline, Grenzen und Lessons Learned ausgefüllt | [ ] |
+| Scope | Nur freigegebene eigene VMs und Netze einbezogen | offen |
+| Ausgangslage | Adapter, IPs, relevante Dienste und Zeitbezug dokumentiert | offen |
+| WAZUH-01 | aktueller Dienst-/Dashboard-Zustand belegt | offen |
+| Agents | Status je eingeschlossenem Host belegt | offen |
+| NAT / Bridged | tatsächlicher Zustand während der Prüfung dokumentiert | offen |
+| Telemetrie | harmlose Baseline-Aktivität und Ergebnis belegt | offen |
+| Evidenz | bereinigt, referenziert und mit Zeit/Quelle versehen | offen |
+| Grenzen | fehlende Systeme und offene Fragen dokumentiert | offen |
 
-**Freigabeentscheidung:** `PASS` / `FAIL`  
-**Freigabe durch:** ____________________  
-**Zeitpunkt:** ____________________  
-**Snapshotname:** `SIEM_BASELINE_READY` / ____________________
-
-## Rollback
-
-Bei einem Fehler wird zunächst der letzte sinnvolle Snapshot identifiziert. Vor dem Restore werden relevante Evidenzdateien kopiert. Danach wird dokumentiert, welcher Snapshot verwendet wurde, welche Änderung damit verworfen wurde und ob der nächste Durchlauf eine andere Reihenfolge benötigt. Ein Restore ist kein Ersatz für eine Lessons-Learned-Notiz.
+**Freigabe:** offen  
+**Zeitpunkt und Prüfer:** nach Durchführung eintragen  
+**Snapshot:** nur tatsächlichen Snapshot-Namen und Zeitpunkt angeben
 
 ## Lessons Learned
 
-### Was war die wichtigste Erkenntnis?
-
-____________________________________________________________
-
-### Welche Beobachtung ist tatsächlich belegt?
-
-____________________________________________________________
-
-### Welche Annahme war falsch oder unvollständig?
-
-____________________________________________________________
-
-### Welche Telemetrie fehlte?
-
-____________________________________________________________
-
-### Welche eine Verbesserung wird als Nächstes priorisiert?
-
-____________________________________________________________
-
-### Was wird ausdrücklich nicht behauptet?
-
-____________________________________________________________
-
-## Portfolio-fähige Kurzfassung
-
-> In Room 00 wurde eine isolierte Wazuh-SIEM-Basis auf RedTeamLab aufgebaut. WAZUH-01 wurde über `192.168.42.20` validiert, DC-01 als Windows-Agent registriert und die Agentenkommunikation nach einer kontrollierten Wartungsphase ohne NAT bestätigt. Die Abschlussbewertung trennt nachgewiesene Telemetrie von noch offenen Sensorik- und Baseline-Punkten.
-
-Diese Kurzfassung darf erst veröffentlicht werden, wenn die darin genannten Schritte tatsächlich abgeschlossen und mit bereinigter Evidenz belegt sind.
+Nach einem Durchlauf die konkreten Beobachtungen und Verbesserungen in [`templates/WORKING-NOTES.md`](../templates/WORKING-NOTES.md) beziehungsweise der Fallakte festhalten. Keine vorformulierte Portfolio-Zusammenfassung als Ergebnis übernehmen, bevor sie durch aktuelle Evidenz gedeckt ist.

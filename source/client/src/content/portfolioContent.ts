@@ -62,8 +62,8 @@ export const portfolioContent = {
       ],
       educationTitle: "Ausbildung & Weiterbildung",
       education: [
-        { period: "2023 — 2026", title: "Fachinformatiker für Systemintegration", organization: "Umschulung · cadata Bildungs GmbH, Duisburg", detail: "IHK-Abschlussprüfung im Januar 2026 erfolgreich bestanden." },
-        { period: "2000 — 2003", title: "Elektroinstallateur", organization: "IHK · Kaltzey", detail: "IHK-Abschlussprüfung im Juni 2003." },
+        { period: "2023 — 2026", title: "Fachinformatiker für Systemintegration", organization: "Umschulung · cimdata Bildungsakademie GmbH, Duisburg", detail: "IHK-Abschlussprüfung im Januar 2026 erfolgreich bestanden." },
+        { period: "2000 — 2003", title: "Elektroinstallateur", organization: "Ausbildung · Elektro Kalitzky", detail: "IHK-Abschlussprüfung im Juni 2003." },
         { period: "Q1 / 2026", title: "TryHackMe Pre-SOC & SOC101", organization: "Abgeschlossene Trainings", detail: "Grundlagen- und SOC-Training mit praktischen Security-Lab-Übungen." },
         { period: "01 / 2027", title: "CompTIA Network+", organization: "Weiterbildung · Präsenzprüfung geplant", detail: "Vorbereitung auf Netzwerkanalyse, Protokollhierarchien und Troubleshooting." },
       ],
@@ -115,7 +115,7 @@ platform: {
       heading: ["Lernen als", "nachvollziehbarer Pfad."],
       intro: "Qualifikationen und Trainings, aus denen die aktuelle SOC-Ausrichtung entsteht.",
       items: [
-        { date: "01 / 2026", status: "Abgeschlossen", title: "Fachinformatiker für Systemintegration (IHK)", detail: "Umschulung bei cadata Bildungs GmbH; IHK-Abschlussprüfung erfolgreich bestanden." },
+        { date: "01 / 2026", status: "Abgeschlossen", title: "Fachinformatiker für Systemintegration (IHK)", detail: "Umschulung bei cimdata Bildungsakademie GmbH; IHK-Abschlussprüfung erfolgreich bestanden." },
         { date: "Q1 / 2026", status: "Abgeschlossen", title: "TryHackMe Pre-SOC", detail: "Grundlagenorientiertes SOC-Training mit praktischen Security-Lab-Übungen." },
         { date: "Q1 / 2026", status: "Abgeschlossen", title: "SOC101 Course", detail: "Security-Operations-Center-Grundlagen mit Fokus auf Monitoring, Detection und Response." },
         { date: "IN VORBEREITUNG", status: "Geplant", title: "CompTIA Network+", detail: "Netzwerkanalyse, Protokollhierarchien und Troubleshooting als Vertiefung der operativen Basis." },
@@ -214,8 +214,8 @@ platform: {
       ],
       educationTitle: "Education & development",
       education: [
-        { period: "2023 — 2026", title: "Systems Integration Specialist", organization: "Retraining · cadata Bildungs GmbH, Duisburg", detail: "Successfully passed the IHK final examination in January 2026." },
-        { period: "2000 — 2003", title: "Electrical Installer", organization: "IHK · Kaltzey", detail: "IHK final examination in June 2003." },
+        { period: "2023 — 2026", title: "Systems Integration Specialist", organization: "Retraining · cimdata Bildungsakademie GmbH, Duisburg", detail: "Successfully passed the IHK final examination in January 2026." },
+        { period: "2000 — 2003", title: "Electrical Installer", organization: "Apprenticeship · Elektro Kalitzky", detail: "IHK final examination in June 2003." },
         { period: "Q1 / 2026", title: "TryHackMe Pre-SOC & SOC101", organization: "Completed training", detail: "Foundational SOC training with practical security lab exercises." },
         { period: "01 / 2027", title: "CompTIA Network+", organization: "Professional development · in-person exam scheduled", detail: "Preparing in network analysis, protocol hierarchies, and troubleshooting." },
       ],
@@ -247,7 +247,7 @@ platform: {
       ],
     },
     skills: { marker: "Capability map", heading: ["Operational foundation,", "made visible."], intro: "Capabilities from professional practice, systems integration, and active security learning.", note: "Indicators reflect the current portfolio focus. Their value is in resilient environments, clear documentation, and repeatable operating workflows — not isolated tool names.", status: "ACTIVE STATUS", active: "Practice & build", items: [["Security Operations", "SIEM · log analysis · detection · triage", 82], ["Windows & Active Directory", "GPO · roles · endpoint visibility", 88], ["Networks & Firewall", "VLAN · VPN · DNS · packet analysis", 90], ["Virtualisation", "VMware · lab architecture · servers", 86], ["Linux & Security Labs", "Kali · Wazuh · vulnerability scanning", 79], ["Automation & Documentation", "PowerShell · technical documentation", 76]] },
-    learning: { marker: "Learning Journey", heading: ["Learning as a", "traceable path."], intro: "Qualifications and training that establish the current SOC direction.", items: [{ date: "01 / 2026", status: "Completed", title: "Systems Integration Specialist (IHK)", detail: "Reskilling with cadata Bildungs GmbH; IHK final examination successfully completed." }, { date: "Q1 / 2026", status: "Completed", title: "TryHackMe Pre-SOC", detail: "Foundational SOC training with hands-on security lab exercises." }, { date: "Q1 / 2026", status: "Completed", title: "SOC101 Course", detail: "Security operations centre fundamentals focused on monitoring, detection, and response." }, { date: "IN PROGRESS", status: "Planned", title: "CompTIA Network+", detail: "Network analysis, protocol hierarchies, and troubleshooting to deepen the operational foundation." }] },
+    learning: { marker: "Learning Journey", heading: ["Learning as a", "traceable path."], intro: "Qualifications and training that establish the current SOC direction.", items: [{ date: "01 / 2026", status: "Completed", title: "Systems Integration Specialist (IHK)", detail: "Reskilling with cimdata Bildungsakademie GmbH; IHK final examination successfully completed." }, { date: "Q1 / 2026", status: "Completed", title: "TryHackMe Pre-SOC", detail: "Foundational SOC training with hands-on security lab exercises." }, { date: "Q1 / 2026", status: "Completed", title: "SOC101 Course", detail: "Security operations centre fundamentals focused on monitoring, detection, and response." }, { date: "IN PROGRESS", status: "Planned", title: "CompTIA Network+", detail: "Network analysis, protocol hierarchies, and troubleshooting to deepen the operational foundation." }] },
     caseStudies: [
 {
   id: "siem-implementation",

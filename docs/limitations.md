@@ -1,18 +1,22 @@
 # Room 00 · Grenzen und offene Punkte
 
-Diese Datei wird während der Durchführung aktualisiert. Ein offener Punkt ist kein Fehler, solange er sichtbar dokumentiert und nicht als abgeschlossen behauptet wird.
+## Stand der Repository-Nachweise
 
-| Punkt | Status | Nächste Prüfung |
+Die technischen Labordaten in den Dokumenten und Portfolio-Inhalten sind zum Teil Zielwerte oder frühere Beobachtungen. Im aktuellen Repository liegt unter `evidence/` noch kein technischer Nachweis. Daher werden die folgenden Punkte nicht als aktuell verifiziert behandelt:
+
+| Punkt | Stand | Erforderliche Prüfung |
 |---|---|---|
-| ALICE-01 reale IP | offen | `Get-NetIPConfiguration` |
-| ALICE-01 Agent | offen | Dashboard: `Active` |
-| Bob-PC | außerhalb Room-00-Minimum | späterer Endpoint-Room |
-| Server1/DNS-Rollenverteilung | offen | separate Golden-Baseline-Prüfung |
-| Kali-Agent/Sensorik | offen | nur im späteren Discovery-Profil |
-| VMnet0/Bridged Dual-Host-Pfad | nicht Room-00-Scope | separate Architekturprüfung |
-| PentestNet/HiddenNet | später | erst nach eigenem Snapshot |
-| RADIUS/WLAN | nicht freigegeben | separater Neuaufbau |
+| RedTeamLab / VMnet4 | Referenzwert, aktueller Adapterzustand unbelegt | VMware-Adapter und Gast-IP erfassen |
+| WAZUH-01 und Dienste | frühere/dokumentierte Werte, aktueller Status unbelegt | VM und Dienste vor Ort prüfen |
+| DC-01 Agent | frühere/dokumentierte Werte, aktueller Status unbelegt | Dienst und Dashboardstatus belegen |
+| ALICE-01 IP und Agent | offen | reale IP ermitteln, Agent separat verifizieren |
+| Bob-PC | außerhalb des dokumentierten Room-00-Minimums | nur in eigenem Endpoint-Scope behandeln |
+| Server1 und DNS-Rollen | offen | aktuelle Rollenverteilung prüfen |
+| Kali-Agent / Sensorik | nicht Teil des Room-00-Minimums | separater Discovery-Scope |
+| VMnet0 / Bridged Dual-Host-Pfad | Architekturfrage offen | separat validieren |
+| PentestNet / HiddenNet | historische oder geplante Segmente | nicht als aktiv annehmen |
+| RADIUS / WLAN | nicht für Room 00 freigegeben | separate Planung und Freigabe |
 
 ## Beobachtungsgrenzen
 
-Room 00 beweist die Wazuh-Agentenkommunikation der eingeschlossenen Windows-Systeme. Es beweist nicht automatisch vollständige Netzwerk- oder Domain-Telemetrie für VMs ohne Agenten, für historische Netze oder für das später geplante WLAN/RADIUS-Segment.
+Ein Agentenstatus belegt für sich allein keine vollständige Netzwerk- oder Domain-Telemetrie. Aussagen über nicht eingeschlossene VMs, historische Netze oder geplante WLAN-/RADIUS-Segmente benötigen eigene Messungen und Evidenz. Ergebnisse und offene Punkte nach einem Durchlauf mit IDs in `templates/evidence-index.md` und der Fallakte verknüpfen.

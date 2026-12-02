@@ -58,10 +58,10 @@ Fachinformatiker für Systemintegration mit praktischer Erfahrung in Netzwerk-, 
 - Korrelation der Event-IDs 4624, 4688 und 4769 zur Einordnung auffälliger Anmeldungen, Prozessstarts und Kerberos-TGS-Anfragen
 
 == Ausbildung & Weiterbildung
-#edu(institution: "cadata Bildungs GmbH", location: "Duisburg", dates: "2023 — 2026", degree: "Umschulung zum Fachinformatiker für Systemintegration")
+#edu(institution: "cimdata Bildungsakademie GmbH", location: "Duisburg", dates: "2023 — 2026", degree: "Umschulung zum Fachinformatiker für Systemintegration")
 - IHK-Abschlussprüfung erfolgreich bestanden (01/2026)
 
-#edu(institution: "IHK", location: "Kaltzey", dates: "2000 — 2003", degree: "Ausbildung zum Elektroinstallateur")
+#edu(institution: "IHK", location: "Elektro Kalitzky", dates: "2000 — 2003", degree: "Ausbildung zum Elektroinstallateur")
 - IHK-Abschlussprüfung (06/2003)
 
 - *TryHackMe Pre-SOC und SOC101:* abgeschlossene Grundlagen- und SOC-Trainings

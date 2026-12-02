@@ -1,41 +1,36 @@
 # Golden-Baseline-Abgleich für Room 00
 
-## Zweck
+## Zweck und Quellen
 
-Dieses Dokument verhindert, dass historische Architektur, aktuelle Validierung und zukünftige Planung unbemerkt vermischt werden. Die Informationsquelle ist `reference/Purple_Team_HomeLab_Golden_Baseline_v2.md`; die nachfolgenden Room-00-Festlegungen berücksichtigen zusätzlich die praktisch bestätigten Schritte aus dem aktuellen Projektstand.
+Diese Datei hält Referenzwerte und offene Prüfungen auseinander. Die Golden Baseline liegt in [`reference/Purple_Team_HomeLab_Golden_Baseline_v2.md`](../reference/Purple_Team_HomeLab_Golden_Baseline_v2.md). Die Portfolio-Inhalte beschreiben Room 00 zusätzlich in `source/client/src/content/portfolioContent.ts` und `source/client/src/pages/CaseStudyPage.tsx`.
 
-## Verbindliche Room-00-Fakten
+Die Werte unten sind dokumentierte Referenz- beziehungsweise Zielwerte. Sie sind durch den aktuellen Repository-Inhalt allein nicht als Zustand des Labors bestätigt: `evidence/` enthält derzeit keine technischen Nachweisdateien.
 
-| Thema | Für Room 00 verwendeter Wert | Nachweis |
+## Dokumentierte Room-00-Werte
+
+| Thema | Dokumentierter Wert | Aktueller Nachweisstand |
 |---|---|---|
-| Netz | RedTeamLab `192.168.42.0/24` | VMware Virtual Network Editor und Gasttests |
-| WAZUH-01 | `192.168.42.20/24`, Interface `ens33` | `ip -br address`, `ip route` |
-| DC-01 | `192.168.42.40/24`, `Ethernet1`, Prefix 24 | `Get-NetIPAddress`, `Get-NetAdapter` |
-| WAZUH-01-Dienste | Manager, Indexer, Dashboard `active` | `systemctl is-active` |
-| Dashboard | HTTPS erreichbar, Weiterleitung zur Loginseite | `curl.exe -k -I` mit `302 Found` |
-| DC-01-Agent | Version 4.14.7, Status `Active` | Wazuh Agents Summary |
-| NAT | nur temporär für Agent-Download; danach getrennt | VMware-Adapterprüfung |
-| WAZUH-Snapshot | `WAZUH_01_ROOM00_NETWORK_READY` | VMware Snapshot Manager |
-| DC-Snapshot | `DC_01_WAZUH_AGENT_ACTIVE` | VMware Snapshot Manager |
+| RedTeamLab | `192.168.42.0/24`, VMnet4 / Host-only | Referenzwert; aktuelle Adapterprüfung fehlt |
+| WAZUH-01 | `192.168.42.20/24` | Referenzwert; aktueller VM- und Dienststatus nicht belegt |
+| DC-01 | `192.168.42.40/24` | Referenzwert; aktueller VM- und Agentenstatus nicht belegt |
+| ALICE-01 | IP vor Verwendung auslesen | offen; weder IP noch Agentenstatus belegt |
+| NAT | nur für dokumentierte Wartung temporär verbinden | Sollvorgabe; aktueller Adapterzustand nicht belegt |
+| Snapshots | Namen in den Labornotizen aufgeführt | aktuelle Existenz/Zeitpunkte nicht belegt |
 
-## Abweichungen und offene Punkte
+## Abweichungen und offene Prüfungen
 
-| Aussage der Golden Baseline | Room-00-Entscheidung | Status |
+| Thema | Dokumentierte Einordnung | Nächster Nachweis |
 |---|---|---|
-| Alice `192.168.42.31` | Vor Enrollment auslesen; nicht automatisch setzen | offen |
-| Bob `192.168.42.30` | Nicht für die minimale Room-00-Aktivierung erforderlich | später |
-| Kali `192.168.42.100` | Für Room 00 ausgeschaltet | später |
-| Server1 `192.168.42.213` | Nicht für Room 00 erforderlich; Dienste später verifizieren | offen |
-| VMnet0/Bridged als Dual-Host-Pfad | Nicht mit dem validierten VMnet4-Room verwechseln | Architekturentscheidung offen |
-| PentestNet/HiddenNet | Historische beziehungsweise spätere Segmente | nicht in Room 00 aktivieren |
-| RADIUS/WLAN | Noch nicht als Golden Baseline freigegeben | später |
-| DNS-Rolle Server1/DC-01 | Konsistenzprüfung erforderlich | offen |
-| Sysmon-Abdeckung | Nur dokumentieren, was tatsächlich installiert ist | offen |
+| Bob-PC (`192.168.42.30`) | nicht Teil des Room-00-Minimums | nur für einen späteren Endpoint-Room prüfen |
+| Kali (`192.168.42.100`) | spätere Discovery-/Detection-Nutzung | eigener Scope und Snapshot |
+| Server1 (`192.168.42.213`) | Rolle und DNS-Verteilung offen | aktuelle Konfiguration separat prüfen |
+| VMnet0 / Bridged | möglicher späterer Dual-Host-Pfad | Architekturprüfung; nicht mit VMnet4 vermischen |
+| PentestNet / HiddenNet | historische oder geplante Segmente | nicht als aktiv annehmen |
+| RADIUS / WLAN | nicht für Room 00 freigegeben | separate Planung erforderlich |
+| Sysmon-Abdeckung | nicht aus den vorhandenen Dateien ersichtlich | Installation und Konfiguration je Host belegen |
 
 ## Freigaberegel
 
-Eine globale „Golden Baseline“ wird erst nach Prüfung der offenen Punkte freigegeben. Room 00 darf trotzdem als **SIEM Foundation** abgeschlossen werden, weil sein Scope absichtlich auf WAZUH-01, DC-01, ALICE-01 und RedTeamLab begrenzt ist.
+Room 00 darf als abgeschlossen oder aktuell validiert bezeichnet werden, wenn die zugehörigen Schritte tatsächlich ausgeführt und die Nachweise bereinigt in `evidence/` abgelegt sowie in `templates/evidence-index.md` referenziert wurden. Bis dahin bleiben die Angaben Referenzwerte, Plan oder offene Punkte.
 
-## Nicht veröffentlichen
-
-Die Referenzdatei kann historische Platzhalter, interne Pfade oder technische Details enthalten. Vor einem öffentlichen GitHub-Upload werden alle Passwörter, Schlüssel, MAC-Adressen, privaten Hostpfade, persönlichen Daten und unbestätigten Behauptungen entfernt oder als Platzhalter markiert.
+Vor einer Veröffentlichung persönliche Daten, interne Hostpfade, Zugangsdaten, Schlüssel, MAC-Adressen und nicht bestätigte Aussagen entfernen oder anonymisieren.

@@ -49,10 +49,10 @@ Ich verbinde Systemintegration mit Security Operations: aus Netzwerk-, Identity-
 - Strukturierte Netzwerkverkabelung (Kupfer/LWL), technische Dokumentation, USV-Prüfungen sowie Hardware- und Fehlerdiagnose
 
 == Ausbildung & Learning Journey
-#edu(institution: "cadata Bildungs GmbH", location: "Duisburg", dates: "2023 — 2026", degree: "Fachinformatiker für Systemintegration")
+#edu(institution: "cimdata Bildungsakademie GmbH", location: "Duisburg", dates: "2023 — 2026", degree: "Fachinformatiker für Systemintegration")
 - IHK-Abschlussprüfung erfolgreich bestanden (01/2026); TryHackMe Pre-SOC und SOC101 abgeschlossen
 
-#edu(institution: "IHK", location: "Kaltzey", dates: "2000 — 2003", degree: "Elektroinstallateur")
+#edu(institution: "IHK", location: "Elektro Kalitzky", dates: "2000 — 2003", degree: "Elektroinstallateur")
 - IHK-Abschlussprüfung (06/2003)
 
 - *Nächster Schritt:* CompTIA Network+ in Vorbereitung — Netzwerkanalyse, Protokollhierarchien und Troubleshooting

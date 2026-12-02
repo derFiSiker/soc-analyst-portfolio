@@ -139,8 +139,8 @@ Fragestellung; kurze Beschreibung der tatsächlich durchgeführten Simulation; w
 
 **Veröffentlichung:** Keine Geheimnisse; lesbare Abbildungen; keine stärkeren Aussagen als Belege; Room und LinkedIn konsistent; Build und Links geprüft.
 
-## 11. ROOM-01
-ROOM-01 wird erneut durchgeführt. Frühere Dokumente dienen als Vorwissen, nicht als Belege der neuen Durchführung. Bestätigte Labordaten werden wiederverwendet. Debian `192.168.42.213` muss im Room00-Systemkontext und Diagramm sichtbar sein. Frühere Regeluntersuchungen werden als Vorbefund gekennzeichnet. Neue Schritte und Belege erhalten neue IDs. Alte und neue Evidenzen nicht vermischen.
+## 11. Wiederholte Durchläufe
+Bei einer erneuten Durchführung frühere Dokumente als Vorwissen kennzeichnen, nicht als Belege des neuen Durchlaufs. Neue Schritte und Belege erhalten neue IDs. Alte und neue Evidenzen nicht vermischen. Hostnamen, IP-Adressen und Rollen nur dann als aktuell bestätigt übernehmen, wenn sie im jeweiligen Scope erneut geprüft wurden.
 
 ## 12. Pflege
 Workflow nur erweitern, wenn die Praxiserprobung einen konkreten Bedarf zeigt. Keine zusätzlichen Formulare ohne Nutzen. Nicht relevante Felder dürfen als `Nicht anwendbar`, unbekannte als `Offen` markiert werden.

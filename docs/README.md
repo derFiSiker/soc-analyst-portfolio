@@ -1,46 +1,29 @@
-# Purple Team Home Lab – SOC Use-Case Workflow v1.0
+# Dokumentation
 
-Arbeitsfähiger Markdown-Baukasten für Planung, Durchführung, Evidenz, Analyse und Veröffentlichung eines SOC-Use-Cases. Ausgelegt auf VS Code, das bestehende GitHub-Repository, GitHub Actions und die bestehende IONOS-Veröffentlichung. Keine zusätzliche Dokumentationsplattform erforderlich.
-
-## Prinzip
-**Eine zentrale Fallakte pro Use-Case, ein Evidenzregister, mehrere daraus abgeleitete Ergebnisse.**
-
-Die interne Fallakte ist die Quelle der Wahrheit. Room und LinkedIn werden daraus abgeleitet. Geplantes, tatsächlich ausgeführtes und nachgewiesenes Verhalten bleibt getrennt.
+Dieses Repository enthält zwei Bereiche: die Portfolio-Website und die Dokumentation des Purple-Team-Heimlabors. Die Website wird aus `source/` gebaut. Die Labordokumentation liegt in `docs/`, die wiederverwendbaren Arbeitsvorlagen in `templates/` und die Baseline-Referenz in `reference/`.
 
 ## Dateien
-- `WORKFLOW.md` – Arbeitsprozess und Qualitätskontrollen
-- `templates/CASE.md` – zentrale Fallakte
-- `templates/USE-CASE-SPEC.md` – Planung und Detection-Spezifikation
-- `templates/EVIDENCE-REGISTER.md` – Evidenzverwaltung
-- `templates/WORKING-NOTES.md` – laufende Notizen
-- `templates/TEST-REPORT.md` – tatsächlicher Test und Ergebnis
-- `templates/SOC-PLAYBOOK.md` – Analystenablauf / SOP
-- `templates/ROOM-PUBLICATION.md` – ausführlicher Website-Room
-- `templates/LINKEDIN-PUBLICATION.md` – Kurzveröffentlichung
-- `templates/ROOM-00-UPDATE-PLAN.md` – Vorschläge für Room00
-- `examples/ROOM-01-START.md` – Startpunkt für die erneute ROOM-01-Durchführung
 
-## Vorgeschlagene Repository-Struktur
+- [`00-golden-baseline-reconciliation.md`](00-golden-baseline-reconciliation.md): Referenzwerte, Abweichungen und Verifikationsbedarf für Room 00.
+- [`01-room00-execution.md`](01-room00-execution.md): Runbook für einen Room-00-Durchlauf; kein ausgefülltes Ausführungsprotokoll.
+- [`02-evidence-release-lessons.md`](02-evidence-release-lessons.md): Evidenzregeln und noch auszufüllendes Release Gate.
+- [`limitations.md`](limitations.md): offene Punkte und Grenzen der dokumentierten Aussagen.
+- [`WORKFLOW.md`](WORKFLOW.md): allgemeiner Ablauf für SOC-Use-Cases.
+
+## Aktueller Repository-Aufbau
+
 ```text
-repository/
-├── docs/
-│   ├── workflow/WORKFLOW.md
-│   ├── workflow/templates/
-│   └── lab-baseline/
-├── rooms/
-│   ├── room-00-lab-environment/  # bestehenden Room00 gezielt aktualisieren
-│   └── room-01-network-discovery/
-│       ├── case/
-│       ├── evidence/
-│       │   ├── screenshots/
-│       │   ├── logs/
-│       │   ├── command-output/
-│       │   └── evidence-register.md
-│       ├── notes/
-│       └── publish/
-└── .github/workflows/            # vorhandene Actions weiterverwenden
+docs/                 Labordokumentation und Workflow
+evidence/             README; derzeit keine Evidenzdateien
+reference/            Golden-Baseline-Referenz
+templates/            Vorlagen für Fallakte, Scope, Timeline und Evidenz
+cv-source/            editierbare Typst-CV-Quellen und finale PDFs
+source/               React/Vite-Portfolio, Inhalte und IONOS-Build
+static-site/          statischer Website-Stand im Repository-Root
 ```
-Das ist eine Zielstruktur, keine Behauptung über die aktuelle Repository-Struktur. Bestehende Build- und URL-Konventionen werden übernommen.
 
-## Statusmodell
-`Draft` → `Planned` → `Ready` → `In Progress` → `Technically Tested` → `Analysis Complete` → `Published` → `Closed`. Bei Blockaden `Blocked` verwenden. Ein technisch durchgeführter Test kann eine offene Detection-Frage haben. Ein ausgelöster Alert bedeutet nicht automatisch, dass die beabsichtigte Technik spezifisch erkannt wurde.
+Die Ordner `source/ionos-static/` und `static-site/` enthalten Deployment-Ausgaben. Die maßgebliche IONOS-Ausgabe wird aus `source/` mit `pnpm build:ionos` erzeugt und liegt danach in `source/ionos-static/`. Quelldateien und Deployment-Kopien können deshalb denselben Inhalt enthalten.
+
+## Aussagekraft
+
+Dokumentierte Sollwerte und historische Beobachtungen sind keine aktuelle Verifikation. `evidence/` enthält momentan nur eine README-Datei. Deshalb gelten Statusangaben zu laufenden VMs, Agenten, Diensten, Snapshots oder Netzpfaden erst dann als bestätigt, wenn aktuelle Nachweise ergänzt und im Evidenzregister referenziert wurden.
