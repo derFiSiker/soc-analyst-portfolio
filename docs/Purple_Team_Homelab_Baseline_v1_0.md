@@ -1,11 +1,12 @@
-# Purple Team Home Lab – Golden Baseline
+# 00 · PurpleTeam Homelab Baseline
 
 > **Dokumentationsstand:** 01.12.2026  
 > **Status:** Konsolidierter technischer Stand der baseline
 
 ## Dokumentationszweck
 
-Diese Dokumentation beschreibt den aktuell bestätigten Aufbau des persönlichen Purple-Team-Home-Labs. Sie dient als:
+Diese Dokumentation beschreibt den aktuell bestätigten Aufbau des persönlichen PurpleTeam Homelab. 
+Sie dient als:
 
 1. technische Referenz für den späteren Wiederaufbau,
 2. reproduzierbare Dokumentation für technisch versierte Dritte,
@@ -13,20 +14,10 @@ Diese Dokumentation beschreibt den aktuell bestätigten Aufbau des persönlichen
 
 Die Dokumentation beschreibt nicht nur, **was** installiert wurde, sondern stellt – soweit die vorhandenen Informationen dies zulassen – den Zusammenhang zwischen **Technik → Angriff → Telemetrie → Detection → Analyse → Bewertung → Erkenntnis** her.
 
----
-
-00 · Purple Team Lab  Baseline
-Dokumentationszweck
-Diese Dokumentation beschreibt den aktuell bestätigten Aufbau meines persönlichen PurpleTeam Homelab.
-Sie dient als:
-
-Technische Referenz für den späteren Wiederaufbau,
-Grundlage für spätere öffentliche Darstellungen auf Website, GitHub und LinkedIn.
-Die Dokumentation beschreibt nicht nur, was installiert wurde, sondern stellt – soweit die vorhandenen Informationen dies zulassen – den Zusammenhang zwischen Technik → Angriff → Telemetrie → Detection → Analyse → Bewertung → Erkenntnis her.
-
 weiter geht es mit 01 · Zielbild und Architektur
 
-01 · Zielbild und Architektur
+# 01 · Zielbild und Architektur
+
 Das Labor ist eine isolierte Umgebung für PurpleTeam Szenarien. Inspiriert vom Konzept, in einer Isolierten Umgebung nicht nur die Angriffe zu Simulieren sondern auch die Angriffswege zu erfassen und nach zu vollziehen, verbindet das Sicherheitslabor eine Active-Directory Zielumgebung, eine Kali-Angriffsplattform, Ein zentrales SIEM mit Wazuh und einem Multifunktionsserver für Linux Telemetriedaten.
 In einem separaten Schritt wird als erste Erweiterung die WLAN-/RADIUS-Umgebung neu aufgebaut mit 2 Netzwerkgeräten 1 Router und 1 AP 1 Zusätzliche VM ein FreeRADIUS Server.
 
@@ -42,7 +33,8 @@ FreeRADIUS	            192.168.42.131    eingerichtet
 
 weiter geht es mit 02 · VMware Netzwerk und physische Verbindung
 
-02 · VMware Netzwerk und physische Verbindung
+# 02 · VMWare Netzwerk und physische Verbindung
+
 2.1 Aktuell bestätigte Konfiguration:
 Die Verbindung zwischen der Kali-VM auf dem Laptop und der Active-Directory Umgebung auf dem Desktop erfolgt physisch über die Netzwerk Adatper von Laptop und Desktop und einem TP-Link TL-SG-108 Unmanaged Switch via Ethernet Kabel SFTP Cat6 verbunden.
 Der Hypervisor VMWare verfügt über eine Virtuellen Netzwerk Editor dort wurde ein Virtuelles Custom Netzwerk VMnet0 im Bridged-Modus eingerichtet und an die physischen Netzwerk Adapter von Laptop und Desktop gebunden. Damit ergibt sich für den zentralen und isolierten Kommunikationspfad:
@@ -60,18 +52,19 @@ Laptop
 Desktop
 └── Hypervisor
 └── VMware Workstation Pro
-├── DC01
+└── DC01
 └── VMnet0 (Bridged)
-├── Alice-PC
+└── Alice-PC
 └── VMnet0 (Bridged)
-|── Bob-PC
+└── Bob-PC
 └── VMnet0 (Bridged)
 
 Optional wird VMnet8 NAT als zweiter Netzwerkadapter eingerichtet aber der Status ist standardmäßig not connected, und ausschließlich für Updates oder dem installieren des Wazuh Agenten.
 
 weiter geht es mit 03 · Einrichten des Domain Controller und dem Active Directory
 
-03 · Einrichten des Domain Controller und dem Active Directory
+# 03 · Einrichten des Domain Controller und dem Active Directory
+
 3.1 Statische IP
 PowerShell 
 
@@ -106,6 +99,7 @@ PS C:\Users\Administrator> net user rogue Password1 /add /domain
 PS C:\Users\Administrator> net user wolverine Password123 /add /domain
 
 PS C:\Users\Administrator> net user sqladmin Password45 /add /domain
+
 3.6 Domänen User 'wolverine' mit Erhöhte Privilegien
 PowerShell
 
@@ -118,6 +112,7 @@ PS C:\Users\Administrator> net group "Enterprise Admins" wolverine /add /domain
 PS C:\Users\Administrator> net group "Group Policy Creator Owners" wolverine /add /domain
 
 PS C:\Users\Administrator> net group "Schema Admins" wolverine /add /domain
+
 3.7 Domänen User 'sqladmin' mit Erhöhte Privilegien
 PowerShell
 
@@ -130,16 +125,21 @@ PS C:\Users\Administrator> net group "Enterprise Admins" sqladmin /add /domain
 PS C:\Users\Administrator> net group "Group Policy Creator Owners" sqladmin /add /domain
 
 PS C:\Users\Administrator> net group "Schema Admins" sqladmin /add /domain
+
 3.8 New GPO
 PowerShell
 
 PS C:\Users\Administrator> New-GPO -Name DisableAVGPO -Comment "This GPO disables AV on the entire domain"
+
 3.9 Disabling Antimalware and real-time protection
 PowerShell
-PS C:\Users\Administrator> Set-GPRegistryValue -Name 'DisableAVGPO' -Key "HKLM\Software\Policies\Microsoft\Windows Defender" -ValueName "ServiceKeepAlive" -Type DWORD -Value 0
+
+PS C:\Users\Administrator> Set-GPRegistryValue -Name 'DisableAVGPO' -Key "HKLM\Software\Policies\Microsoft\Windows Defender" 
+-ValueName "ServiceKeepAlive" -Type DWORD -Value 0
 
 PS C:\Users\Administrator> Set-GPRegistryValue -Name 'DisableAVGPO' -Key "HKLM\Software\Policies\Microsoft\Windows Defender\Real
 -Time Protection" -ValueName "DisableRealtimeMonitoring" -Type DWORD -Value 1
+
 3.10 Disabling Windows Defender Antivirus, Firewalls
 PowerShell
 
@@ -150,10 +150,11 @@ PS C:\Users\Administrator> Set-GPRegistryValue -Name DisableAVGPO -Key"HKLM\Soft
 PS C:\Users\Administrator> Set-GPRegistryValue -Name DisableAVGPO -Key"HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile" -ValueName "EnableFirewall" -Type DWORD -Value 0
 
 PS C:\Users\Administrator> Set-GPRegistryValue -Name DisableAVGPO -Key"HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile" -ValueName "EnableFirewall" -Type DWORD -Value 0
+
 weiter geht es mit 04 · Einrichten der Windows Clients
 
+# 04 · Einrichten der WIndows Clients
 
-04 · Einrichten der Windows Clients
 4.1 Alice-PC
 IP: 192.168.42.31
 Rolle: Windows Client / Domänenmitglied
@@ -179,7 +180,8 @@ Prüft Domänenzugehörigkeit, DC-Ermittlung, DNS-Auflösung und angewendete Gru
 
 weiter geht es mit05 · Einrichten des Debian Multifunktionsserver
 
-05 · Einrichten des Debian Multifunktionsserver
+# 05 · Einrichten des Debian Multifunktionsservers
+
 5.1 System
 Hostname: Linux01
 IP: 192.168.42.213
@@ -209,8 +211,8 @@ Installiert den SSH-Server und überprüft anschließend seinen Dienststatus.
 Bash
 
 sudo apt install bind9 bind9utils -y
-Installiert den DNS-Server und die zugehörigen Werkzeuge.
 
+Installiert den DNS-Server und die zugehörigen Werkzeuge.
 Die aktuelle Konfiguration enthält eine Forward-Zone purpleteamlab.local und eine Reverse-Zone für 192.168.42.0/24.
 
 Bash
@@ -219,12 +221,14 @@ sudo named-checkconf
 sudo named-checkzone purpleteamlab.local /etc/bind/db.purpleteamlab.local 
 sudo named-checkzone 42.168.192.in-addr.arpa /etc/bind/db.192.168.42 
 sudo systemctl restart named
+
 Prüft Syntax und Zonendateien und startet BIND9 nach erfolgreicher Prüfung neu.
 
 Bash
 
 nslookup server1.purpleteamlab.local 192.168.42.213
 nslookup 192.168.42.213 192.168.42.213
+
 Prüft Forward- und Reverse-Auflösung des Servers.
 
 Architekturhinweis: Die aktuelle Server-Dokumentation beschreibt Linux01 als BIND9-Server für purpleteamlab.local, während DC01 ebenfalls die DNS-Rolle besitzt. Die genaue Rollenverteilung bzw. Weiterleitung wird vor der endgültigen Freigabe als Konsistenzpunkt geprüft.
@@ -240,6 +244,7 @@ lliert den Maildienst, prüft den konfigurierten Mailnamen und kontrolliert den 
 Bash
 
 sudo apt install proftpd -y
+
 Installiert den FTP-Server. Der Dienst wird im Labor als kontrollierte zusätzliche Angriffsfläche verwendet.
 
 Konfiguration:
@@ -253,6 +258,7 @@ Setzt den Servernamen und begrenzt Benutzer auf ihr Home-Verzeichnis.
 Bash
 
 sudo apt install apache2 -y
+
 Installiert den Webserver für lokale Webtests.
 
 Bei Verwendung des dokumentierten Virtual Hosts:
@@ -260,9 +266,10 @@ Bei Verwendung des dokumentierten Virtual Hosts:
 Bash
 
 sudo a2dissite 000-default.conf 
-sudo a2ensite server1.conf 
+sudo a2ensite linux01.conf 
 sudo apache2ctl configtest 
 sudo systemctl restart apache2
+
 Aktiviert den Server1-Virtual-Host, prüft die Apache-Konfiguration und lädt Apache neu.
 
 5.8 ntpsec
@@ -271,12 +278,14 @@ Bash
 sudo apt remove openntpd -y 
 sudo apt install ntpsec -y 
 sudo systemctl status ntpsec ntpq -p
+
 Stellt den Zeitdienst auf ntpsec um und prüft Dienst sowie bekannte Zeitquellen.
 
 5.9 Samba / Shared File Storage
 Bash
 
 sudo apt install samba smbclient -y
+
 Installiert Samba und die Client-Werkzeuge für SMB-Tests.
 
 Bash
@@ -285,13 +294,15 @@ sudo mkdir -p /projekte
 sudo groupadd projekte 
 sudo chown root:projekte /projekte 
 sudo chmod 775 /projekte
+
 Erstellt die gemeinsame Projektfreigabe und ordnet sie einer eigenen Unix-Gruppe zu.
 
 Konfigurationsprinzip:
 
 Plain Text
 
-[global] workgroup = REDTEAMLAB server string = Samba %v unix password sync = yes passwd program = /usr/bin/passwd %u security = user map to guest = Bad User [PROJEKTE] path = /projekte read only = no valid users = @projekte create mask = 0664 directory mask = 0775
+[global] workgroup = PURPLETEAMLAB server string = Samba %v unix password sync = yes passwd program = /usr/bin/passwd %u security = user map to guest = Bad User [PROJEKTE] path = /projekte read only = no valid users = @projekte create mask = 0664 directory mask = 0775
+
 Die Freigabe PROJEKTE stellt den Shared-File-Bereich bereit. Der Zugriff wird über die Gruppe projekte gesteuert.
 
 Bash
@@ -300,6 +311,7 @@ sudo smbpasswd -a <USERNAME>
 sudo testparm -s 
 sudo systemctl restart smbd 
 sudo systemctl status smbd
+
 Richtet einen Samba-Zugang für den jeweiligen Testbenutzer ein, prüft die Konfiguration und kontrolliert anschließend den SMB-Dienst.
 
 5.10 SNMPd
@@ -313,24 +325,25 @@ Die dokumentierte SNMP-Konfiguration umfasst einen Read-only-Community-Zugang f�
 Bash
 
 sudo systemctl restart snmpd ss -ulnp | grep 161
+
 Lädt die Konfiguration neu und prüft, ob SNMP auf UDP/161 lauscht.
 
 weiter geht es mit06 · Kali Linux Attack Platform
 
+# 06 · Kali Linux Attack Platform
 
-06 · Kali Linux Attack Platform
 6.1 System
 Hostname: Kali
 IP: 192.168.42.100
-Betriebssystem: Kali-2026.1
+Betriebssystem: Kali-2026.1 + Webgoat + Pimpmykali
 Rolle: Security Testing / Angriffsplattform
 
 Kali dient als zentrale Plattform für Reconnaissance, Security Testing und spätere kontrollierte Angriffsszenarien.
 
 weiter geht es mit 07 · Wazuh, Sysmon und Telemetrie
 
+# 07 · Wazuh, Sysmon und Telemetrie
 
-07 · Wazuh, Sysmon und Telemetrie
 7.1 Wazuh
 IP: 192.168.42.20
 Rolle: zentrale Monitoring-/SIEM-Plattform
@@ -339,7 +352,7 @@ Rolle: zentrale Monitoring-/SIEM-Plattform
 Sysmon wird auf den Windows-Systemen eingesetzt, um zusätzliche Prozess-, Netzwerk- und Systemtelemetrie bereitzustellen. Die Daten bilden zusammen mit Windows Event Logs eine Grundlage für spätere Detection Use Cases.
 
 7.3 Wazuh Agents
-Dokumentiert werden ausschließlich tatsächlich eingerichtete Agents.
+Dokumentiert werden tatsächlich eingerichtete Agents.
 
 Windows-Prüfung:
 
@@ -348,7 +361,7 @@ PowerShell
 Get-Service WazuhSvc
 Prüft, ob der Wazuh-Agent-Dienst auf einem Windows-System vorhanden ist und welchen Zustand er besitzt.
 
-Linux-Prüfung, sofern ein Agent tatsächlich installiert ist:
+Linux-Prüfung,
 
 Bash
 
@@ -375,9 +388,10 @@ Damit wird die gesamte Telemetrie-Kette geprüft und nicht lediglich die Install
 
 weiter geht es mit 08 · Telemetrie- und Detection-Baseline
 
-08 · Telemetrie- und Detection-Baseline
+# 08 · Telemetrie- und Detection-Baseline
 
-Die Golden Baseline bildet den Referenzzustand für spätere Purple-Team-Fälle.
+
+Die Baseline bildet den Referenzzustand für spätere Purple Team Fallakten.
 
 Quelle	            Beispiel	                  Zweck
 Windows Event Logs	Anmeldung / Systemereignisse	Grundlegende Windows-Telemetrie
@@ -391,7 +405,8 @@ Ziel ist eine nachvollziehbare Kette von Angriff über Telemetrie und Detection 
 
 weiter geht es mit 09 · WLAN - LANCOM - RADIUS
 
-09 · WLAN - LANCOM - RADIUS
+# 09 · WLAN - LANCOM - RADIUS
+
 Geplanter Aufbau
 •LANCOM Router 730-4G+
 •LANCOM LW500 Access Point
