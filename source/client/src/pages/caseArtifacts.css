@@ -1,4 +1,30 @@
 /* Signal Trace artifact modules: visibly structured placeholders for future lab evidence. */
+.evidence-empty { border: 1px solid rgba(253,225,0,.24); padding: 22px; color: #b8c2b9; font-size: 14px; }
+.evidence-gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: 18px; }
+.evidence-card { min-width: 0; border: 1px solid rgba(253,225,0,.24); background: rgba(5,14,9,.72); }
+.evidence-image-button { display: block; width: 100%; padding: 0; border: 0; background: #0a130e; cursor: zoom-in; }
+.evidence-image-button img { display: block; width: 100%; max-height: 340px; object-fit: contain; }
+.evidence-placeholder { display: grid; place-content: center; gap: 8px; min-height: 190px; padding: 20px; border-bottom: 1px dashed rgba(253,225,0,.32); background: repeating-linear-gradient(135deg,rgba(253,225,0,.035) 0 10px,transparent 10px 20px),#0a130e; color: #b8c2b9; text-align: center; }
+.evidence-placeholder > span:first-child { color: #fde100; font-size: 30px; }
+.evidence-placeholder strong { color: #ffc078; font: 500 10px/1.5 "IBM Plex Mono",monospace; letter-spacing: .04em; text-transform: uppercase; }
+.evidence-placeholder > span:last-child { color: #d3ddd4; font-size: 13px; }
+.evidence-card-body { padding: 18px; color: #d3ddd4; }
+.evidence-card-body h3 { margin: 4px 0 14px; color: #fff; font-size: 18px; }
+.evidence-id { margin: 0; color: #fde100; font: 500 11px/1.4 "IBM Plex Mono",monospace; }
+.evidence-review { display: block; width: fit-content; margin-top: 6px; padding: 4px 7px; color: #ffc078; border: 1px solid rgba(255,192,120,.5); font: 500 9px/1.4 "IBM Plex Mono",monospace; }
+.evidence-card-body dl { display: grid; gap: 8px; margin: 0 0 14px; }
+.evidence-card-body dl div { display: grid; grid-template-columns: 90px 1fr; gap: 8px; font-size: 12px; }
+.evidence-card-body dt { color: #8d9b8f; }
+.evidence-card-body dd { margin: 0; overflow-wrap: anywhere; }
+.evidence-card-body > p:not(.evidence-id) { font-size: 13px; line-height: 1.6; }
+.evidence-claim { border-left: 2px solid #fde100; padding-left: 10px; }
+.evidence-link { display: inline-flex; align-items: center; gap: 7px; color: #fde100; font-size: 13px; }
+.evidence-lightbox { position: fixed; z-index: 1000; inset: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 4vw; border: 0; background: rgba(0,0,0,.92); color: #d3ddd4; cursor: zoom-out; }
+.evidence-lightbox::backdrop { background: rgba(0,0,0,.92); }
+.evidence-lightbox figure { max-width: min(1200px,100%); max-height: 100%; margin: 0; cursor: default; }
+.evidence-lightbox img { display: block; max-width: 100%; max-height: 78vh; object-fit: contain; margin: auto; }
+.evidence-lightbox figcaption { display: grid; gap: 6px; padding-top: 12px; color: #d3ddd4; font-size: 13px; }
+.evidence-close { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 44px; height: 44px; color: white; border: 1px solid #839086; border-radius: 50%; background: #101a14; cursor: pointer; }
 .artifact-top { display: flex; align-items: center; gap: 10px; color: #FDE100; font: 500 9px/1 "IBM Plex Mono", monospace; letter-spacing: .06em; }
 .artifact-top img { width: 14px; height: 14px; object-fit: contain; }
 .artifact-top i { flex: 1; height: 1px; background: rgba(253,225,0,.3); }

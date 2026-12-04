@@ -4,12 +4,12 @@
 | Artefakt | Zweck |
 |---|---|
 | Use-Case-Spezifikation | Fragestellung, Scope, Hypothese, erwartete Telemetrie |
-| Fallakte (`CASE.md`) | Zentrale laufende Dokumentation des gesamten Falls |
+| Fallakte (`templates/FALLAKTE-TEMPLATE.md`) | Zentrale laufende Dokumentation des gesamten Falls |
 | Evidenzregister | Eindeutige Zuordnung aller Belege |
 | Testbericht | Was wurde tatsächlich durchgeführt und nachgewiesen? |
 | SOC-Playbook | Wie wird ein Alert geprüft, bewertet und bearbeitet? |
-| Room | Ausführliche öffentliche Fallbearbeitung |
-| LinkedIn | Kurzer Einblick und Link zum Room |
+| Öffentliche Laborseite | Freigegebene, ausführliche öffentliche Darstellung der Fallakte |
+| LinkedIn | Kurzer Einblick und Link zur Laborseite |
 
 Die Fallakte ist die interne Quelle der Wahrheit. Inhalte werden nicht unabhängig und widersprüchlich mehrfach gepflegt.
 
@@ -62,7 +62,7 @@ Jeder Beleg erhält eine eindeutige ID (`E-001`). Diese ID steht im Evidenzregis
 - Original unverändert speichern,
 - ID vergeben und Registereintrag anlegen,
 - Quelle, Zeit und sichtbaren Inhalt beschreiben,
-- aus Fallakte und Room auf die ID verweisen,
+- aus Fallakte und öffentlicher Laborseite auf die ID verweisen,
 - Bildunterschrift mit ID, Quelle und Zeit angeben.
 
 Bearbeitete/annotierte Bilder sind Kopien mit Suffix `_annotated` oder `_cropped`; das Original bleibt erhalten. Ein Screenshot ohne Kontext ist kein ausreichender technischer Nachweis.
@@ -122,13 +122,13 @@ Abschlussfragen:
 **Gate G:** Schlussfolgerungen sind belegt oder als Bewertung gekennzeichnet. Offene Punkte bleiben sichtbar.
 
 ## 9. Phase H – Veröffentlichungen
-### Room
+### Öffentliche Laborseite
 Executive Summary; Untersuchungsziel; Laborkontext; Baseline; Simulation; Telemetrie und Detection; Triage und Analyse; Findings und Grenzen; Lessons Learned; Gegenmaßnahmen; Abschluss; Evidenzverzeichnis.
 
 Jede Abbildung hat Evidenz-ID, Bildunterschrift und Textbezug.
 
 ### LinkedIn
-Fragestellung; kurze Beschreibung der tatsächlich durchgeführten Simulation; wichtigste belegte Beobachtung; eine Erkenntnis; Link zum Room. LinkedIn ist Teaser, kein Ersatzbericht.
+Fragestellung; kurze Beschreibung der tatsächlich durchgeführten Simulation; wichtigste belegte Beobachtung; eine Erkenntnis; Link zur Laborseite. LinkedIn ist Teaser, kein Ersatzbericht.
 
 ## 10. Qualitätskontrolle
 **Technik:** Hostnamen, IPs, Rollen, Befehle, Regel-IDs und Regelbedingungen korrekt? Geplant/ausgeführt/nachgewiesen getrennt?
@@ -137,7 +137,7 @@ Fragestellung; kurze Beschreibung der tatsächlich durchgeführten Simulation; w
 
 **Analystenqualität:** Was sagt der Alert und was nicht? Autorisierung und Alternativerklärungen geprüft? Einstufung begründet? Datenlücken sichtbar? Maßnahmen verhältnismäßig?
 
-**Veröffentlichung:** Keine Geheimnisse; lesbare Abbildungen; keine stärkeren Aussagen als Belege; Room und LinkedIn konsistent; Build und Links geprüft.
+**Veröffentlichung:** Keine Geheimnisse; lesbare Abbildungen; keine stärkeren Aussagen als Belege; Fallakte und Laborseite konsistent; Build und Links geprüft.
 
 ## 11. Wiederholte Durchläufe
 Bei einer erneuten Durchführung frühere Dokumente als Vorwissen kennzeichnen, nicht als Belege des neuen Durchlaufs. Neue Schritte und Belege erhalten neue IDs. Alte und neue Evidenzen nicht vermischen. Hostnamen, IP-Adressen und Rollen nur dann als aktuell bestätigt übernehmen, wenn sie im jeweiligen Scope erneut geprüft wurden.

@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://derfisiker.de/</loc></url>
   <url><loc>https://derfisiker.de/case-studies/siem-implementation/</loc></url>
+  <url><loc>https://derfisiker.de/case-studies/lab-00-foundation/</loc></url>
   <url><loc>https://derfisiker.de/case-studies/network-discovery/</loc></url>
   <url><loc>https://derfisiker.de/case-studies/ad-lateral-movement/</loc></url>
   <url><loc>https://derfisiker.de/case-studies/brute-force/</loc></url>

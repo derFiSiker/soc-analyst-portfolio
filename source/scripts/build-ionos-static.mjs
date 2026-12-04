@@ -12,7 +12,7 @@ const root = process.cwd();
 const staticBuild = path.join(root, "dist", "public");
 const deploymentAssets = path.join(root, "deployment-assets");
 const output = path.join(root, "ionos-static");
-const caseStudyIds = ["siem-implementation", "network-discovery", "ad-lateral-movement", "brute-force", "powershell", "ransomware"];
+const caseStudyIds = ["siem-implementation", "lab-00-foundation", "network-discovery", "ad-lateral-movement", "brute-force", "powershell", "ransomware"];
 const assetNames = [
   "marco-soc-hero.jpg",
   "project-siem.jpg",
@@ -22,7 +22,6 @@ const assetNames = [
 ];
 
 const manuscriptToStatic = {
-  "/manus-storage/marco-soc-hero_1f94ac55.jpg": "marco-soc-hero.jpg",
   "/manus-storage/project-siem_2402fb1c.jpg": "project-siem.jpg",
   "/manus-storage/marco-signal-logo_ff8cb29d.png": "marco-signal-logo.png",
   "/manus-storage/Marco_Luetkemuller_Portfolio_CV_67f40ebf.pdf": "Marco_Luetkemuller_Portfolio_CV.pdf",

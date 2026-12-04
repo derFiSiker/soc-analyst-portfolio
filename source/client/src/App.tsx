@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -6,6 +7,8 @@ import Home from "./pages/Home";
 import CaseStudyPage from "./pages/CaseStudyPage";
 import LegalPage from "./pages/LegalPage";
 
+const Lab00CaseFile = lazy(() => import("./pages/Lab00CaseFile"));
+
 /** Signal Trace: global dark theme required for the carbon, slate, and BVB09 Yellow SOC portfolio experience. */
 
 
@@ -13,6 +16,9 @@ function Router() {
   const path = window.location.pathname.replace(/\/+$/, "");
   const caseMatch = path.match(/\/case-studies\/([^/]+)(?:\/index\.html)?$/);
 
+  if (caseMatch?.[1] === "lab-00-foundation") {
+    return <Suspense fallback={<div className="lab00-route-loading" role="status" aria-label="Fallakte wird geladen" />}><Lab00CaseFile /></Suspense>;
+  }
   if (caseMatch) return <CaseStudyPage caseId={caseMatch[1]} />;
   // A static export opened as /static-site/index.html must render the portfolio,
   // rather than being interpreted as an unknown SPA route.

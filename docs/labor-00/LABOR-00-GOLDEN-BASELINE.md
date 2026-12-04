@@ -1,0 +1,96 @@
+# Labor 00 – Aufbau und Golden Baseline
+
+**Dokumentstatus:** Arbeitsstand; Golden Baseline noch nicht freigegeben  
+**Zweck:** Technische Referenz für spätere kontrollierte Simulationen und SOC-Fallakten.
+
+## 1. Ziel und Zweck
+
+Labor 00 beschreibt den Aufbau und den belegten Ausgangszustand des Purple-Team-Heimlabors. Es ist kein Angriffsszenario. Die Umgebung soll kontrollierte Tests, die Beobachtung technischer Telemetrie und eine nachvollziehbare SOC-Analyse ermöglichen. Ein erfolgreich eingerichtetes System belegt dabei noch keine funktionierende Detection-Kette.
+
+## 2. Architektur und Design
+
+Bekannt sind zwei VMware-Workstation-Pro-Hosts: Linux Mint als Host des Desktop-Labors sowie ein Laptop als Host der Kali-VM. Die vorhandene Baseline-Arbeitsquelle beschreibt einen physischen Ethernet-Pfad über einen TP-Link TL-SG-108-Switch und ein VMware-Netzwerk VMnet0 im Bridged-Modus. VMnet8/NAT ist optional und laut Arbeitsquelle standardmäßig nicht verbunden; es ist nur für Updates oder die Agent-Installation vorgesehen.
+
+Diese Angaben stammen aus der vorhandenen Dokumentation und sind nicht als aktuelle Konfigurationsaufnahme verifiziert. Die genaue Zuordnung der VMs und Adapter, das Bridging auf beiden Hosts, die Reichweite des physischen Netzes sowie eine wirksame Isolation gegenüber anderen Netzen sind **noch nicht verifiziert**. Das Netz darf daher nicht als isoliert bezeichnet werden, bevor die Prüfungen im Validierungsprotokoll abgeschlossen sind.
+
+## 3. Netzwerk und bekannte Komponenten
+
+Dokumentiertes IPv4-Netz: `192.168.42.0/24`. Tatsächliche Segmentierung, VLANs, Gateway, Firewall-Regeln und Routing sind **noch nicht verifiziert**. Das vorhandene Netzwerkdiagramm liegt unverändert unter [`assets/Netzwerkdiagramm-Original.png`](assets/Netzwerkdiagramm-Original.png). Es ist eine ältere schematische Portfolio-Abbildung, kein vollständiges oder verifiziertes Ist-Diagramm; Linux01 und FreeRADIUS fehlen darin.
+
+Aktuelle VMware-Aufnahmen vom 04.12.2026 zeigen konfigurierte Adapter für Wazuh, Kali und FreeRADIUS sowie die Beschreibungsnotiz der Linux01-VM (`EV-L00-P01` bis `EV-L00-P04` in der Webgalerie). Alle drei VM-Ansichten zeigen Custom-Adapter VMnet0 und VMnet8. Die Bilder belegen Geräteeinstellungen, nicht aktive Verbindungen oder Netzisolation. Der Linux01-Screenshot zeigt eine manuell gepflegte Dienst-/Portliste in der VM-Beschreibung; sie belegt nicht, dass die Dienste installiert sind oder lauschen. Das ältere Netzwerkdiagramm (`EV-L00-P05`) bleibt als Entwurf gekennzeichnet. Die fünf noch ausstehenden AD- und Telemetrie-Screenshots sind in der Webgalerie als Platzhalter geführt.
+
+## 4. Systeminventar
+
+| System | Adresse | Rolle / bekannter Stand |
+|---|---|---|
+| DC01 | `192.168.42.40` | Windows Server 2019 Standard Evaluation; AD DS und DNS; Domänencontroller |
+| ALICE-PC | `192.168.42.31` | Windows 10 Domänenclient; Domänenbeitritt bestätigt |
+| BOB-PC | `192.168.42.30` | Windows 10 Domänenclient; Domänenbeitritt bestätigt |
+| Wazuh | `192.168.42.20` | SIEM/Monitoring-System; Agentenabdeckung und Datenfluss offen |
+| Kali Linux | `192.168.42.100` | Security-Test-/Angriffsplattform |
+| Linux01 | `192.168.42.213` | Debian-Multifunktionsserver; dokumentierte Dienste sind gegen den Istzustand zu prüfen |
+| FreeRADIUS | `192.168.42.131` | RADIUS-Server auf Ubuntu Server 24.04.5; Einbindung/Netzpfad offen |
+
+Zusätzlich sind Metasploitable 2, Metasploitable 3 Linux und Metasploitable 3 Windows als Labor-Komponenten benannt. IP-Adressen, aktuelle Betriebszustände und Netzwerkzuordnung dieser Systeme sind **noch nicht verifiziert**.
+
+## 5. Active Directory und DNS
+
+| Merkmal | Bestätigter Wert |
+|---|---|
+| DNS-Domäne | `purpleteamlab.test` |
+| NetBIOS | `PURPLETEAMLAB` |
+| Domain Controller | `DC01.purpleteamlab.test` (`192.168.42.40`) |
+| Verzeichnis-/Namensdienste | Active Directory Domain Services und DNS |
+
+Die Domäne wurde eingerichtet und DC01 ist als Domain Controller aktiv. Die DNS-Auflösung der AD-Domäne wurde von ALICE-PC erfolgreich geprüft. Konkrete DNS-Zonen, SRV-Abfrageausgaben, Replikation (falls anwendbar), Zeitquelle und aktuelle DC-Diagnose sind hier nicht als Nachweis hinterlegt.
+
+## 6. Windows-Clients
+
+ALICE-PC und BOB-PC sind der Domäne erfolgreich beigetreten. Für beide wurde `Win32_ComputerSystem` mit `PartOfDomain = True` und `Domain = purpleteamlab.test` bestätigt. Damit ist der Domänenbeitritt abgeschlossen. Das belegt keine installierten Wazuh-Agenten, Sysmon-Erfassung oder zentrale Telemetrie.
+
+## 7. Linux-Server und weitere Laborziele
+
+Linux01 ist als Debian-Multifunktionsserver mit `192.168.42.213` dokumentiert. Eine VMware-Beschreibungsnotiz listet unter anderem SSH, BIND9, Postfix, ProFTPD, Apache, ntpsec, Samba und SNMPd. Weder diese Notiz noch die historische Baseline belegt, dass die Dienste aktuell installiert oder aktiv sind. Ports, Freigaben, Konten und Konfigurationen müssen vor einer Fallakte am System geprüft werden.
+
+FreeRADIUS läuft laut bestätigter Projektangabe auf Ubuntu Server 24.04.5. Router-/Access-Point-Integration und 802.1X-Aufbau sind Ausbauarbeiten; konkrete Verbindungen und Sicherheitsgrenzen sind offen.
+
+## 8. Kali und Angriffsumgebung
+
+Kali Linux ist als kontrollierte Security-Testplattform mit Adresse `192.168.42.100` dokumentiert. Metasploitable-Systeme sind als verwundbare Ziele benannt, ihre Adressierung und Erreichbarkeit sind jedoch nicht hinterlegt. Tests dürfen nur innerhalb des tatsächlich freigegebenen und verifizierten Scopes stattfinden.
+
+## 9. Monitoring und geplante Endpoint-Telemetrie
+
+Wazuh ist als zentrales SIEM/Monitoring-System mit `192.168.42.20` vorhanden. Die Installation und Registrierung von Wazuh-Agenten auf den Windows-Clients ist offen. Eine erfolgreiche Eventübertragung oder Alert-Erzeugung ist nicht bestätigt.
+
+Sysmon soll zusätzliche Prozess-, Netzwerk- und Systemereignisse auf Windows-Clients liefern. Installation, Konfiguration, Event-Erfassung und Weiterleitung sind offen. Keine vollständige Telemetrie- oder Detection-Funktionalität wird vorausgesetzt.
+
+## 10. Abhängigkeiten für spätere Untersuchungen
+
+- AD-Fallakten benötigen funktionierende DNS-Auflösung, Domain Controller und Domänenclients.
+- Network-Discovery-Fallakten benötigen einen dokumentierten Scope, erreichbare Zielsysteme und einen belegten Netzwerkpfad.
+- Endpoint-Detection-Fallakten benötigen die tatsächlich aktive Erfassungskette (Windows-Log/Sysmon → Agent → Wazuh) sowie überprüfbare Rohereignisse.
+- Analystenbewertungen benötigen Zeitbezug, Rohereignisse und aktive Regelbedingungen; ein Dashboard-Alert allein reicht nicht aus.
+
+## 11. Sicherheitsgrenzen
+
+Die physische Verbindung und Bridged-Konfiguration in der Alt-Dokumentation beschreiben eine Verbindung, nicht deren Isolation. VLANs, ACLs, Firewall-Regeln, externe Erreichbarkeit und Segmentgrenzen sind **noch nicht verifiziert**. Vor Tests ist deshalb die reale Netzreichweite festzustellen. Zugangsdaten, private Hostpfade, MAC-Adressen und Rohlogs gehören nicht in öffentliche Evidenz.
+
+## 12. Offene Arbeiten
+
+1. Wazuh-Agenten auf Windows-Clients installieren und registrieren.
+2. Sysmon auf Windows-Clients installieren.
+3. Sysmon-Konfiguration und Event-Erfassung prüfen.
+4. Wazuh-Agent-Kommunikation und Datenübertragung validieren.
+5. Windows-Telemetrie in Wazuh kontrollieren.
+6. Netzwerkisolation und Segmentierung abschließend überprüfen.
+7. Netzwerkdiagramm-Original und tatsächliche Adapter-/VM-Zuordnung abgleichen.
+8. Alle Prüfungen im [Validierungsprotokoll](LABOR-00-VALIDIERUNG.md) belegen.
+9. Golden Baseline erst nach bestandenem Release Gate freigeben.
+
+## 13. Freigabestatus
+
+Infrastruktur und Domänenbeitritte sind laut bestätigtem Projektstand abgeschlossen. Die Golden Baseline bleibt **offen**, bis insbesondere Isolation, Telemetrie, Datenübertragung und Prüfprotokoll verifiziert sind. Ein Snapshot oder eine erfolgreich eingerichtete Domäne allein ist keine Freigabe.
+
+## Quellen und Pflege
+
+Die historische Arbeitsquelle mit Installationsanleitungen und früheren Prüfschritten liegt weiterhin unter [`../Purple_Team_Homelab_Baseline_v1_0.md`](../Purple_Team_Homelab_Baseline_v1_0.md). Sie ist nicht automatisch ein Nachweis des aktuellen Zustands. Neue Beobachtungen und Evidenzen sind mit Datum, Zeitzone, Prüfmethode und Evidenz-ID in der Fallakte bzw. im Validierungsprotokoll zu erfassen.

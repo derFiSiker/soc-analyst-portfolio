@@ -1,7 +1,7 @@
 # Test- und Evidenzbericht – UC-XXX-XX
 
 ## 1. Testübersicht
-- Room / Use-Case:
+- Labor / Fallakten-ID:
 - Testdatum und Zeitraum inkl. TZ:
 - Teststatus: nicht durchgeführt / teilweise / durchgeführt
 - Testergebnis: offen

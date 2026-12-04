@@ -4,7 +4,7 @@
 - Titel:
 - Version:
 - Status: Draft
-- zugehöriger Room:
+- zugehöriges Labor / Fallakte:
 
 ## 1. Ziel und konkrete Untersuchungsfrage
 ## 2. Szenario und Sicherheitsrelevanz

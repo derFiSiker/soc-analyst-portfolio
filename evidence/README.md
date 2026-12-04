@@ -1,14 +1,20 @@
-# Evidence-Verzeichnis
+# Evidenzverwaltung
 
-Lege hier ausschließlich bereinigte Room-00-Nachweise ab. Rohlogs, `.evtx`, Packet Captures, Passwörter, Enrollment-Keys, Tokens, Cookies, MAC-Adressen und private Hostpfade gehören nicht in dieses Verzeichnis.
+Diese Ablage ist für bewusst freigegebene, bereinigte Evidenz bestimmt. Keine Rohlogs, EVTX-Dateien, PCAPs, Passwörter, Tokens, privaten Schlüssel, MAC-Adressen oder privaten Hostpfade einchecken. Interne Originale bleiben außerhalb der öffentlichen Website.
 
-Empfohlene Dateien:
+## Struktur
 
 ```text
-topology-sanitized.png
-wazuh-health-sanitized.png
-agents-active-sanitized.png
-network-validation.txt
+evidence/
+├── labor-00/screenshots/
+├── labor-00/artifacts/
+└── fallakten/<fall-id>/screenshots/ und artifacts/
 ```
 
-Jede Datei muss im `templates/evidence-index.md` mit Aussage und Zeitpunkt eingetragen werden.
+Für die Website freigegebene Dateien werden zusätzlich nach `source/client/public/evidence/<labor-oder-fall-id>/` kopiert und in den Evidenzdaten der jeweiligen Fallseite registriert. Screenshots möglichst als optimierte WebP/JPEG-Vorschau plus optionales Original ablegen. Jeder Eintrag erhält eine stabile ID, Titel, Quelle, Kategorie, tatsächlichen Erstellungszeitpunkt inklusive Zeitzone, technische Aussage, Bildunterschrift und aussagekräftigen Alt-Text. Nicht bekannte Angaben als „nicht dokumentiert“ kennzeichnen.
+
+Die React-Komponente `EvidenceGallery` unterstützt Bilder mit Dialog-Vergrößerung sowie direkte Artefakt-Links und klar markierte Platzhalter für noch fehlende Nachweise. Die ursprünglichen Probe-Screenshots bleiben intern unter `evidence/labor-00/screenshots/`; die bisherigen öffentlichen Probe-Kopien wurden durch die vier aktuellen Aufnahmen vom 04.12.2026 ersetzt. Die ältere Netzwerkdiagramm-Abbildung bleibt ausdrücklich als Entwurf gekennzeichnet. Metadaten und offene Screenshot-/Protokollpunkte werden in `source/client/src/content/evidence.ts` gepflegt. Die vier neuen Aufnahmen sind als vor Veröffentlichung zu prüfen markiert.
+
+## Freigabe-Check
+
+Vor Veröffentlichung Bild und Metadaten auf Zugangsdaten, personenbezogene Daten, interne Adressen, Hostnamen und sensible Konfiguration prüfen. Nur gezielt bereinigte und freigegebene Kopien in die Website übernehmen; die technische Aussage darf durch Bereinigung nicht verfälscht werden.

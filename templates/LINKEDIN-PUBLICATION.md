@@ -9,6 +9,6 @@ In einer kontrollierten Laborumgebung wurde [tatsächlich durchgeführte Simulat
 **Erkenntnis:** [eine fachliche Erkenntnis oder Grenze]
 
 Die ausführliche Analyse mit Ablauf, Evidenzen und Bewertung:
-[Link zum Room]
+[Link zur öffentlichen Laborseite]
 
 #CyberSecurity #BlueTeam #SOC #DetectionEngineering #PurpleTeam

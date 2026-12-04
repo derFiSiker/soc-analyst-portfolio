@@ -27,7 +27,7 @@ export const portfolioContent = {
       github: "GitHub ansehen",
       imageLabel: "Abstrakte SOC-Homelab-Arbeitsumgebung",
       stackLabel: "Homelab-Stack",
-      telemetry: { title: "HOMELAB / SCOPE", source: "TELEMETRIE", sourceValue: "Windows Event Logs", siem: "ANALYSE", siemValue: "Wazuh SIEM", lab: "LAB", labValue: "VMware · isoliert", mode: "MODUS", modeValue: "kontrollierte Tests" },
+      telemetry: { title: "HOMELAB / SCOPE", source: "TELEMETRIE", sourceValue: "Windows Event Logs", siem: "ANALYSE", siemValue: "Wazuh SIEM", lab: "LAB", labValue: "VMware · Netzgrenzen in Prüfung", mode: "MODUS", modeValue: "kontrollierte Tests" },
     },
     stack: sharedStack,
     profile: {
@@ -57,8 +57,8 @@ export const portfolioContent = {
       projectsTitle: "Security-Projekte",
       projects: [
         { title: "SIEM-Implementierung · SOC-Homelab", detail: "Virtualisierte Lernumgebung für zentrale Telemetrie, kontrollierte Use Cases und strukturierte Triage-Dokumentation." },
-        { title: "Active Directory Lateral Movement Detection", detail: "Room 02 ist für Dezember 2026 geplant. Pass-the-Hash und Kerberoasting sollen anhand der Windows Event-IDs 4624, 4688 und 4769 untersucht werden." },
-        { title: "Detection Case Roadmap", detail: "Room 01 zu Network Discovery ist aktuell in Arbeit. Room 02 und 03 sind für Dezember 2026 geplant; Room 04 und 05 für Januar 2027." },
+        { title: "Active Directory Lateral Movement Detection", detail: "Labor 02 ist für Dezember 2026 geplant. Pass-the-Hash und Kerberoasting sollen anhand der Windows Event-IDs 4624, 4688 und 4769 untersucht werden." },
+        { title: "Detection Case Roadmap", detail: "Labor 01 zu Network Discovery ist aktuell in Arbeit. Labor 02 und 03 sind für Dezember 2026 geplant; Labor 04 und 05 für Januar 2027." },
       ],
       educationTitle: "Ausbildung & Weiterbildung",
       education: [
@@ -70,26 +70,26 @@ export const portfolioContent = {
       download: "CV als PDF speichern",
     },
     projects: {
-      marker: "Purple Team Rooms",
+      marker: "Purple Team Labore",
       heading: ["Infrastruktur als", "Beweisgrundlage."],
-      intro: "Room 00 bildet die bestätigte Lab-Basis. Room 01 ist aktuell in Arbeit; die weiteren Rooms sind für Dezember 2026 und Januar 2027 eingeplant.",
+      intro: "Labor 00 dokumentiert die Infrastruktur. Labor 01 ist als Fallakte in Arbeit; weitere Fallakten folgen nach Planung.",
       platformLabel: "Plattform / Homelab",
-      casesLabel: "Room-Übersicht · Status",
+      casesLabel: "Fallakten · Status",
       walkthrough: "Case Study öffnen",
       repository: "Repository",
       
 platform: {
-  title: "Room 00 · Aufbau des Purple-Team-Labors",
-  summary: "Aufbau einer isolierten Active-Directory-Laborumgebung mit wiederherstellbarer VMware-Baseline, zwei Domänen-Clients, Kali-Angriffsplattform und zentralem Wazuh-Monitoring.",
+  title: "Labor 00 · Aufbau des Purple-Team-Labors",
+  summary: "Dokumentation einer Active-Directory-Laborumgebung mit zwei Domänen-Clients, Kali-Testplattform und Wazuh-System. Die Golden Baseline und Netzgrenzen sind noch offen.",
   tags: [
-    "Room 00",
+    "Labor 00",
     "Active Directory",
     "Wazuh",
     "Kali Linux",
     "VMware",
-    "RedTeamLab"
+    "Purple Team Lab"
   ],
-  state: "Abgeschlossen",
+  state: "Infrastruktur eingerichtet · Baseline offen",
   target: "#case-siem-implementation"
 },
 
@@ -125,28 +125,30 @@ platform: {
       { 
 
   id: "siem-implementation",
-  kind: "Room 00 \u00b7 Abgeschlossen",
-  title: "Room 00 · Aufbau des Purple-Team-Labors",
-  lead: "Room 00 dokumentiert den Aufbau einer isolierten Active-Directory-Laborumgebung. Die Infrastruktur bildet eine reproduzierbare und wiederherstellbare Grundlage für kontrollierte Angriffssimulationen, Detection-Experimente und SOC-Use-Cases.",
+  kind: "Labor 00 · Baseline offen",
+  title: "Labor 00 · Aufbau des Purple-Team-Labors",
+  lead: "Labor 00 dokumentiert den Aufbau und den bestätigten Ausgangsstand des Purple-Team-Labors. Die Netzisolation und die vollständige Telemetrie-Kette sind noch zu verifizieren.",
   environment: [
-    "VMware Workstation Pro · VMnet0 Bridged",
-    "RedTeamLab · 192.168.42.0/24",
-    "DC-01 · 192.168.42.40 · Active Directory",
-    "Alice-PC · 192.168.42.31 · Domänen-Client",
-    "Bob-PC · 192.168.42.30 · Domänen-Client",
+    "VMware Workstation Pro · documented VMnet0 Bridged (verify current state)",
+    "Dokumentiertes Netz · 192.168.42.0/24 · Segmentierung offen",
+    "DC01 · 192.168.42.40 · AD DS / DNS",
+    "ALICE-PC · 192.168.42.31 · Domänenbeitritt bestätigt",
+    "BOB-PC · 192.168.42.30 · Domänenbeitritt bestätigt",
     "Kali Linux · 192.168.42.100 · Angriffsplattform",
-    "Wazuh · 192.168.42.20 · Zentrales Monitoring"
+    "Wazuh · 192.168.42.20 · Agenten/Telemetrie offen",
+    "Linux01 · 192.168.42.213 · Debian-Server",
+    "FreeRADIUS · 192.168.42.131 · Einbindung offen"
   ],
   scenarioTitle: "Aufbau",
-  scenario: "Die Laborumgebung verbindet eine Active-Directory-Zielumgebung mit zwei Domänen-Clients, einer separaten Kali-Angriffsplattform und einem zentralen Wazuh-System. Die fünf Kernsysteme bilden den technischen Ausgangspunkt für die folgenden Purple-Team-Szenarien.",
+  scenario: "Die dokumentierten Komponenten umfassen eine Active-Directory-Umgebung, zwei Domänen-Clients, Kali und Wazuh. Exakte VM-Host-Zuordnung, Netzwerkpfade und Isolation werden noch validiert.",
   methodTitle: "Infrastrukturprüfung",
-  method: "Die virtuellen Maschinen, ihre Netzwerkzuordnung und die grundlegende Erreichbarkeit wurden mit den üblichen System- und Netzwerkprüfmitteln kontrolliert. Dazu gehören unter anderem IP-Konfiguration, Routing, Konnektivität und DNS-Auflösung.",
-  findingsTitle: "Aufbau bestätigt",
-  findings: "Die Kerninfrastruktur ist eingerichtet und geprüft. VMware-Snapshots mit der Bezeichnung BASELINE-CLEAN-AD-SIEM dienen als definierte Wiederherstellungspunkte. Die Umgebung kann damit als Ausgangsbasis für Use-Case-spezifische Erweiterungen und kontrollierte Tests verwendet werden.",
+  method: "Bestätigt sind die Einrichtung der AD-Domäne, erfolgreiche DNS-Auflösung von ALICE-PC und die Domänenbeitritte beider Clients. VMware-Netzwerkzuordnung und Netzisolation bleiben offen.",
+  findingsTitle: "Infrastruktur eingerichtet · Baseline offen",
+  findings: "Die AD-Domäne und der erfolgreiche Domänenbeitritt beider Windows-Clients sind bestätigt. Wazuh-Agenten, Sysmon-Erfassung, Datenübertragung und Netzwerkisolation sind noch nicht abschließend validiert. Eine Freigabe der Golden Baseline steht aus.",
   lessons: [
     "Eine dokumentierte Infrastruktur schafft reproduzierbare Ausgangsbedingungen.",
-    "VMware-Snapshots ermöglichen die Rückkehr zu definierten Systemzuständen.",
-    "Jeder Use Case baut auf einer bekannten Ausgangsbasis auf und kann nach Abschluss zurückgesetzt werden."
+    "VMware-Snapshots können die Rückkehr zu definierten Systemzuständen erleichtern; vorhandene Snapshots sind noch zu prüfen.",
+    "Vor jeder Fallakte Wiederherstellbarkeit und Rücksetzverfahren prüfen."
   ],
   tools: [
     "VMware Workstation Pro",
@@ -157,11 +159,11 @@ platform: {
   ]
 }
 ,
-      { id: "network-discovery", kind: "Room 01 \u00b7 In Arbeit", title: "Network Discovery Monitoring", lead: "Room 01 untersucht Netzwerkerkundung als Verhalten: Port-Scans, Service-Enumeration und Netzwerkkartierung sollen zu prüfbaren Detection-Signalen werden.", environment: ["Kali Linux für kontrollierte Discovery-Simulationen", "Windows- und Linux-Endpoints", "Wazuh und Netzwerk-Telemetrie", "Wireshark für Paket- und Kontextanalyse"], scenarioTitle: "Szenario", scenario: "Der laufende Fall untersucht, wie eine kontrollierte Erkundungsphase wiederholbare Netzwerkaktivität erzeugt, die sich von normalem Betrieb abgrenzen lässt.", methodTitle: "Detection-Methode", method: "Zeitliche Häufung, Zielbreite und Port-Muster werden als Kontext für Netzwerkerkundung geprüft und mit Endpoint- oder Netzwerkdaten angereichert.", findingsTitle: "Aktueller Stand", findings: "Room 01 ist aktuell in Arbeit. Verifizierte Ergebnisse und Detection-Artefakte folgen nach Abschluss des Falls.", lessons: ["Port-Muster und Zielbreite gemeinsam bewerten.", "Regulären Admin-Verkehr in die Baseline aufnehmen.", "Paketanalyse als Ergänzung zur Log-Telemetrie nutzen."], tools: ["Kali Linux", "Wazuh", "Wireshark", "Network Monitoring"] },
-      { id: "ad-lateral-movement", kind: "Room 02 \u00b7 Geplant", title: "Active Directory Lateral Movement Detection", lead: "Room 02 plant die Erkennung und Einordnung von Lateral-Movement-Techniken in einer Active-Directory-Umgebung mit Wazuh SIEM und Windows-Ereignisprotokollen.", environment: ["Windows Server 2019 als Domain Controller", "3× Windows-10-Clients", "Kali Linux als Angriffssystem", "Wazuh SIEM und Splunk Forwarder"], scenarioTitle: "Szenario", scenario: "Geplant ist ein kontrollierter Angriffspfad mit Pass-the-Hash und Kerberoasting als Techniken zur Privilegienausweitung und lateralen Bewegung.", methodTitle: "Detection-Methode", method: "Windows Security Event ID 4624, 4688 und 4769 sollen korreliert werden, um auffällige Netzwerk-Anmeldungen, Prozessstarts und Kerberos-TGS-Anfragen einzuordnen.", findingsTitle: "Status", findings: "Room 02 ist für Dezember 2026 eingeplant. Ergebnisse und verifizierte Detection-Artefakte folgen nach Durchführung.", lessons: ["Kerberos-TGS-Anfragen auf ungewöhnliche Verschlüsselung und Service-Accounts prüfen.", "Prozesserstellung bekannter Angriffswerkzeuge mit Kontext bewerten.", "Mehrere Event-Typen korrelieren und eine Baseline als Vergleich nutzen."], tools: ["Wazuh", "Windows Event Viewer", "Splunk", "Wireshark", "PowerShell"] },
-      { id: "brute-force", kind: "Room 03 \u00b7 Geplant", title: "Brute Force Attack Detection", lead: "Wiederholte Anmeldeversuche gegen SSH, RDP und Web-Anwendungen über Log- und Verhaltensmuster erkennen und priorisieren.", environment: ["SSH-, RDP- und Web-Authentifizierungsquellen", "Zentrale Log-Aggregation", "Wazuh für Analyse und Alerting", "Triage-Notizen für Wiederholungsfälle"], scenarioTitle: "Szenario", scenario: "Geplant ist ein kontrollierter Test, der fehlgeschlagene Anmeldungen erzeugt und von regulären Fehlerbildern abgrenzt.", methodTitle: "Detection-Methode", method: "Fehlversuche, Zeitfenster, Quell- und Zielbeziehungen sowie mögliche Erfolgsmeldungen korrelieren.", findingsTitle: "Status", findings: "Room 03 ist für Dezember 2026 eingeplant. Ergebnisse und verifizierte Detection-Artefakte folgen nach Durchführung.", lessons: ["Fehlversuche und erfolgreiche Folgelogins zusammen betrachten.", "Zeitfenster und Quellbeziehung als Priorisierung nutzen.", "Service-Accounts und administrative Prozesse als Sonderfälle dokumentieren."], tools: ["Wazuh", "SSH", "RDP", "Log Analysis"] },
-      { id: "powershell", kind: "Room 04 \u00b7 Geplant", title: "Suspicious PowerShell Activity", lead: "Verdächtige PowerShell-Ausführung mit Encoded Commands, auffälliger Modulnutzung und Prozesskontext als Endpoint-Use-Case bewerten.", environment: ["Windows-Endpoints mit PowerShell", "Windows Event Logs", "Wazuh für zentrale Telemetrie", "Kali Linux für kontrollierte Tests"], scenarioTitle: "Szenario", scenario: "PowerShell-Aktivität wird anhand von Prozesskette, Argumenten und Ausführungskontext untersucht.", methodTitle: "Detection-Methode", method: "Kodierte Argumente, ungewöhnliche Parent-Child-Beziehungen und verdächtige Module als zusammengesetzte Signale bewerten.", findingsTitle: "Status", findings: "Room 04 ist für Januar 2027 eingeplant. Ergebnisse und verifizierte Detection-Artefakte folgen nach Durchführung.", lessons: ["Encoded Commands nicht isoliert bewerten.", "Prozesskette und Ausführungskontext dokumentieren.", "Legitime Administration in die Baseline einbeziehen."], tools: ["PowerShell", "Windows Event Logs", "Wazuh", "Endpoint Detection"] },
-      { id: "ransomware", kind: "Room 05 \u00b7 Geplant", title: "Ransomware Behaviour Detection", lead: "Dateiverschlüsselung, Registry-Änderungen und ungewöhnliche Netzwerkkommunikation als verhaltensbasierte Detection-Signale prüfen.", environment: ["Windows-Endpoints", "Zentrale Log- und Endpoint-Telemetrie", "Netzwerkmonitoring", "Incident-Response-Notizen"], scenarioTitle: "Szenario", scenario: "Ein verhaltensbasierter Übungsrahmen verbindet Veränderungen auf Endpoint- und Netzwerkebene zu einer Untersuchungshypothese.", methodTitle: "Detection-Methode", method: "Dateiaktivität, Registry-Spuren, Prozesskontext und ausgehende Kommunikation auf verdächtige Kombinationen prüfen.", findingsTitle: "Status", findings: "Room 05 ist für Januar 2027 eingeplant. Ergebnisse und verifizierte Detection-Artefakte folgen nach Durchführung.", lessons: ["Datei-, Prozess- und Netzwerkspuren korrelieren.", "Triage-Schritte als Teil des Use Cases dokumentieren.", "Wiederherstellungs- und Eskalationswege früh mitdenken."], tools: ["Windows", "Network Monitoring", "Incident Response", "Behavioral Detection"] },
+      { id: "network-discovery", kind: "Labor 01 \u00b7 In Arbeit", title: "Network Discovery Monitoring", lead: "Labor 01 untersucht Netzwerkerkundung als Verhalten: Port-Scans, Service-Enumeration und Netzwerkkartierung sollen zu prüfbaren Detection-Signalen werden.", environment: ["Kali Linux für kontrollierte Discovery-Simulationen", "Windows- und Linux-Endpoints", "Wazuh und Netzwerk-Telemetrie", "Wireshark für Paket- und Kontextanalyse"], scenarioTitle: "Szenario", scenario: "Der laufende Fall untersucht, wie eine kontrollierte Erkundungsphase wiederholbare Netzwerkaktivität erzeugt, die sich von normalem Betrieb abgrenzen lässt.", methodTitle: "Detection-Methode", method: "Zeitliche Häufung, Zielbreite und Port-Muster werden als Kontext für Netzwerkerkundung geprüft und mit Endpoint- oder Netzwerkdaten angereichert.", findingsTitle: "Aktueller Stand", findings: "Labor 01 ist aktuell in Arbeit. Verifizierte Ergebnisse und Detection-Artefakte folgen nach Abschluss des Falls.", lessons: ["Port-Muster und Zielbreite gemeinsam bewerten.", "Regulären Admin-Verkehr in die Baseline aufnehmen.", "Paketanalyse als Ergänzung zur Log-Telemetrie nutzen."], tools: ["Kali Linux", "Wazuh", "Wireshark", "Network Monitoring"] },
+      { id: "ad-lateral-movement", kind: "Labor 02 \u00b7 Geplant", title: "Active Directory Lateral Movement Detection", lead: "Labor 02 plant die Erkennung und Einordnung von Lateral-Movement-Techniken in einer Active-Directory-Umgebung mit Wazuh SIEM und Windows-Ereignisprotokollen.", environment: ["Windows Server 2019 als Domain Controller", "3× Windows-10-Clients", "Kali Linux als Angriffssystem", "Wazuh SIEM und Splunk Forwarder"], scenarioTitle: "Szenario", scenario: "Geplant ist ein kontrollierter Angriffspfad mit Pass-the-Hash und Kerberoasting als Techniken zur Privilegienausweitung und lateralen Bewegung.", methodTitle: "Detection-Methode", method: "Windows Security Event ID 4624, 4688 und 4769 sollen korreliert werden, um auffällige Netzwerk-Anmeldungen, Prozessstarts und Kerberos-TGS-Anfragen einzuordnen.", findingsTitle: "Status", findings: "Labor 02 ist für Dezember 2026 eingeplant. Ergebnisse und verifizierte Detection-Artefakte folgen nach Durchführung.", lessons: ["Kerberos-TGS-Anfragen auf ungewöhnliche Verschlüsselung und Service-Accounts prüfen.", "Prozesserstellung bekannter Angriffswerkzeuge mit Kontext bewerten.", "Mehrere Event-Typen korrelieren und eine Baseline als Vergleich nutzen."], tools: ["Wazuh", "Windows Event Viewer", "Splunk", "Wireshark", "PowerShell"] },
+      { id: "brute-force", kind: "Labor 03 \u00b7 Geplant", title: "Brute Force Attack Detection", lead: "Wiederholte Anmeldeversuche gegen SSH, RDP und Web-Anwendungen über Log- und Verhaltensmuster erkennen und priorisieren.", environment: ["SSH-, RDP- und Web-Authentifizierungsquellen", "Zentrale Log-Aggregation", "Wazuh für Analyse und Alerting", "Triage-Notizen für Wiederholungsfälle"], scenarioTitle: "Szenario", scenario: "Geplant ist ein kontrollierter Test, der fehlgeschlagene Anmeldungen erzeugt und von regulären Fehlerbildern abgrenzt.", methodTitle: "Detection-Methode", method: "Fehlversuche, Zeitfenster, Quell- und Zielbeziehungen sowie mögliche Erfolgsmeldungen korrelieren.", findingsTitle: "Status", findings: "Labor 03 ist für Dezember 2026 eingeplant. Ergebnisse und verifizierte Detection-Artefakte folgen nach Durchführung.", lessons: ["Fehlversuche und erfolgreiche Folgelogins zusammen betrachten.", "Zeitfenster und Quellbeziehung als Priorisierung nutzen.", "Service-Accounts und administrative Prozesse als Sonderfälle dokumentieren."], tools: ["Wazuh", "SSH", "RDP", "Log Analysis"] },
+      { id: "powershell", kind: "Labor 04 \u00b7 Geplant", title: "Suspicious PowerShell Activity", lead: "Verdächtige PowerShell-Ausführung mit Encoded Commands, auffälliger Modulnutzung und Prozesskontext als Endpoint-Use-Case bewerten.", environment: ["Windows-Endpoints mit PowerShell", "Windows Event Logs", "Wazuh für zentrale Telemetrie", "Kali Linux für kontrollierte Tests"], scenarioTitle: "Szenario", scenario: "PowerShell-Aktivität wird anhand von Prozesskette, Argumenten und Ausführungskontext untersucht.", methodTitle: "Detection-Methode", method: "Kodierte Argumente, ungewöhnliche Parent-Child-Beziehungen und verdächtige Module als zusammengesetzte Signale bewerten.", findingsTitle: "Status", findings: "Labor 04 ist für Januar 2027 eingeplant. Ergebnisse und verifizierte Detection-Artefakte folgen nach Durchführung.", lessons: ["Encoded Commands nicht isoliert bewerten.", "Prozesskette und Ausführungskontext dokumentieren.", "Legitime Administration in die Baseline einbeziehen."], tools: ["PowerShell", "Windows Event Logs", "Wazuh", "Endpoint Detection"] },
+      { id: "ransomware", kind: "Labor 05 \u00b7 Geplant", title: "Ransomware Behaviour Detection", lead: "Dateiverschlüsselung, Registry-Änderungen und ungewöhnliche Netzwerkkommunikation als verhaltensbasierte Detection-Signale prüfen.", environment: ["Windows-Endpoints", "Zentrale Log- und Endpoint-Telemetrie", "Netzwerkmonitoring", "Incident-Response-Notizen"], scenarioTitle: "Szenario", scenario: "Ein verhaltensbasierter Übungsrahmen verbindet Veränderungen auf Endpoint- und Netzwerkebene zu einer Untersuchungshypothese.", methodTitle: "Detection-Methode", method: "Dateiaktivität, Registry-Spuren, Prozesskontext und ausgehende Kommunikation auf verdächtige Kombinationen prüfen.", findingsTitle: "Status", findings: "Labor 05 ist für Januar 2027 eingeplant. Ergebnisse und verifizierte Detection-Artefakte folgen nach Durchführung.", lessons: ["Datei-, Prozess- und Netzwerkspuren korrelieren.", "Triage-Schritte als Teil des Use Cases dokumentieren.", "Wiederherstellungs- und Eskalationswege früh mitdenken."], tools: ["Windows", "Network Monitoring", "Incident Response", "Behavioral Detection"] },
     ],
     writing: {
       marker: "Lab-Notizen",
@@ -178,7 +180,7 @@ platform: {
     footer: { trace: "Signal Trace / SOC Portfolio", back: "Nach oben" },
     terminal: {
       title: "SOC://OPERATOR-SHELL", interactive: "INTERAKTIV", prompt: "marco@soc-lab:~$", placeholder: "Versuche: about", available: "Befehle", soundOn: "Sound an", soundOff: "Sound aus", greeting: ["[system] SOC-Lab-Operator verbunden.", "Tippe `about`, `stack`, `projects`, `contact`, `help` oder `clear`."], unknown: "Befehl nicht gefunden. Tippe `help`, um alle Befehle zu sehen.",
-      commands: { about: ["Marco Lütkemüller // Angehender SOC Analyst.", "Basis: Systemintegration, Netzwerke, Windows und Active Directory."], stack: ["Kali Linux · Wazuh · Metasploitable 2/3 · VMware · Windows 10/11", "Status: lab://active"], projects: ["Rooms: 01 in Arbeit · 02/03 Dezember 2026 · 04/05 Januar 2027."], contact: ["GitHub, LinkedIn oder Kontaktbereich öffnen für technische Gespräche."], help: ["about — kurze Vorstellung", "stack — Homelab-Stack", "projects — Case Studies", "contact — Kontaktweg", "clear — Terminal leeren"] },
+      commands: { about: ["Marco Lütkemüller // Angehender SOC Analyst.", "Basis: Systemintegration, Netzwerke, Windows und Active Directory."], stack: ["Kali Linux · Wazuh · Metasploitable 2/3 · VMware · Windows 10/11", "Status: lab://active"], projects: ["Fallakten: 01 in Arbeit · 02/03 Dezember 2026 · 04/05 Januar 2027."], contact: ["GitHub, LinkedIn oder Kontaktbereich öffnen für technische Gespräche."], help: ["about — kurze Vorstellung", "stack — Homelab-Stack", "projects — Case Studies", "contact — Kontaktweg", "clear — Terminal leeren"] },
     },
   },
   en: {
@@ -186,7 +188,7 @@ platform: {
     languageSwitchLabel: "Select language",
     navigation: { projects: "Projects", profile: "Profile", cv: "CV", skills: "Skills", learning: "Learning", contact: "Contact", github: "GitHub" },
     brandBackToTop: "Marco Lütkemüller — back to top", menuOpen: "Open navigation", menuClose: "Close navigation",
-    hero: { eyebrow: "ASPIRING SOC ANALYST / SYSTEMS INTEGRATION SPECIALIST", titleLines: ["Build.", "Detect.", "Document."], intro: "Marco Lütkemüller connects systems integration, network administration, and hands-on detection experiments into traceable security operations use cases.", inspect: "Inspect case studies", github: "View GitHub", imageLabel: "Abstract SOC homelab workbench", stackLabel: "Homelab stack", telemetry: { title: "HOMELAB / SCOPE", source: "TELEMETRY", sourceValue: "Windows event logs", siem: "ANALYSIS", siemValue: "Wazuh SIEM", lab: "LAB", labValue: "VMware · isolated", mode: "MODE", modeValue: "controlled tests" } },
+    hero: { eyebrow: "ASPIRING SOC ANALYST / SYSTEMS INTEGRATION SPECIALIST", titleLines: ["Build.", "Detect.", "Document."], intro: "Marco Lütkemüller connects systems integration, network administration, and hands-on detection experiments into traceable security operations use cases.", inspect: "Inspect case studies", github: "View GitHub", imageLabel: "Abstract SOC homelab workbench", stackLabel: "Homelab stack", telemetry: { title: "HOMELAB / SCOPE", source: "TELEMETRY", sourceValue: "Windows event logs", siem: "ANALYSIS", siemValue: "Wazuh SIEM", lab: "LAB", labValue: "VMware · network boundaries under review", mode: "MODE", modeValue: "controlled tests" } },
     stack: sharedStack,
     profile: { marker: "About Me", statement: "Infrastructure becomes a detection foundation when identities, endpoints, and network traffic are readable together.", body: "I am a systems integration specialist with practical experience in routing, switching, firewall and VPN operations, Windows and Active Directory administration, and VMware virtualisation. I am intentionally extending that foundation toward Blue Team work: log analysis, detection engineering, and incident-response workflows.", facts: [["PROFILE", "Aspiring SOC Analyst"], ["FOUNDATION", "Systems & Networks"], ["METHOD", "Build / Observe / Iterate"]], capabilities: ["TCP/IP · VLAN · DNS · DHCP · NAT", "Active Directory · GPO · role models", "Routers · switches · firewalls · VPN", "VMware · security labs · vulnerability scanning", "Second-level support · documentation · operations"] },
     cv: {
@@ -209,8 +211,8 @@ platform: {
       projectsTitle: "Security projects",
       projects: [
         { title: "SIEM Implementation · SOC Homelab", detail: "Virtualised learning environment for centralised telemetry, controlled use cases, and structured triage documentation." },
-        { title: "Active Directory Lateral Movement Detection", detail: "Room 02 is planned for December 2026. Pass-the-Hash and Kerberoasting will be examined using Windows Event IDs 4624, 4688, and 4769." },
-        { title: "Detection Case Roadmap", detail: "Room 01 on network discovery is in progress. Rooms 02 and 03 are planned for December 2026; Rooms 04 and 05 for January 2027." },
+        { title: "Active Directory Lateral Movement Detection", detail: "Labor 02 is planned for December 2026. Pass-the-Hash and Kerberoasting will be examined using Windows Event IDs 4624, 4688, and 4769." },
+        { title: "Detection Case Roadmap", detail: "Labor 01 on network discovery is in progress. Fallakten 02 and 03 are planned for December 2026; Fallakten 04 and 05 for January 2027." },
       ],
       educationTitle: "Education & development",
       education: [
@@ -222,20 +224,20 @@ platform: {
       download: "Save CV as PDF",
     },
     projects: {
-      marker: "Purple Team Rooms", heading: ["Infrastructure as", "evidence."], intro: "Room 00 is the confirmed lab foundation. Room 01 is the active case; the remaining rooms are scheduled for December 2026 and January 2027.", platformLabel: "Platform / Homelab", casesLabel: "Room roadmap · status", walkthrough: "Open case study", repository: "Repository",
+      marker: "Purple Team Labs", heading: ["Infrastructure as", "evidence."], intro: "Labor 00 documents the infrastructure. Labor 01 is an active case file; further case files follow the project plan.", platformLabel: "Platform / Homelab", casesLabel: "Case files · status", walkthrough: "Open case study", repository: "Repository",
       platform: {
-  title: "Room 00 · Purple Team Lab Foundation",
+  title: "Labor 00 · Purple Team Lab Foundation",
   summary:
-    "Documentation of an isolated security lab environment with Active Directory, two Windows clients, a Kali testing platform and centralized Wazuh monitoring. The validated infrastructure is backed by VMware snapshots to provide a reproducible starting point for future security scenarios.",
+    "Documentation of a Purple Team lab with Active Directory, two Windows clients, a Kali testing platform and Wazuh monitoring. Network isolation and the complete telemetry chain still require validation.",
   tags: [
-    "Room 00",
+    "Labor 00",
     "Active Directory",
     "Wazuh",
     "Kali Linux",
     "VMware",
-    "RedTeamLab",
+    "Purple Team Lab",
   ],
-  state: "Completed",
+  state: "Infrastructure ready · baseline open",
   target: "#case-siem-implementation",
 },
       cases: [
@@ -251,39 +253,41 @@ platform: {
     caseStudies: [
 {
   id: "siem-implementation",
-  kind: "Room 00 \u00b7 Completed",
-  title: "Room 00 · Purple Team Lab Foundation",
+  kind: "Labor 00 · Baseline open",
+  title: "Labor 00 · Purple Team Lab Foundation",
 
   lead:
-    "Room 00 documents the construction of an isolated Active Directory lab environment. The infrastructure provides a reproducible and recoverable foundation for controlled attack simulations, detection experiments and SOC use cases.",
+    "Labor 00 documents the build and confirmed starting state of the Purple Team lab. Network isolation and the complete telemetry chain still require validation.",
 
   environment: [
-    "VMware Workstation Pro · VMnet0 Bridged",
-    "RedTeamLab · 192.168.42.0/24",
-    "DC-01 · 192.168.42.40 · Active Directory",
-    "Alice-PC · 192.168.42.31 · Domain client",
-    "Bob-PC · 192.168.42.30 · Domain client",
+    "VMware Workstation Pro · documented VMnet0 Bridged (verify current state)",
+    "Documented network · 192.168.42.0/24 · segmentation open",
+    "DC01 · 192.168.42.40 · AD DS / DNS",
+    "ALICE-PC · 192.168.42.31 · domain join confirmed",
+    "BOB-PC · 192.168.42.30 · domain join confirmed",
     "Kali Linux · 192.168.42.100 · Attack platform",
-    "Wazuh · 192.168.42.20 · Centralized monitoring",
+    "Wazuh · 192.168.42.20 · agents/telemetry open",
+    "Linux01 · 192.168.42.213 · Debian server",
+    "FreeRADIUS · 192.168.42.131 · integration open",
   ],
 
   scenarioTitle: "Lab Foundation",
   scenario:
-    "The lab environment combines an Active Directory target environment with two domain clients, a separate Kali testing platform and a centralized Wazuh system. These five core systems form the technical starting point for subsequent Purple Team scenarios.",
+    "Documented components include Active Directory, two domain clients, Kali and Wazuh. Exact VM host placement, network paths and isolation are still being validated.",
 
   methodTitle: "Infrastructure Validation",
   method:
-    "The virtual machines, their network assignments and basic connectivity were checked using standard system and network diagnostic tools. These checks included IP configuration, routing, connectivity and DNS resolution.",
+    "Confirmed checks cover AD domain setup, successful DNS resolution from ALICE-PC and domain joins for both clients. VMware network assignments and network isolation remain open.",
 
-  findingsTitle: "Build Confirmed",
+  findingsTitle: "Infrastructure ready · baseline open",
   findings:
-    "The core infrastructure has been deployed and checked. VMware snapshots named BASELINE-CLEAN-AD-SIEM serve as defined restore points. The environment can therefore be used as the starting point for use-case-specific extensions and controlled tests.",
+    "The AD domain and successful domain join of both Windows clients are confirmed. Wazuh agents, Sysmon collection, data transfer and network isolation have not been fully validated. Golden Baseline approval is pending.",
 
   lessons: [
     "Documented infrastructure provides reproducible starting conditions.",
-    "VMware snapshots make it possible to return to defined system states.",
-    "Every use case builds on a known starting point and can be reset after completion.",
-    "Infrastructure validation and security telemetry validation are separate tasks. Agent connectivity, Sysmon functionality and event delivery to Wazuh are therefore addressed as preflight checks in Room 01.",
+    "VMware snapshots can help restore defined system states; existing snapshots still need verification.",
+    "Verify the restore point and rollback procedure before each case file.",
+    "Infrastructure validation and security telemetry validation are separate tasks. Agent connectivity, Sysmon functionality and event delivery to Wazuh are therefore addressed as preflight checks in Labor 01.",
   ],
 
   tools: [
@@ -294,15 +298,15 @@ platform: {
     "Windows 10",
   ],
 },
-      { id: "network-discovery", kind: "Room 01 \u00b7 In progress", title: "Network Discovery Monitoring", lead: "Capture network discovery as behavior: port scanning, service enumeration, and network mapping become testable detection signals.", environment: ["Kali Linux for controlled discovery simulations", "Windows and Linux endpoints", "Wazuh and network telemetry", "Wireshark for packet and context analysis"], scenarioTitle: "Scenario", scenario: "A controlled discovery phase creates repeatable network activity that can be distinguished from normal operations.", methodTitle: "Detection method", method: "Assess timing, target breadth, and port patterns as discovery context, then enrich them with endpoint or network data.", findingsTitle: "Current status", findings: "Room 01 is the active case. Verified results and detection artifacts will be added when the work is complete.", lessons: ["Evaluate port patterns and target breadth together.", "Include legitimate administrative traffic in the baseline.", "Use packet analysis to enrich log telemetry."], tools: ["Kali Linux", "Wazuh", "Wireshark", "Network Monitoring"] },
-      { id: "ad-lateral-movement", kind: "Room 02 \u00b7 Planned", title: "Active Directory Lateral Movement Detection", lead: "Detect and classify lateral movement techniques in an Active Directory environment using Wazuh SIEM and Windows event logs.", environment: ["Windows Server 2019 domain controller", "3× Windows 10 clients", "Kali Linux attack system", "Wazuh SIEM and Splunk Forwarder"], scenarioTitle: "Scenario", scenario: "A controlled attack path examines Pass-the-Hash and Kerberoasting as techniques for privilege escalation and lateral movement.", methodTitle: "Detection method", method: "Correlate Windows Security Event ID 4624, 4688, and 4769 to classify unusual network logons, process creation, and Kerberos TGS requests.", findingsTitle: "Status", findings: "Room 02 is scheduled for December 2026. Results and verified detection artifacts will be added after the work is carried out.", lessons: ["Review Kerberos TGS requests for unusual encryption and service accounts.", "Evaluate process creation by known attack tools with context.", "Correlate multiple event types and use a baseline for comparison."], tools: ["Wazuh", "Windows Event Viewer", "Splunk", "Wireshark", "PowerShell"] },
-      { id: "brute-force", kind: "Room 03 \u00b7 Planned", title: "Brute Force Attack Detection", lead: "Detect repeated authentication attempts against SSH, RDP, and web applications through log and behavioral patterns.", environment: ["SSH, RDP, and web authentication sources", "Central log aggregation", "Wazuh for analysis and alerting", "Triage notes for recurring cases"], scenarioTitle: "Scenario", scenario: "The planned controlled test will generate failed logons and distinguish them from routine error patterns.", methodTitle: "Detection method", method: "Correlate failed attempts, time windows, source-target relationships, and possible subsequent successes.", findingsTitle: "Status", findings: "Room 03 is scheduled for December 2026. Results and verified detection artifacts will be added after the work is carried out.", lessons: ["Consider failed attempts and later successful logons together.", "Use time windows and source relationships for prioritisation.", "Document service accounts and admin processes as exceptions."], tools: ["Wazuh", "SSH", "RDP", "Log Analysis"] },
-      { id: "powershell", kind: "Room 04 \u00b7 Planned", title: "Suspicious PowerShell Activity", lead: "Evaluate suspicious PowerShell execution, encoded commands, and unusual module use as an endpoint detection use case.", environment: ["Windows endpoints with PowerShell", "Windows event logs", "Wazuh for centralized telemetry", "Kali Linux for controlled testing"], scenarioTitle: "Scenario", scenario: "PowerShell activity is assessed through its process chain, arguments, and execution context.", methodTitle: "Detection method", method: "Assess encoded arguments, unusual parent-child relationships, and suspicious modules as combined signals.", findingsTitle: "Status", findings: "Room 04 is scheduled for January 2027. Results and verified detection artifacts will be added after the work is carried out.", lessons: ["Do not evaluate encoded commands in isolation.", "Document the process chain and execution context.", "Include legitimate administration in the baseline."], tools: ["PowerShell", "Windows Event Logs", "Wazuh", "Endpoint Detection"] },
-      { id: "ransomware", kind: "Room 05 \u00b7 Planned", title: "Ransomware Behaviour Detection", lead: "Assess file encryption, registry modification, and unusual network communication as behavioral detection signals.", environment: ["Windows endpoints", "Central log and endpoint telemetry", "Network monitoring", "Incident-response notes"], scenarioTitle: "Scenario", scenario: "A behavioral practice framework connects changes at endpoint and network level into an investigation hypothesis.", methodTitle: "Detection method", method: "Assess file activity, registry traces, process context, and outbound communication for suspicious combinations.", findingsTitle: "Status", findings: "Room 05 is scheduled for January 2027. Results and verified detection artifacts will be added after the work is carried out.", lessons: ["Correlate file, process, and network traces.", "Document triage steps as part of the use case.", "Account for recovery and escalation paths early."], tools: ["Windows", "Network Monitoring", "Incident Response", "Behavioral Detection"] },
+      { id: "network-discovery", kind: "Labor 01 \u00b7 In progress", title: "Network Discovery Monitoring", lead: "Capture network discovery as behavior: port scanning, service enumeration, and network mapping become testable detection signals.", environment: ["Kali Linux for controlled discovery simulations", "Windows and Linux endpoints", "Wazuh and network telemetry", "Wireshark for packet and context analysis"], scenarioTitle: "Scenario", scenario: "A controlled discovery phase creates repeatable network activity that can be distinguished from normal operations.", methodTitle: "Detection method", method: "Assess timing, target breadth, and port patterns as discovery context, then enrich them with endpoint or network data.", findingsTitle: "Current status", findings: "Labor 01 is the active case. Verified results and detection artifacts will be added when the work is complete.", lessons: ["Evaluate port patterns and target breadth together.", "Include legitimate administrative traffic in the baseline.", "Use packet analysis to enrich log telemetry."], tools: ["Kali Linux", "Wazuh", "Wireshark", "Network Monitoring"] },
+      { id: "ad-lateral-movement", kind: "Labor 02 \u00b7 Planned", title: "Active Directory Lateral Movement Detection", lead: "Detect and classify lateral movement techniques in an Active Directory environment using Wazuh SIEM and Windows event logs.", environment: ["Windows Server 2019 domain controller", "3× Windows 10 clients", "Kali Linux attack system", "Wazuh SIEM and Splunk Forwarder"], scenarioTitle: "Scenario", scenario: "A controlled attack path examines Pass-the-Hash and Kerberoasting as techniques for privilege escalation and lateral movement.", methodTitle: "Detection method", method: "Correlate Windows Security Event ID 4624, 4688, and 4769 to classify unusual network logons, process creation, and Kerberos TGS requests.", findingsTitle: "Status", findings: "Labor 02 is scheduled for December 2026. Results and verified detection artifacts will be added after the work is carried out.", lessons: ["Review Kerberos TGS requests for unusual encryption and service accounts.", "Evaluate process creation by known attack tools with context.", "Correlate multiple event types and use a baseline for comparison."], tools: ["Wazuh", "Windows Event Viewer", "Splunk", "Wireshark", "PowerShell"] },
+      { id: "brute-force", kind: "Labor 03 \u00b7 Planned", title: "Brute Force Attack Detection", lead: "Detect repeated authentication attempts against SSH, RDP, and web applications through log and behavioral patterns.", environment: ["SSH, RDP, and web authentication sources", "Central log aggregation", "Wazuh for analysis and alerting", "Triage notes for recurring cases"], scenarioTitle: "Scenario", scenario: "The planned controlled test will generate failed logons and distinguish them from routine error patterns.", methodTitle: "Detection method", method: "Correlate failed attempts, time windows, source-target relationships, and possible subsequent successes.", findingsTitle: "Status", findings: "Labor 03 is scheduled for December 2026. Results and verified detection artifacts will be added after the work is carried out.", lessons: ["Consider failed attempts and later successful logons together.", "Use time windows and source relationships for prioritisation.", "Document service accounts and admin processes as exceptions."], tools: ["Wazuh", "SSH", "RDP", "Log Analysis"] },
+      { id: "powershell", kind: "Labor 04 \u00b7 Planned", title: "Suspicious PowerShell Activity", lead: "Evaluate suspicious PowerShell execution, encoded commands, and unusual module use as an endpoint detection use case.", environment: ["Windows endpoints with PowerShell", "Windows event logs", "Wazuh for centralized telemetry", "Kali Linux for controlled testing"], scenarioTitle: "Scenario", scenario: "PowerShell activity is assessed through its process chain, arguments, and execution context.", methodTitle: "Detection method", method: "Assess encoded arguments, unusual parent-child relationships, and suspicious modules as combined signals.", findingsTitle: "Status", findings: "Labor 04 is scheduled for January 2027. Results and verified detection artifacts will be added after the work is carried out.", lessons: ["Do not evaluate encoded commands in isolation.", "Document the process chain and execution context.", "Include legitimate administration in the baseline."], tools: ["PowerShell", "Windows Event Logs", "Wazuh", "Endpoint Detection"] },
+      { id: "ransomware", kind: "Labor 05 \u00b7 Planned", title: "Ransomware Behaviour Detection", lead: "Assess file encryption, registry modification, and unusual network communication as behavioral detection signals.", environment: ["Windows endpoints", "Central log and endpoint telemetry", "Network monitoring", "Incident-response notes"], scenarioTitle: "Scenario", scenario: "A behavioral practice framework connects changes at endpoint and network level into an investigation hypothesis.", methodTitle: "Detection method", method: "Assess file activity, registry traces, process context, and outbound communication for suspicious combinations.", findingsTitle: "Status", findings: "Labor 05 is scheduled for January 2027. Results and verified detection artifacts will be added after the work is carried out.", lessons: ["Correlate file, process, and network traces.", "Document triage steps as part of the use case.", "Account for recovery and escalation paths early."], tools: ["Windows", "Network Monitoring", "Incident Response", "Behavioral Detection"] },
     ],
     writing: { marker: "Lab Notes", heading: ["Notes from the", "lab bench."], intro: "Technical writing that turns experiments into reusable operating knowledge.", items: [{ type: "Lab note / 01", title: "Designing telemetry that stays useful after day one", description: "A practical view of log sources, signal quality, and documenting why an alert exists.", readTime: "6 min read" }, { type: "Detection brief / 02", title: "From ATT&CK technique to a testable detection", description: "A structured flow for turning a behavioral hypothesis into a repeatable homelab exercise.", readTime: "8 min read" }, { type: "Build log / 03", title: "Small SOC labs need intentional boundaries", description: "Notes on segmentation, service ownership, and infrastructure that is easier to investigate.", readTime: "5 min read" }] },
     contact: { eyebrow: "OPEN TO TECHNICAL CONVERSATIONS", heading: ["Make systems", "more visible?"], body: "I welcome conversations about systems integration, security operations, and junior SOC analyst roles. You can also inspect the case studies on GitHub or save my CV as a PDF.", github: "GitHub profile", linkedin: "LinkedIn profile", cv: "Save CV as PDF", formTitle: "CONTACT / NEW MESSAGE", name: "Name", email: "Email", message: "Message", namePlaceholder: "Your name", emailPlaceholder: "you@company.com", messagePlaceholder: "What would you like to discuss?", submit: "Send message", sending: "Sending …", sent: "Thank you. Your message was sent successfully.", failed: "Your message could not be sent. Please try again or use LinkedIn.", setup: "Formspree is not connected yet. Add the form ID in client/src/config/siteConfig.ts.", privacy: "By submitting, your form data is processed through Formspree.", mailSubjectPrefix: "Portfolio enquiry from", mailBodyName: "Name", mailBodyEmail: "Email", location: "Germany · NRW · Ruhr metropolitan region" },
     footer: { trace: "Signal Trace / SOC Portfolio", back: "Back to top" },
-    terminal: { title: "SOC://OPERATOR-SHELL", interactive: "INTERACTIVE", prompt: "marco@soc-lab:~$", placeholder: "Try: about", available: "Commands", soundOn: "Sound on", soundOff: "Sound off", greeting: ["[system] SOC-lab operator connected.", "Type `about`, `stack`, `projects`, `contact`, `help`, or `clear`."], unknown: "Command not found. Type `help` to list available commands.", commands: { about: ["Marco Lütkemüller // Aspiring SOC Analyst.", "Foundation: systems integration, networks, Windows, and Active Directory."], stack: ["Kali Linux · Wazuh · Metasploitable 2/3 · VMware · Windows 10/11", "Status: lab://active"], projects: ["Rooms: 01 in progress; 02-03 December 2026; 04-05 January 2027."], contact: ["Open GitHub, LinkedIn, or the contact section for technical conversations."], help: ["about — introduction", "stack — homelab stack", "projects — case studies", "contact — contact route", "clear — clear terminal"] } },
+    terminal: { title: "SOC://OPERATOR-SHELL", interactive: "INTERACTIVE", prompt: "marco@soc-lab:~$", placeholder: "Try: about", available: "Commands", soundOn: "Sound on", soundOff: "Sound off", greeting: ["[system] SOC-lab operator connected.", "Type `about`, `stack`, `projects`, `contact`, `help`, or `clear`."], unknown: "Command not found. Type `help` to list available commands.", commands: { about: ["Marco Lütkemüller // Aspiring SOC Analyst.", "Foundation: systems integration, networks, Windows, and Active Directory."], stack: ["Kali Linux · Wazuh · Metasploitable 2/3 · VMware · Windows 10/11", "Status: lab://active"], projects: ["Fallakten: 01 in progress; 02-03 December 2026; 04-05 January 2027."], contact: ["Open GitHub, LinkedIn, or the contact section for technical conversations."], help: ["about — introduction", "stack — homelab stack", "projects — case studies", "contact — contact route", "clear — clear terminal"] } },
   },
 } as const;

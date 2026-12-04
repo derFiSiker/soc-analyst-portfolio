@@ -1,5 +1,7 @@
 # 00 · PurpleTeam Homelab Baseline
 
+> Historische Arbeitsquelle mit Installations- und Prüfanleitungen. Die enthaltenen Werte und Beispielbefehle sind nicht automatisch der aktuelle Laborzustand; bestätigte aktuelle Angaben stehen in [`labor-00/LABOR-00-GOLDEN-BASELINE.md`](labor-00/LABOR-00-GOLDEN-BASELINE.md), offene Prüfungen in [`labor-00/LABOR-00-VALIDIERUNG.md`](labor-00/LABOR-00-VALIDIERUNG.md).
+
 > **Dokumentationsstand:** 01.12.2026  
 > **Status:** Konsolidierter technischer Stand der baseline
 
@@ -86,8 +88,11 @@ Installiert die Active-Directory-Domänendienste einschließlich der Verwaltungs
 3.4 Active Directory Forest und Domäne
 PowerShell
 
-PS C:\Users\Administrator> Install-ADDSForest -DomainName purpleteamlab.local -skipprechecks
-Es erscheint eine Abfrage zur Erstellung eines Safe Mode Administrator Passwort nachdem neustart
+PS C:\Users\Administrator> Install-ADDSForest -DomainName "purpleteamlab.test"
+Es erscheint eine Abfrage zur Erstellung eines Safe Mode Administrator Passwort
+nachdem neustart
+PowerShell
+Get-ADDomain | Select-Object DNSRoot, NetBIOSName, DomainMode, PDCEmulator
 
 3.5 Domänen User und Administrator accounts
 PowerShell
@@ -191,15 +196,16 @@ Rolle: Multifunktionsserver / mehrere bewusst exponierte Dienste
 Der Server erweitert die Angriffsfläche des Labs und erzeugt gleichzeitig zusätzliche Linux-Telemetrie. Die bereitgestellten Dienste werden deshalb als Teil der Baseline dokumentiert.
 
 5.2 Dienste
-Dienst	Port	Zweck
-OpenSSH	22/tcp	Remote Administration
-BIND9	53/tcp + udp	DNS Forward/Reverse
-Postfix	25/tcp	Mail
-ProFTPD	21/tcp	FTP
-Apache 2.4	80/tcp	Web
-ntpsec	123/udp	Zeitdienst
-Samba	445/tcp	SMB / Shared File Storage
-SNMPd	161/udp	Monitoring
+Dienst	Port	            Zweck
+OpenSSH	22/tcp	      Remote Administration
+BIND9	      53/tcp + udp	DNS Forward/Reverse
+Postfix	25/tcp	      Mail
+ProFTPD	21/tcp	      FTP
+Apache 2.4	80/tcp	      Web
+ntpsec	123/udp	      Zeitdienst
+Samba	      445/tcp	      SMB / Shared File Storage
+SNMPd	      161/udp	      Monitoring
+
 5.3 OpenSSH
 Bash
 
@@ -226,7 +232,7 @@ Prüft Syntax und Zonendateien und startet BIND9 nach erfolgreicher Prüfung neu
 
 Bash
 
-nslookup server1.purpleteamlab.local 192.168.42.213
+nslookup linux01.purpleteamlab.local 192.168.42.213
 nslookup 192.168.42.213 192.168.42.213
 
 Prüft Forward- und Reverse-Auflösung des Servers.
@@ -251,7 +257,7 @@ Konfiguration:
 
 Plain Text
 
-ServerName server1.redteamlab.local DefaultRoot ~
+ServerName linux01.purpleteamlab.local DefaultRoot ~
 Setzt den Servernamen und begrenzt Benutzer auf ihr Home-Verzeichnis.
 
 5.7 Apache
@@ -270,7 +276,7 @@ sudo a2ensite linux01.conf
 sudo apache2ctl configtest 
 sudo systemctl restart apache2
 
-Aktiviert den Server1-Virtual-Host, prüft die Apache-Konfiguration und lädt Apache neu.
+Aktiviert den linux01-Virtual-Host, prüft die Apache-Konfiguration und lädt Apache neu.
 
 5.8 ntpsec
 Bash
@@ -439,7 +445,7 @@ weiter geht es mit 10 · Vollständiges Baseline-Prüfprotokoll
 - [ ] DC01 läuft
 - [ ] Alice-PC läuft
 - [ ] Bob-PC läuft
-- [ ] Server1 läuft
+- [ ] Linux01 läuft
 - [ ] Wazuh läuft
 - [ ] Kali läuft
 
@@ -472,7 +478,7 @@ hostnamectl
 - [ ] Bob-PC `192.168.42.30`
 - [ ] Alice-PC `192.168.42.31`
 - [ ] Kali `192.168.42.100`
-- [ ] Server1 `192.168.42.213`
+- [ ] Linux01 `192.168.42.213`
 
 ## 10.4 Connectivity
 
@@ -491,8 +497,8 @@ ping 192.168.42.31
 ## 10.5 DNS
 
 ```text
-nslookup dc01.redteamlab.local
-nslookup server1.redteamlab.local
+nslookup dc01.purpleteamlab.local
+nslookup linux01.purpleteamlab.local
 ```
 
 **Erklärung:** Prüft die Forward-Auflösung wichtiger Lab-Systeme.
@@ -520,14 +526,14 @@ Get-SmbShare
 
 ```powershell
 (Get-CimInstance Win32_ComputerSystem).Domain
-nltest /dsgetdc:redteamlab.local
-nslookup dc01.redteamlab.local
+nltest /dsgetdc:purpleteamlab.local
+nslookup dc01.purpleteamlab.local
 gpresult /r
 ```
 
 **Erklärung:** Prüft Domänenmitgliedschaft, DC-Ermittlung, DNS und Gruppenrichtlinien.
 
-## 10.8 Server1
+## 10.8 Linux01
 
 ```bash
 systemctl --type=service --state=running
@@ -539,7 +545,7 @@ systemctl --type=service --state=running
 sudo systemctl status ssh bind9 postfix proftpd apache2 ntpsec smbd nmbd snmpd
 ```
 
-**Erklärung:** Prüft die für Server1 dokumentierten Dienste gezielt.
+**Erklärung:** Prüft die für Linux01 dokumentierten Dienste gezielt.
 
 ```bash
 ss -tulpen
@@ -571,7 +577,7 @@ smbclient -L 192.168.42.213 -U <USERNAME>
 ssh <TEST-USER>@192.168.42.213
 ```
 
-**Erklärung:** Prüft die Remote-Anmeldung am Server1 mit einem dafür vorgesehenen Testkonto.
+**Erklärung:** Prüft die Remote-Anmeldung am Linux01 mit einem dafür vorgesehenen Testkonto.
 
 ### FTP
 
@@ -626,7 +632,7 @@ w32tm /query /status
 nmap -sV 192.168.42.0/24 -oN baseline-nmap.txt
 ```
 
-**Erklärung:** Erstellt einen reproduzierbaren Ausgangsstand der im RedTeamLab-Netz erkannten Hosts und Dienste. Unerwartete Ports werden vor dem Snapshot untersucht und dokumentiert.
+**Erklärung:** Erstellt einen reproduzierbaren Ausgangsstand der im Purple Team Lab-Netz erkannten Hosts und Dienste. Unerwartete Ports werden vor dem Snapshot untersucht und dokumentiert.
 
 ## 10.13 Release Gate
 
@@ -634,9 +640,9 @@ nmap -sV 192.168.42.0/24 -oN baseline-nmap.txt
 |---|---|
 | VMware / Netzwerk | PASS / FAIL |
 | VM-Status | PASS / FAIL |
-| Active Directory | PASS / FAIL |
+| DC01 | PASS / FAIL |
 | Windows Clients | PASS / FAIL |
-| Server1 / Dienste | PASS / FAIL |
+| Linux01 / Dienste | PASS / FAIL |
 | Kali | PASS / FAIL |
 | Wazuh / Telemetrie | PASS / FAIL |
 | DNS / Zeit | PASS / FAIL |
@@ -647,7 +653,7 @@ nmap -sV 192.168.42.0/24 -oN baseline-nmap.txt
 **Nur bei vollständig bestandenem Release Gate:**
 
 ```text
-BASELINE_2026-09-XX
+BASELINE_2026-XX-XX
 ```
 
 Der Snapshot stellt anschließend einen **verifizierten Referenzzustand** dar.
@@ -679,11 +685,4 @@ Rollback / nächster Use Case
 ---
 # Anhang A · Offene Punkte vor endgültiger Baseline-Freigabe
 
-1. tatsächliche aktuelle VMware-Adapter/MACs je VM dokumentieren,
-2. genaue aktuelle AD-Benutzer-/Gruppen-/OU-Struktur gegen die reale Umgebung prüfen,
-3. DNS-Rollenverteilung zwischen DC01 und Server1 verifizieren,
-4. tatsächliche Wazuh-Agent-Abdeckung prüfen,
-5. konkrete WebSploit-Installationsdetails nur ergänzen, wenn sie noch belegbar sind,
-6. WLAN-/LANCOM-/RADIUS-Umgebung neu aufbauen,
-7. WLAN-/RADIUS-Prüfung anschließend in das Prüfprotokoll integrieren,
-8. finalen Baseline-Snapshot erst nach bestandenem Gesamtprüfprotokoll erstellen.
+1. finalen Baseline-Snapshot erst nach bestandenem Gesamtprüfprotokoll erstellen.

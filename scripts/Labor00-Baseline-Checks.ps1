@@ -5,14 +5,14 @@ param(
     [string]$WazuhAddress = '192.168.42.20'
 )
 
-# Room 00 Abkürzung: read-only baseline collection.
+# Labor 00 Abkürzung: read-only baseline collection.
 # This script does not change network settings, services, accounts, firewall rules, or files.
 $ErrorActionPreference = 'Continue'
 $timestamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$output = Join-Path $PWD "room00-$($Role.ToLower())-$timestamp.txt"
+$output = Join-Path $PWD "labor00-$($Role.ToLower())-$timestamp.txt"
 
 @(
-"Room 00 read-only baseline"
+"Labor 00 read-only baseline"
 "Role: $Role"
 "Timestamp: $(Get-Date -Format o)"
 "=== Computer ==="

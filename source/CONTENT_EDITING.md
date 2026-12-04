@@ -101,7 +101,7 @@ Das Room-00-Projektbild ist in `client/src/pages/Home.tsx` als `platformImage` a
 
 Der IONOS-Export läuft über `scripts/build-ionos-static.mjs`. Er kopiert `dist/public` nach `ionos-static`, überträgt danach aber zusätzlich eine festgelegte Dateiliste aus `deployment-assets/` in `ionos-static/assets/`. Diese Kopien überschreiben gleichnamige Dateien aus dem Client-Build. Wenn eines der dort gelisteten Assets geändert wird, müssen deshalb `client/public/assets/` und `deployment-assets/` synchron gehalten werden. Neue Dateien unter `client/public/assets/` werden vom Vite-Build mitkopiert; zusätzliche Einträge in der Exportliste sind nur nötig, wenn die Datei gezielt aus `deployment-assets/` kopiert werden soll.
 
-Das Exportskript ersetzt außerdem bestimmte alte `/manus-storage/...`-Referenzen über seine Zuordnung `manuscriptToStatic`. Bei solchen Referenzen muss die Zuordnung zum Dateinamen stimmen. Die responsive Hero-Regel in `client/src/index.css` enthält derzeit noch eine solche `/manus-storage/...`-Referenz; prüfe daher die mobile Ansicht nach Änderungen am Hero-Bild besonders sorgfältig.
+Das Exportskript ersetzt verbliebene ältere `/manus-storage/...`-Referenzen über seine Zuordnung `manuscriptToStatic`. Das Hero-Bild wird in Desktop- und Mobilansicht direkt aus `client/public/assets/marco-soc-hero.jpg` geladen.
 
 ## Projekt- und Repository-Links
 
