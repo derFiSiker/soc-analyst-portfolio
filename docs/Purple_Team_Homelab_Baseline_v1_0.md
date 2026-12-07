@@ -1,4 +1,6 @@
 # 00 · PurpleTeam Homelab Baseline
+> **Historische Quelle – Netzwerkabschnitt überholt und fehlerhaft (Stand 07.12.2026):** Die frühere Benennung von VMnet8 als NAT und die frühere Zuordnung von VMnet0 zu Bridged sind falsch für die tatsächliche LAB-00-Konfiguration. Maßgeblich sind ausschließlich `Custom (VMnet8)` und `Custom (VMnet0)`. VM-Zuordnungen, Verbindungen, Routen und Isolation sind daraus nicht abzuleiten. Verwende diese Datei nicht als aktuelle Netzbeschreibung.
+
 
 > Historische Arbeitsquelle mit Installations- und Prüfanleitungen. Die enthaltenen Werte und Beispielbefehle sind nicht automatisch der aktuelle Laborzustand; bestätigte aktuelle Angaben stehen in [`labor-00/LABOR-00-GOLDEN-BASELINE.md`](labor-00/LABOR-00-GOLDEN-BASELINE.md), offene Prüfungen in [`labor-00/LABOR-00-VALIDIERUNG.md`](labor-00/LABOR-00-VALIDIERUNG.md).
 
@@ -35,33 +37,10 @@ FreeRADIUS	            192.168.42.131    eingerichtet
 
 weiter geht es mit 02 · VMware Netzwerk und physische Verbindung
 
-# 02 · VMWare Netzwerk und physische Verbindung
+# 02 · Historische Netzwerkbeschreibung (außer Kraft)
 
-2.1 Aktuell bestätigte Konfiguration:
-Die Verbindung zwischen der Kali-VM auf dem Laptop und der Active-Directory Umgebung auf dem Desktop erfolgt physisch über die Netzwerk Adatper von Laptop und Desktop und einem TP-Link TL-SG-108 Unmanaged Switch via Ethernet Kabel SFTP Cat6 verbunden.
-Der Hypervisor VMWare verfügt über eine Virtuellen Netzwerk Editor dort wurde ein Virtuelles Custom Netzwerk VMnet0 im Bridged-Modus eingerichtet und an die physischen Netzwerk Adapter von Laptop und Desktop gebunden. Damit ergibt sich für den zentralen und isolierten Kommunikationspfad:
-
-Laptop
-└── Hypervisor
-└── VMware Workstation Pro
-└── Kali Linux
-└── VMnet0 (Bridged)
-└── Wazuh-Server
-└── VMnet0 (Bridged)
-│
-│ physisches LAN / Switch
-│
-Desktop
-└── Hypervisor
-└── VMware Workstation Pro
-└── DC01
-└── VMnet0 (Bridged)
-└── Alice-PC
-└── VMnet0 (Bridged)
-└── Bob-PC
-└── VMnet0 (Bridged)
-
-Optional wird VMnet8 NAT als zweiter Netzwerkadapter eingerichtet aber der Status ist standardmäßig not connected, und ausschließlich für Updates oder dem installieren des Wazuh Agenten.
+2.1 Historische Netzwerkaussagen – außer Kraft
+Die nachfolgende frühere Netzbeschreibung wurde als fehlerhaft verworfen. Für LAB-00 gelten ausschließlich die VMware-Adapterbezeichnungen `Custom (VMnet8)` und `Custom (VMnet0)`. Diese Bezeichnungen belegen keine Verbindung oder Funktionsart. Eine Zuordnung einzelner VMs, physische Verbindung, Routing, Erreichbarkeit und Isolation sind nicht bestätigt.
 
 weiter geht es mit 03 · Einrichten des Domain Controller und dem Active Directory
 
@@ -435,7 +414,7 @@ weiter geht es mit 10 · Vollständiges Baseline-Prüfprotokoll
 
 - [ ] Alle VMs vorhanden und erwartungsgemäß benannt
 - [ ] VMnet-Zuordnung geprüft
-- [ ] VMnet0 = Bridged für den bestätigten Kommunikationspfad
+- [ ] Adapterzuordnung anhand der tatsächlichen Konfiguration prüfen; keine Zuordnung aus dieser historischen Checkliste übernehmen
 - [ ] Keine unbeabsichtigten zusätzlichen Adapter
 - [ ] MAC-Adressen dokumentiert
 - [ ] Snapshot-/Rollback-Zustand geprüft

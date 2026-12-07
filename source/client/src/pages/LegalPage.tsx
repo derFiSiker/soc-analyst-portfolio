@@ -1,9 +1,27 @@
+import { useEffect } from "react";
+
 type LegalPageProps = {
   type: "impressum" | "datenschutz";
 };
 
 export default function LegalPage({ type }: LegalPageProps) {
   const isPrivacy = type === "datenschutz";
+  useEffect(() => {
+    const title = `${isPrivacy ? "Datenschutzerklärung" : "Impressum"} | Marco Lütkemüller`;
+    document.documentElement.lang = "de";
+    document.title = title;
+    const description = isPrivacy
+      ? "Datenschutzhinweise zum persönlichen Portfolio von Marco Lütkemüller."
+      : "Impressum des persönlichen Portfolios von Marco Lütkemüller.";
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+      const meta = document.querySelector<HTMLMetaElement>(selector);
+      if (meta) meta.content = description;
+    }
+    for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+      const meta = document.querySelector<HTMLMetaElement>(selector);
+      if (meta) meta.content = title;
+    }
+  }, [isPrivacy]);
 
   return (
     <main className="legal-page">

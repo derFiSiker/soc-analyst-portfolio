@@ -1,30 +1,28 @@
-## LAB-FOUNDATION – Aufbau, Entwicklung und technische Validierung des Purple Team Home Labs
+﻿## Aufbau und Grundkonfiguration der Active-Directory-Laborumgebung
 
 |Aktenmerkmal|Eintrag|
 |---|---|
-|**Aktenzeichen**|LAB-FOUNDATION-001|
-|**Falltyp**|Technische Projekt- und Untersuchungsakte|
-|**Projekt**|Purple Team Home Lab|
-|**Dokumentationsstand**|04.11.2026|
-|**Bearbeitungsgrundlage**|SOC-Use-Case-Workflow v1.0|
-|**Fallgegenstand**|Aufbau und Entwicklung der Laborumgebung LAB-00|
-|**Dokumentstatus**|Fertige Arbeits- und Referenzdokumentation|
+|Aktenzeichen|Fallakte 00-001|
+|Falltyp|Technische Projekt- und Untersuchungsakte|
+|Projekt|Purple Team Home Lab|
+|Dokumentationsstand|06.12.2026|
+|Bearbeitungsgrundlage|SOC-Use-Case-Workflow v1.0|
+|Fallgegenstand|Aufbau und Entwicklung der Laborumgebung LAB-00|
+|Dokumentstatus|Arbeits- und Referenzdokumentation; Golden Baseline noch nicht freigegeben|
 
----
 
 ## 1. Executive Summary
 
-Diese Fallakte dokumentiert die Entstehung und den technischen Aufbau von LAB-00 – einer selbst betriebenen, isolierten Security-Laborumgebung zur praktischen Untersuchung von Angriffsszenarien und deren sicherheitstechnischer Auswertung.
+Diese Fallakte dokumentiert den Aufbau und die technische Entwicklung von LAB-00, einer selbst betriebenen Security-Laborumgebung für praktische Untersuchungen. Die Netzwerkisolation ist noch nicht nachgewiesen.
 
-Im Mittelpunkt steht nicht allein die Bereitstellung einzelner Systeme. Entscheidend ist die Entwicklung einer Umgebung, in der technische Aktivitäten nachvollziehbar simuliert, entstehende Telemetriedaten untersucht und daraus Erkenntnisse für Detection und Security Operations abgeleitet werden können.
+Ziel ist eine Umgebung, in der technische Aktivitäten nachvollziehbar simuliert, Telemetriedaten untersucht und Erkenntnisse für Detection und Security Operations abgeleitet werden können.
 
 Das Labor dient zugleich als praktische Nachweisgrundlage für den Aufbau, die Administration und die sicherheitstechnische Untersuchung einer real betriebenen IT-Umgebung.
 
-Die Fallakte überträgt die strukturierte Vorgehensweise eines SOC-Falls auf die Entstehung des Labors: Ausgangslage, Zielsetzung, technische Umsetzung, Beobachtungen, Nachweise, Bewertung und daraus gewonnene Erkenntnisse werden zusammenhängend dokumentiert.
+Die Fallakte hält Ausgangslage, Ziel, technische Umsetzung, Beobachtungen, Nachweise und Bewertung fest.
 
-**Ergebnis:** LAB-00 verfügt über eine aufgebaute Windows-Active-Directory-Umgebung. Auf Alice-PC sind der Wazuh-Agent und Sysmon installiert. Die Domänencontroller-Erkennung wurde nach dem Einschalten von DC-01 erfolgreich wiederholt.
+Aktueller Stand: Die Windows-Active-Directory-Umgebung wurde im November 2026 neu aufgebaut. Sie umfasst DC-01, Alice-PC und Bob-PC. Wazuh-Agent und Sysmon wurden auf allen drei Systemen installiert, konfiguriert und lokal getestet. Für Sysmon kommt die modulare Konfiguration von Olaf Hartong zum Einsatz. Zentrale Ereignisübertragung, vollständige Telemetriekette, Detection-Ergebnisse und Netzwerkisolation bleiben offen, sofern dafür keine gesonderten Nachweise vorliegen.
 
----
 
 ## 2. Untersuchungsgegenstand
 
@@ -59,7 +57,6 @@ Die Fallakte dokumentiert den tatsächlichen Entwicklungsweg des Labors. Dazu ge
 
 Die Dokumentation bildet die Grundlage für die technische Golden Baseline und für darauf aufbauende Untersuchungsfälle.
 
----
 
 ## 3. Untersuchungsumfang
 
@@ -88,7 +85,6 @@ Diese Fallakte dokumentiert den Laboraufbau. Sie ist kein abgeschlossener Angrif
 
 Konkrete Angriffssimulationen, deren Detection-Ergebnisse und die dazugehörige Analystenbearbeitung werden in eigenständigen Fällen dokumentiert.
 
----
 
 ## 4. Technische Umgebung
 
@@ -96,7 +92,7 @@ Konkrete Angriffssimulationen, deren Detection-Ergebnisse und die dazugehörige 
 
 LAB-00 basiert auf einer virtualisierten Laborumgebung. Die Windows-Systeme bilden eine Active-Directory-Umgebung mit einem Domain Controller und zwei Client-Systemen.
 
-Auf den Windows-Systemen werden Sysmon zur lokalen Erfassung sicherheitsrelevanter Systemereignisse und der Wazuh-Agent zur Übertragung der Sicherheitsdaten an den zentralen Wazuh-Manager eingesetzt.
+Auf DC-01, Alice-PC und Bob-PC wurden Wazuh-Agent und Sysmon installiert, konfiguriert und lokal getestet. Sysmon nutzt die modulare Konfiguration von Olaf Hartong. Die zentrale Ereignisübertragung an den Wazuh-Manager und deren Auswertung sind damit nicht automatisch belegt.
 
 Die Überwachungskette wird in getrennten Schritten betrachtet:
 
@@ -119,12 +115,12 @@ Das Vorhandensein einer installierten Komponente allein gilt nicht als Nachweis 
 
 |System|Funktion|Dokumentierter Stand|
 |---|---|---|
-|DC-01|Windows Server / Domain Controller|Virtuelles System eingerichtet|
-|Alice-PC|Windows-Client|Technisch geprüft; Sysmon und Wazuh-Agent installiert|
-|Bob-PC|Windows-Client|Virtuelles System eingerichtet|
-|Sysmon|Lokale Windows-Telemetrie|Auf Alice-PC installiert|
-|Wazuh-Agent|Übertragung der Sicherheitsdaten|Auf Alice-PC installiert und Dienst gestartet|
-|Wazuh-Manager|Zentrale Überwachung und Auswertung|Manager-Adresse für Alice-PC konfiguriert: `192.168.42.20`|
+|DC-01|Windows Server / Domain Controller|Im November 2026 neu aufgebaut; Wazuh-Agent und Sysmon lokal installiert, konfiguriert und getestet|
+|Alice-PC|Windows-Client|Wazuh-Agent und Sysmon lokal installiert, konfiguriert und getestet|
+|Bob-PC|Windows-Client|Wazuh-Agent und Sysmon lokal installiert, konfiguriert und getestet|
+|Sysmon|Lokale Windows-Telemetrie|Auf allen drei Systemen installiert, konfiguriert und lokal getestet; modulare Konfiguration von Olaf Hartong|
+|Wazuh-Agent|Erfassung und Übertragung der Sicherheitsdaten|Auf allen drei Systemen installiert, konfiguriert und lokal getestet; zentrale Verbindung und Übertragung offen|
+|Wazuh-Manager|Zentrale Überwachung und Auswertung|Adresse `192.168.42.20` im historischen Alice-PC-Lauf konfiguriert; zentrale Verfügbarkeit aktueller Endpoint-Ereignisse nicht nachgewiesen|
 
 ### 4.3 Active Directory
 
@@ -146,7 +142,7 @@ Für den Client Alice-PC wurde die Domäne `purpleteamlab.test` geprüft.
 
 Die Ausgabe von `gpresult /r` zeigte eine Computer-Gruppenrichtlinie, die zuletzt von `DC01.purpleteamlab.test` angewendet wurde. Als angewendete Richtlinie wurde die `Default Domain Policy` aufgeführt.
 
-Bei der ersten Ausführung von `nltest /dsgetdc:purpleteamlab.test` war die virtuelle Maschine DC-01 ausgeschaltet. Der Fehler `1355 – ERROR_NO_SUCH_DOMAIN` war damit auf die fehlende Verfügbarkeit des Domain Controllers zurückzuführen und stellte keinen nachgewiesenen Fehler der Domänenkonfiguration dar.
+Bei der ersten Ausführung von `nltest /dsgetdc:purpleteamlab.test` war die virtuelle Maschine DC-01 ausgeschaltet. Der Fehler `1355 “ ERROR_NO_SUCH_DOMAIN` war damit auf die fehlende Verfügbarkeit des Domain Controllers zurückzuführen und stellte keinen nachgewiesenen Fehler der Domänenkonfiguration dar.
 
 Nach dem Einschalten von DC-01 wurde die Prüfung wiederholt. Die DC-Lokalisierung war erfolgreich.
 
@@ -169,19 +165,18 @@ WS DS_8 DS_9 DS_10 KEYLIST
 The command completed successfully
 ```
 
-**Technische Bewertung:**
+Technische Bewertung:
 
 Die erneute Prüfung bestätigt, dass Alice-PC bei eingeschaltetem DC-01 den Domain Controller `DC01.purpleteamlab.test` unter `192.168.42.40` lokalisieren konnte.
 
 Der zuvor beobachtete Fehler 1355 ist durch den ausgeschalteten Zustand der DC-VM erklärt. Er wird daher nicht als dauerhaftes Finding zur Domänenkonfiguration gewertet.
 
----
 
 ## 5. Technische Untersuchungen und Umsetzung
 
 ### 5.1 Prüfung des Clients Alice-PC
 
-Am 04.11.2026 wurden auf Alice-PC grundlegende System- und Netzwerkinformationen erhoben.
+Am 04.11.2026 wurden auf Alice-PC grundlegende System- und Netzwerkinformationen erhoben. Dieser historische Prüflauf ist getrennt vom dokumentierten Stand des Neuaufbaus zu betrachten und belegt nicht automatisch den aktuellen Systemzustand.
 
 Die Prüfung umfasste:
 
@@ -203,6 +198,8 @@ Die Prüfung umfasste:
 Die erste Prüfung der DC-Lokalisierung fand bei ausgeschalteter DC-VM statt. Nach dem Einschalten von DC-01 wurde die Abfrage erfolgreich wiederholt.
 
 ### 5.2 Installation des Wazuh-Agenten
+
+Die folgenden Installationsschritte stammen aus dem historischen Alice-PC-Prüflauf vom 04.11.2026.
 
 Auf Alice-PC wurde der Windows-Agent in Version `4.14.7-1` heruntergeladen und installiert.
 
@@ -231,13 +228,15 @@ The Wazuh service is starting.
 The Wazuh service was started successfully.
 ```
 
-**Technische Bewertung:**
+Technische Bewertung:
 
 Der Wazuh-Agent wurde auf Alice-PC installiert. Die Manager-Adresse `192.168.42.20` und der Agentenname `Alice-PC` wurden bei der Installation angegeben. Der anschließende Start des Windows-Dienstes war erfolgreich.
 
 Der erfolgreiche Dienststart ist ein Nachweis für den lokalen Dienstzustand. Die erfolgreiche Registrierung und Kommunikation mit dem Wazuh-Manager müssen davon getrennt betrachtet werden.
 
 ### 5.3 Installation von Sysmon
+
+Auch diese Beschreibung gehört zum historischen Alice-PC-Prüflauf vom 04.11.2026.
 
 Für Sysmon wurde auf Alice-PC das Verzeichnis `C:\Sysmon` angelegt.
 
@@ -277,13 +276,15 @@ Set-Location C:\Sysmon
 .\Sysmon64.exe -accepteula -i .\sysmonconfig.xml
 ```
 
-**Technische Bewertung:**
+Technische Bewertung:
 
 Sysmon wurde auf Alice-PC installiert. Als Konfigurationsgrundlage wurde die Sysmon-Modular-Konfiguration `15.21` verwendet.
 
 Die tatsächliche Version der heruntergeladenen Sysmon-Binärdatei sowie die erfolgreiche Erzeugung und Verarbeitung von Sysmon-Ereignissen sind eigenständige Prüfpunkte und werden nicht allein aus dem Installationsaufruf abgeleitet.
 
 ### 5.4 Ergebnisübersicht Alice-PC
+
+Die folgenden Angaben beziehen sich auf die dokumentierten Prüfungen vom 04.11.2026. Sie ergänzen die historische Einzelprüfung und beschreiben nicht die Verteilung der Komponenten nach dem Neuaufbau.
 
 |Komponente / Prüfung|Ergebnis|
 |---|---|
@@ -299,49 +300,53 @@ Die tatsächliche Version der heruntergeladenen Sysmon-Binärdatei sowie die erf
 |Sysmon|Installiert|
 |Sysmon-Konfiguration|Olaf Hartong Sysmon Modular 15.21|
 
----
+### 5.5 Neuaufbau im November 2026
+
+Die Windows-Active-Directory-Umgebung wurde im November 2026 mit DC-01, Alice-PC und Bob-PC neu aufgebaut. Wazuh-Agent und Sysmon wurden auf allen drei Systemen installiert, konfiguriert und lokal getestet. Für Sysmon wird die modulare Konfiguration von Olaf Hartong verwendet.
+
+Die lokalen Tests belegen keine vollständige Überwachungskette. Zentrale Agentenregistrierung und Ereignisübertragung, Verfügbarkeit der Ereignisse im Wazuh-Manager, Detection-Ergebnisse und Netzwerkisolation bleiben offen, sofern sie nicht mit gesonderten Nachweisen belegt werden.
+
 
 ## 6. Findings und technische Bewertung
 
-### F-001 – DC-Lokalisierung bei ausgeschalteter virtueller Maschine
+### F-001: DC-Lokalisierung bei ausgeschalteter virtueller Maschine
 
-**Beobachtung**
+Beobachtung
 
 Die erste Ausführung von `nltest /dsgetdc:purpleteamlab.test` lieferte Fehler 1355.
 
-**Ursache**
+Ursache
 
 Die virtuelle Maschine DC-01 war zum Zeitpunkt der Prüfung ausgeschaltet.
 
-**Überprüfung**
+Überprüfung
 
 Nach dem Einschalten von DC-01 wurde die Abfrage erneut ausgeführt. Der Domain Controller `DC01.purpleteamlab.test` wurde unter `192.168.42.40` erfolgreich gefunden.
 
-**Bewertung**
+Bewertung
 
 Kein dauerhaftes Finding zur Domänenkonfiguration. Der Fehler war durch den Betriebszustand der virtuellen Maschine erklärbar und konnte durch Wiederholung der Prüfung bei eingeschaltetem DC-01 aufgelöst werden.
 
-### F-002 – Lokale Installation und Start des Wazuh-Agenten
+### F-002: Lokale Installation und Start des Wazuh-Agenten
 
-**Beobachtung**
+Beobachtung
 
-Der Wazuh-Agent `4.14.7-1` wurde auf Alice-PC installiert. Der Dienststart über `NET START Wazuh` war erfolgreich.
+Im historischen Prüflauf vom 04.11.2026 wurde der Wazuh-Agent `4.14.7-1` auf Alice-PC installiert. Der Dienststart über `NET START Wazuh` war erfolgreich. Der aktuelle Stand aller drei Systeme ist in Abschnitt 5.5 festgehalten.
 
-**Bewertung**
+Bewertung
 
 Die lokale Installation und der Dienststart sind durch die dokumentierte Ausgabe belegt. Die zentrale Registrierung und die tatsächliche Übertragung von Ereignissen sind davon getrennt zu validieren.
 
-### F-003 – Sysmon-Installation auf Alice-PC
+### F-003: Sysmon-Installation auf Alice-PC
 
-**Beobachtung**
+Beobachtung
 
-Sysmon wurde installiert. Als Konfigurationsdatei wurde `sysmonconfig-15.21.xml` verwendet.
+Im historischen Alice-PC-Prüflauf wurde Sysmon mit `sysmonconfig-15.21.xml` installiert. Der aktuelle Stand aller drei Systeme ist in Abschnitt 5.5 festgehalten.
 
-**Bewertung**
+Bewertung
 
 Die Installation ist Bestandteil des dokumentierten Aufbaus. Für die vollständige technische Validierung sind die lokale Ereigniserzeugung und die Weiterleitung des Sysmon-Kanals an Wazuh getrennt zu betrachten.
 
----
 
 ## 7. Evidenzregister
 
@@ -355,16 +360,16 @@ Die Installation ist Bestandteil des dokumentierten Aufbaus. Für die vollständ
 |E-006|Erfolgreiche DC-Lokalisierung|Alice-PC, `nltest`|DC-01 bei eingeschalteter VM erfolgreich gefunden|
 |E-007|Wazuh-Installation und Dienststart|Alice-PC, PowerShell|Agent installiert, Dienst erfolgreich gestartet|
 |E-008|Sysmon-Installation|Alice-PC, PowerShell|Sysmon-Paket, Konfigurationsdatei und Installationsaufruf|
+|E-009|Neuaufbau und lokale Endpoint-Tests|Projektbestätigung, November 2026|Wazuh-Agent und Sysmon auf DC-01, Alice-PC und Bob-PC installiert, konfiguriert und lokal getestet; Sysmon-Konfiguration von Olaf Hartong|
 
-**Hinweis zur Belegqualität:** Die Ausgaben und Installationsschritte sind in der Projektkonversation dokumentiert. Separate Original-Screenshots oder exportierte Rohdateien sind damit nicht automatisch nachgewiesen. Für die spätere technische Referenz und Veröffentlichung sind die Originalbelege mit den jeweiligen Evidenz-IDs zu archivieren.
+Hinweis zur Belegqualität: Die Ausgaben und Installationsschritte sind in der Projektkonversation dokumentiert. Separate Original-Screenshots oder exportierte Rohdateien sind damit nicht automatisch nachgewiesen. Für die spätere technische Referenz und Veröffentlichung sind die Originalbelege mit den jeweiligen Evidenz-IDs zu archivieren.
 
----
 
 ## 8. Technische Bewertung des Laboraufbaus
 
 Der bisher dokumentierte Aufbau zeigt die grundlegende Struktur einer virtualisierten Windows-Active-Directory-Umgebung mit einem Domain Controller und zwei Clients.
 
-Auf Alice-PC sind Sysmon und der Wazuh-Agent installiert. Der Wazuh-Dienst konnte erfolgreich gestartet werden. Die DC-Lokalisierung wurde nach dem Einschalten des Domain Controllers erfolgreich geprüft.
+Im November 2026 wurden Wazuh-Agent und Sysmon auf DC-01, Alice-PC und Bob-PC installiert, konfiguriert und lokal getestet. Der dokumentierte Dienststart und die erfolgreiche DC-Lokalisierung vom 04.11.2026 gehören zu einem historischen Alice-PC-Prüflauf. Sie belegen weder zentrale Übertragung noch Detection oder Netzwerkisolation im neu aufgebauten Labor.
 
 Die Ergebnisse verdeutlichen die Bedeutung einer getrennten technischen Validierung: Der Zustand einer virtuellen Maschine kann die Aussage einer Netzwerk- oder Domänenprüfung unmittelbar beeinflussen. Ein fehlgeschlagener Test muss deshalb immer im Zusammenhang mit dem tatsächlichen Betriebszustand der beteiligten Systeme bewertet werden.
 
@@ -382,7 +387,6 @@ Für eine belastbare Laborumgebung werden die einzelnen Funktionsketten getrennt
 
 Diese Prüfkette bildet die Grundlage für die technische Golden Baseline.
 
----
 
 ## 9. Bedeutung für spätere SOC-Untersuchungen
 
@@ -390,44 +394,42 @@ LAB-00 soll nicht nur Systeme für technische Experimente bereitstellen. Die Umg
 
 Die geplante Arbeitsweise folgt einer zusammenhängenden Untersuchungslogik:
 
-1. **Technik:** Welche Systeme, Dienste und Konfigurationen sind beteiligt?
+    1. Technik: Welche Systeme, Dienste und Konfigurationen sind beteiligt?
     
-2. **Angriff:** Welche Aktivität wird im Labor simuliert?
+    2. Angriff: Welche Aktivität wird im Labor simuliert?
     
-3. **Telemetrie:** Welche Ereignisse entstehen auf den beteiligten Systemen?
+    3. Telemetrie: Welche Ereignisse entstehen auf den beteiligten Systemen?
     
-4. **Detection:** Welche Daten werden übertragen und welche Regelbedingungen greifen?
+    4. Detection: Welche Daten werden übertragen und welche Regelbedingungen greifen?
     
-5. **Analyse:** Was zeigen Rohereignis, Alert und ergänzende Informationen?
+    5. Analyse: Was zeigen Rohereignis, Alert und ergänzende Informationen?
     
-6. **Bewertung:** Wie ist die Aktivität einzuordnen und welche Alternativerklärungen bestehen?
+    6. Bewertung: Wie ist die Aktivität einzuordnen und welche Alternativerklärungen bestehen?
     
-7. **Erkenntnis:** Welche technischen oder analytischen Grenzen wurden festgestellt?
+    7. Erkenntnis: Welche technischen oder analytischen Grenzen wurden festgestellt?
     
-8. **Gegenmaßnahmen:** Welche Verbesserungen lassen sich daraus ableiten?
+    8. Gegenmaßnahmen: Welche Verbesserungen lassen sich daraus ableiten?
     
 
 Jeder spätere Untersuchungsfall soll diese Zusammenhänge anhand konkreter Belege zeigen.
 
----
 
 ## 10. Abschlussbewertung
 
 LAB-00 wird als technische Grundlage für die praktische Untersuchung von Angriffsszenarien und deren sicherheitstechnische Auswertung entwickelt.
 
-Die vorliegende Fallakte dokumentiert den Aufbaukontext, die Zielsetzung und die belegte technische Momentaufnahme von Alice-PC.
+Die vorliegende Fallakte dokumentiert den Neuaufbau im November 2026 und bewahrt die historischen Prüfergebnisse von Alice-PC vom 04.11.2026 als eigene Momentaufnahme.
 
 Die erste Unstimmigkeit bei der DC-Lokalisierung konnte durch die Feststellung des ausgeschalteten Zustands von DC-01 erklärt und durch eine erfolgreiche Wiederholungsprüfung aufgelöst werden.
 
-Auf Alice-PC wurden der Wazuh-Agent und Sysmon installiert. Der Wazuh-Dienst wurde erfolgreich gestartet. Damit sind wesentliche lokale Komponenten für die Windows-Telemetrie und deren zentrale Überwachung eingerichtet.
+Wazuh-Agent und Sysmon sind auf DC-01, Alice-PC und Bob-PC installiert, konfiguriert und lokal getestet. Damit ist der lokale Stand der Komponenten bestätigt. Zentrale Ereignisübertragung, vollständige Telemetriekette, Detection-Ergebnisse und Netzwerkisolation bleiben bis zu gesonderten Nachweisen offen.
 
 Die Fallakte bildet die projektbezogene Dokumentationsgrundlage für die technische Golden Baseline und die darauf aufbauenden Security-Operations-Untersuchungen.
 
-**Abschließende Einordnung:**
+Abschließende Einordnung:
 
-LAB-00 ist nicht allein als Sammlung virtueller Maschinen zu verstehen. Der Wert des Labors entsteht durch die Möglichkeit, technische Vorgänge kontrolliert zu erzeugen, deren Spuren zu sichern, die Erkennung zu untersuchen und die Ergebnisse nachvollziehbar zu bewerten.
+Der Nutzen von LAB-00 liegt darin, technische Vorgänge kontrolliert zu erzeugen, ihre Spuren zu sichern und die Erkennung anhand dieser Spuren nachvollziehbar zu bewerten.
 
----
 
 ## 11. Dokumentationsgrundlage und Qualitätsprinzipien
 
@@ -450,5 +452,5 @@ Diese Fallakte orientiert sich am SOC-Use-Case-Workflow v1.0. Übernommen wurden
 
 Für LAB-00 wurde der Workflow auf einen technischen Aufbau- und Validierungsfall übertragen. Eine künstliche Angriffssimulation oder ein Detection-Ergebnis wird nicht behauptet.
 
-**Dokumentationsregel:** Technische Aussagen werden nur dann als Tatsachen dargestellt, wenn sie durch eine konkrete Beobachtung oder einen nachvollziehbaren Beleg gestützt werden. Planungen, Erwartungen und technische Bewertungen werden davon getrennt gehalten.
+Dokumentationsregel: Technische Aussagen werden nur dann als Tatsachen dargestellt, wenn sie durch eine konkrete Beobachtung oder einen nachvollziehbaren Beleg gestützt werden. Planungen, Erwartungen und technische Bewertungen werden davon getrennt gehalten.
 

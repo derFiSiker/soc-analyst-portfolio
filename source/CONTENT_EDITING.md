@@ -18,10 +18,11 @@ Die Startseite und die Detailseiten lesen Inhalte über `portfolioContent[langua
 | Startseite | `client/src/content/portfolioContent.ts` → `de` / `en` → `hero`, `profile`, `skills`, `learning`, `writing`, `contact`, `terminal` | Überschriften, Einleitungen, Profiltexte, Fähigkeiten, Lernstationen, Artikel, Kontakttexte und Terminal-Antworten. Die Reihenfolge und Form der Daten beibehalten, zum Beispiel die drei `hero.titleLines` oder die Einträge unter `terminal.commands`. |
 | Lebenslauf / CV-Bereich | `client/src/content/portfolioContent.ts` → `de.cv` / `en.cv`; Darstellung in `client/src/pages/Home.tsx` | Überschrift, Kurzprofil, Berufserfahrung, Kompetenzen, Projekte und Ausbildung je Sprache. Beide `cv`-Objekte parallel pflegen. Der PDF-Button öffnet den Browser-Druckdialog; dort „Als PDF speichern“ wählen. Drucklayout und ausgeblendeter Skills-Block liegen in `client/src/index.css`. |
 | Stack im Hero | `client/src/content/portfolioContent.ts` → `stack` | Die Stack-Liste ist derzeit außerhalb von `de` und `en` definiert und daher für beide Sprachen gemeinsam. Sie wird mit den Symbolen in `client/src/pages/Home.tsx` kombiniert; beim Ändern der Anzahl auch `stackIcons` dort beachten. |
-| Projektübersicht: Room 00 | `client/src/content/portfolioContent.ts` → `projects.platform` in `de` und `en` | Titel, Kurzbeschreibung, Tags und Status des hervorgehobenen Plattformprojekts. Das Bild wird separat in `Home.tsx` als `platformImage` festgelegt. Der Link zur Room-00-Detailseite ist derzeit in `ProjectSection.tsx` fest auf `siem-implementation` gesetzt; die Daten-Eigenschaft `target` ändert diesen Link momentan nicht. |
+| Projektübersicht: Labor 00 | `client/src/content/portfolioContent.ts` → `projects.platform` in `de` und `en` | Titel, Kurzbeschreibung, Tags und Status des hervorgehobenen Plattformprojekts. Das Bild wird separat in `Home.tsx` als `platformImage` festgelegt. Der Kartenlink in `ProjectSection.tsx` führt fest auf `case-studies/lab-00-foundation/`; die Daten-Eigenschaft `target` ändert diesen Link momentan nicht. |
 | Projektübersicht: Case-Study-Karten | `client/src/content/portfolioContent.ts` → `projects.cases[]` in `de` und `en` | Je Karte: `id`, `title`, `summary`, `tags`, `state` und `date`. Die Karten rendert `client/src/components/ProjectSection.tsx`. Die `id` erzeugt den Detailseiten-Link und muss mit einem Case-Study-Datensatz übereinstimmen. |
 | Case-Study-Details | `client/src/content/portfolioContent.ts` → `caseStudies[]` in `de` und `en` | Pro Studie: `kind`, `title`, `lead`, `environment`, `scenarioTitle` / `scenario`, `methodTitle` / `method`, `findingsTitle` / `findings`, `lessons` und `tools`. Die Startseite und `client/src/pages/CaseStudyPage.tsx` verwenden diese Datensätze. IDs müssen in beiden Sprachen gleich bleiben. |
 | Room-00-Architektur und Detailseiten-Labels | `client/src/pages/CaseStudyPage.tsx` → `labels` sowie der Abschnitt `room00-architecture` | Die Architekturtexte und Diagrammbeschriftungen sind lokale deutsche und englische Werte in dieser Komponente, nicht in `portfolioContent.ts`. Dort stehen auch allgemeine Detailseiten-Labels wie „Environment“, „Evidence artifacts“ und die Artefakt-Hinweise. Bei Änderungen beide Sprachvarianten pflegen. Die Architektursektion wird nur für die ID `siem-implementation` angezeigt. |
+| LAB-00-Fallakte | `../docs/fallakten/FALLAKTE LAB-00.md`; Einbindung in `client/src/pages/Lab00CaseFile.tsx` | Die Route `case-studies/lab-00-foundation/` lädt die Markdown-Datei direkt. Beim Website-Build wird daraus der Seiteninhalt erzeugt. |
 | Navigation und gemeinsame Website-Texte | `client/src/content/portfolioContent.ts` → `navigation`, `menuOpen`, `menuClose`, `brandBackToTop`, `footer` sowie Teile von `contact` | Bezeichnungen der Startseiten-Navigation, Menütexte und Footer-Text „Nach oben“. Die Navigation wird in `client/src/pages/Home.tsx` gerendert. Einige Texte bleiben direkt in Komponenten fest eingetragen, etwa Impressum-/Datenschutzlinks und die Abschnittslabels `ENVIRONMENT`, `LESSONS LEARNED` und `TOOLS` in `Home.tsx`. Für die Case-Study-Navigation siehe die `labels` in `CaseStudyPage.tsx`. |
 | Impressum und Datenschutz | `client/src/pages/LegalPage.tsx` | Inhalte liegen direkt in den Komponenten `ImprintContent` und `PrivacyContent`. Die Rechtsseiten sind derzeit deutsch und haben keine Sprachumschaltung. |
 | SEO und Browsertexte | `client/index.html` | `<title>`, Meta-Beschreibung, Keywords, Open-Graph- und Twitter-Texte, Sprache und Favicon. Diese Angaben sind statisch und wechseln nicht mit der Seitensprache. |
@@ -87,7 +88,13 @@ Für eine neue, über die Projektübersicht erreichbare Detailseite sind folgend
 4. Wenn ein GitHub-Repository verlinkt werden soll, ergänze die ID und den Repository-Slug in `caseRepositorySlugs` in `client/src/config/siteConfig.ts`. Ohne Zuordnung wird kein Repository-Link für diese Studie angezeigt.
 5. Prüfe Karte, Detailseite und direkten Aufruf der URL `/case-studies/<id>/` in beiden Sprachen.
 
-Die Room-00-Architektur erscheint nur bei `siem-implementation`. Für eine weitere spezielle Detailsektion müsste die Darstellung in `CaseStudyPage.tsx` angepasst werden; ein zusätzlicher allgemeiner Inhaltsbereich lässt sich nicht allein durch einen Datensatz hinzufügen.
+Die ältere Room-00-Architektur erscheint bei `siem-implementation`. Die hervorgehobene Projektkarte führt dagegen auf die direkt eingebundene Fallakte unter `lab-00-foundation`.
+
+## Schreibstil
+
+Website-Texte, Dokumentationen und LinkedIn-Beiträge sollen natürlich und sachlich klingen. Schreibe klar und knapp, wie über die eigene technische Arbeit. Verwende normale Satzzeichen und zurückhaltende Formatierung. Vermeide künstliche Einleitungen und Zusammenfassungen, wiederkehrende Standardformulierungen, unnötige Gedankenstriche, dekorative Zeichen, HTML-Zeichenreferenzen und übermäßigen Fettdruck. Behaupte keine Ergebnisse oder Belege, die nicht dokumentiert sind. Historische Angaben und ihre zeitliche Einordnung bleiben erhalten.
+
+Für LinkedIn-Beiträge dient `../templates/LINKEDIN-PUBLICATION.md` als Ausgangspunkt. Passe den Aufbau an den tatsächlichen Inhalt an. Ein Laboraufbau muss nicht als Angriffssimulation dargestellt werden.
 
 ## Bilder und andere Assets
 
@@ -109,7 +116,7 @@ Das Exportskript ersetzt verbliebene ältere `/manus-storage/...`-Referenzen üb
 - Dieselbe ID muss in `caseStudies[]` in beiden Sprachen vorkommen.
 - `caseRepositorySlugs` in `client/src/config/siteConfig.ts` ordnet IDs den Repository-Namen zu. Der Link wird nur für IDs mit einer solchen Zuordnung angezeigt.
 - `caseStudyIds` in `scripts/build-ionos-static.mjs` steuert, für welche IDs das Exportskript physische `index.html`-Dateien erzeugt. Eine neue Studie muss dort ergänzt werden, damit der IONOS-Export einen direkten Seitenpfad enthält.
-- Der hervorgehobene Room-00-Kartenlink ist aktuell in `client/src/components/ProjectSection.tsx` fest auf `case-studies/siem-implementation/` gesetzt.
+- Der hervorgehobene Labor-00-Kartenlink ist in `client/src/components/ProjectSection.tsx` fest auf `case-studies/lab-00-foundation/` gesetzt.
 
 ## Kontaktformular konfigurieren
 

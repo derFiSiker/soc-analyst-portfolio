@@ -40,7 +40,7 @@ async function rewriteAssetReferences() {
   const files = await visit(output);
   for (const file of files) {
     if (!/\.(html|js|css)$/u.test(file)) continue;
-    let text = await readFile(file, "utf8");
+    let text = (await readFile(file, "utf8")).replace(/\r\n?/gu, "\n");
     for (const [manusPath, staticName] of Object.entries(manuscriptToStatic)) {
       const replacement = file.endsWith(".css") ? `./${staticName}` : `./assets/${staticName}`;
       text = text.replaceAll(manusPath, replacement);
@@ -65,7 +65,7 @@ await rewriteAssetReferences();
 // file-server or shared host from returning a 404 when a visitor opens a case
 // study URL directly. The base tag keeps Vite's relative bundles and dynamic
 // asset paths rooted at the static-site directory.
-const rootIndex = await readFile(path.join(output, "index.html"), "utf8");
+const rootIndex = (await readFile(path.join(output, "index.html"), "utf8")).replace(/\r\n?/gu, "\n");
 for (const caseStudyId of caseStudyIds) {
   const caseDirectory = path.join(output, "case-studies", caseStudyId);
   await mkdir(caseDirectory, { recursive: true });

@@ -9,15 +9,15 @@ Labor 00 beschreibt den Aufbau und den belegten Ausgangszustand des Purple-Team-
 
 ## 2. Architektur und Design
 
-Bekannt sind zwei VMware-Workstation-Pro-Hosts: Linux Mint als Host des Desktop-Labors sowie ein Laptop als Host der Kali-VM. Die vorhandene Baseline-Arbeitsquelle beschreibt einen physischen Ethernet-Pfad über einen TP-Link TL-SG-108-Switch und ein VMware-Netzwerk VMnet0 im Bridged-Modus. VMnet8/NAT ist optional und laut Arbeitsquelle standardmäßig nicht verbunden; es ist nur für Updates oder die Agent-Installation vorgesehen.
+Als VMware-Netzwerkadapterbezeichnungen der LAB-00-Umgebung gelten ausschließlich `Custom (VMnet8)` und `Custom (VMnet0)`. Eine Zuordnung einzelner VMs zu diesen Adaptern, Verbindungen zwischen den Netzen, physische Pfade, Routing und Isolation sind hier nicht belegt. Aus den Namen wird keine Funktion oder Verbindung abgeleitet.
 
-Diese Angaben stammen aus der vorhandenen Dokumentation und sind nicht als aktuelle Konfigurationsaufnahme verifiziert. Die genaue Zuordnung der VMs und Adapter, das Bridging auf beiden Hosts, die Reichweite des physischen Netzes sowie eine wirksame Isolation gegenüber anderen Netzen sind **noch nicht verifiziert**. Das Netz darf daher nicht als isoliert bezeichnet werden, bevor die Prüfungen im Validierungsprotokoll abgeschlossen sind.
+Die ältere Arbeitsquelle [`Purple_Team_Homelab_Baseline_v1_0.md`](../Purple_Team_Homelab_Baseline_v1_0.md) enthält überholte beziehungsweise fehlerhafte Aussagen zur Adapterfunktion und Topologie; sie ist kein gültiger Nachweis des aktuellen Netzwerkzustands. Die Zuordnung der VMs zu den genannten Adaptern, Verbindungen, Routing und Isolation bleiben **noch nicht verifiziert**. Das Netz darf daher nicht als isoliert bezeichnet werden, bevor die Prüfungen im Validierungsprotokoll abgeschlossen sind.
 
 ## 3. Netzwerk und bekannte Komponenten
 
 Dokumentiertes IPv4-Netz: `192.168.42.0/24`. Tatsächliche Segmentierung, VLANs, Gateway, Firewall-Regeln und Routing sind **noch nicht verifiziert**. Das vorhandene Netzwerkdiagramm liegt unverändert unter [`assets/Netzwerkdiagramm-Original.png`](assets/Netzwerkdiagramm-Original.png). Es ist eine ältere schematische Portfolio-Abbildung, kein vollständiges oder verifiziertes Ist-Diagramm; Linux01 und FreeRADIUS fehlen darin.
 
-Aktuelle VMware-Aufnahmen vom 04.12.2026 zeigen konfigurierte Adapter für Wazuh, Kali und FreeRADIUS sowie die Beschreibungsnotiz der Linux01-VM (`EV-L00-P01` bis `EV-L00-P04` in der Webgalerie). Alle drei VM-Ansichten zeigen Custom-Adapter VMnet0 und VMnet8. Die Bilder belegen Geräteeinstellungen, nicht aktive Verbindungen oder Netzisolation. Der Linux01-Screenshot zeigt eine manuell gepflegte Dienst-/Portliste in der VM-Beschreibung; sie belegt nicht, dass die Dienste installiert sind oder lauschen. Das ältere Netzwerkdiagramm (`EV-L00-P05`) bleibt als Entwurf gekennzeichnet. Die fünf noch ausstehenden AD- und Telemetrie-Screenshots sind in der Webgalerie als Platzhalter geführt.
+Die einzeln geprüften VMware-Geräteaufnahmen `EV-L00-P01` (Wazuh) und `EV-L00-P03` (FreeRADIUS) zeigen jeweils die Bezeichnungen `Custom (VMnet0)` und `Custom (VMnet8)`. Sie belegen nur die sichtbaren Geräteeinstellungen dieser jeweiligen Screenshots, nicht aktive Verbindungen oder Netzisolation. `EV-L00-P02` ist ein Probe-Screenshot und wurde aus der öffentlichen Galerie entfernt; er ist kein LAB-00-Nachweis. `EV-L00-P04` ist eine VM-Beschreibung mit einer manuell gepflegten Dienst-/Portliste und belegt weder installierte noch aktive oder erreichbare Dienste. Das ältere Diagramm `EV-L00-P05` enthält überholte Netzwerkangaben und wird nicht als aktuelle Topologie verwendet. Die ausstehenden AD- und Telemetrie-Screenshots sind in der Webgalerie als Platzhalter geführt.
 
 ## 4. Systeminventar
 
@@ -26,7 +26,7 @@ Aktuelle VMware-Aufnahmen vom 04.12.2026 zeigen konfigurierte Adapter für Wazuh
 | DC01 | `192.168.42.40` | Windows Server 2019 Standard Evaluation; AD DS und DNS; Domänencontroller |
 | ALICE-PC | `192.168.42.31` | Windows 10 Domänenclient; Domänenbeitritt bestätigt |
 | BOB-PC | `192.168.42.30` | Windows 10 Domänenclient; Domänenbeitritt bestätigt |
-| Wazuh | `192.168.42.20` | SIEM/Monitoring-System; Agentenabdeckung und Datenfluss offen |
+| Wazuh | `192.168.42.20` | SIEM/Monitoring-System; lokale Agent-Tests sind bestätigt, zentrale Registrierung und Datenfluss bleiben offen |
 | Kali Linux | `192.168.42.100` | Security-Test-/Angriffsplattform |
 | Linux01 | `192.168.42.213` | Debian-Multifunktionsserver; dokumentierte Dienste sind gegen den Istzustand zu prüfen |
 | FreeRADIUS | `192.168.42.131` | RADIUS-Server auf Ubuntu Server 24.04.5; Einbindung/Netzpfad offen |
@@ -60,9 +60,9 @@ Kali Linux ist als kontrollierte Security-Testplattform mit Adresse `192.168.42.
 
 ## 9. Monitoring und geplante Endpoint-Telemetrie
 
-Wazuh ist als zentrales SIEM/Monitoring-System mit `192.168.42.20` vorhanden. Die Installation und Registrierung von Wazuh-Agenten auf den Windows-Clients ist offen. Eine erfolgreiche Eventübertragung oder Alert-Erzeugung ist nicht bestätigt.
+Wazuh ist als zentrales SIEM/Monitoring-System mit `192.168.42.20` vorhanden. Nach dem Neuaufbau im November 2026 wurden Wazuh-Agent und Sysmon auf DC-01, Alice-PC und Bob-PC installiert, konfiguriert und lokal getestet. Für Sysmon kommt die modulare Konfiguration von Olaf Hartong zum Einsatz. Zentrale Agentenregistrierung, Ereignisübertragung, Verfügbarkeit in Wazuh und Alert-Erzeugung sind nicht nachgewiesen.
 
-Sysmon soll zusätzliche Prozess-, Netzwerk- und Systemereignisse auf Windows-Clients liefern. Installation, Konfiguration, Event-Erfassung und Weiterleitung sind offen. Keine vollständige Telemetrie- oder Detection-Funktionalität wird vorausgesetzt.
+Sysmon ist auf DC-01, Alice-PC und Bob-PC installiert, konfiguriert und lokal getestet. Die modulare Konfiguration stammt von Olaf Hartong. Die bestätigten lokalen Tests belegen keine vollständige zentrale Telemetrie- oder Detection-Funktionalität. Ereignisübertragung, zentrale Verfügbarkeit und Regelbewertung bleiben offen.
 
 ## 10. Abhängigkeiten für spätere Untersuchungen
 
@@ -73,19 +73,17 @@ Sysmon soll zusätzliche Prozess-, Netzwerk- und Systemereignisse auf Windows-Cl
 
 ## 11. Sicherheitsgrenzen
 
-Die physische Verbindung und Bridged-Konfiguration in der Alt-Dokumentation beschreiben eine Verbindung, nicht deren Isolation. VLANs, ACLs, Firewall-Regeln, externe Erreichbarkeit und Segmentgrenzen sind **noch nicht verifiziert**. Vor Tests ist deshalb die reale Netzreichweite festzustellen. Zugangsdaten, private Hostpfade, MAC-Adressen und Rohlogs gehören nicht in öffentliche Evidenz.
+VM-Zuordnung, tatsächliche Verbindungen, VLANs, ACLs, Firewall-Regeln, externe Erreichbarkeit und Segmentgrenzen sind **noch nicht verifiziert**. Vor Tests ist deshalb die reale Netzreichweite festzustellen. Zugangsdaten, private Hostpfade, MAC-Adressen und Rohlogs gehören nicht in öffentliche Evidenz.
 
 ## 12. Offene Arbeiten
 
-1. Wazuh-Agenten auf Windows-Clients installieren und registrieren.
-2. Sysmon auf Windows-Clients installieren.
-3. Sysmon-Konfiguration und Event-Erfassung prüfen.
-4. Wazuh-Agent-Kommunikation und Datenübertragung validieren.
-5. Windows-Telemetrie in Wazuh kontrollieren.
-6. Netzwerkisolation und Segmentierung abschließend überprüfen.
-7. Netzwerkdiagramm-Original und tatsächliche Adapter-/VM-Zuordnung abgleichen.
-8. Alle Prüfungen im [Validierungsprotokoll](LABOR-00-VALIDIERUNG.md) belegen.
-9. Golden Baseline erst nach bestandenem Release Gate freigeben.
+1. Registrierung und Kommunikation der installierten Wazuh-Agenten validieren.
+2. Ereignisübertragung von jedem Windows-System bis zur zentralen Verfügbarkeit in Wazuh prüfen.
+3. Aktive Detection-Regeln und reproduzierbare Ergebnisse dokumentieren.
+4. Netzwerkisolation und Segmentierung abschließend überprüfen.
+5. Netzwerkdiagramm-Original und tatsächliche Adapter-/VM-Zuordnung abgleichen.
+6. Alle Prüfungen im [Validierungsprotokoll](LABOR-00-VALIDIERUNG.md) belegen.
+7. Golden Baseline erst nach bestandenem Release Gate freigeben.
 
 ## 13. Freigabestatus
 

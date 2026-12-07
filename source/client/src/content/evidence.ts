@@ -22,24 +22,17 @@ export const publicEvidence: Record<string, EvidenceItem[]> = {
   "siem-implementation": [
     {
       id: "EV-L00-P01", title: "Wazuh – VMware-Geräteübersicht", source: "VMware Workstation · Wazuh", category: "VM-Konfiguration", capturedAt: "2026-12-04 14:01 · Zeitzone nicht dokumentiert",
-      claim: "Die Geräteübersicht zeigt zwei konfigurierte Netzwerkadapter: Custom (VMnet0) und Custom (VMnet8).",
+      claim: "Der Screenshot der Wazuh-VM zeigt die Adapterbezeichnungen Custom (VMnet0) und Custom (VMnet8).",
       caption: "Aktueller Screenshot der VM-Geräteübersicht. Er belegt die Adapterkonfiguration, nicht aktive Verbindungen, Agentenstatus oder Netzisolation.",
-      alt: "VMware Workstation-Geräteübersicht der Wazuh-VM mit Custom-Adaptern VMnet0 und VMnet8.", preview: "/evidence/labor-00/wazuh-vm-settings.png", placeholder: false, publicationStatus: "review-required",
-      english: { title: "Wazuh – VMware device overview", source: "VMware Workstation · Wazuh", category: "VM configuration", claim: "The device overview shows two configured network adapters: Custom (VMnet0) and Custom (VMnet8).", caption: "Current screenshot of the VM device overview. It proves the adapter configuration, not active connectivity, agent status, or network isolation.", alt: "VMware Workstation device overview for the Wazuh VM showing Custom adapters VMnet0 and VMnet8." },
-    },
-    {
-      id: "EV-L00-P02", title: "Kali – VMware-Geräteübersicht", source: "VMware Workstation · Kali", category: "VM-Konfiguration", capturedAt: "2026-12-04 14:00 · Zeitzone nicht dokumentiert",
-      claim: "Die Geräteübersicht zeigt zwei konfigurierte Netzwerkadapter: Custom (VMnet0) und Custom (VMnet8).",
-      caption: "Aktueller Screenshot der VM-Geräteübersicht. Er belegt die Adapterkonfiguration, nicht aktive Verbindungen oder die Erreichbarkeit eines bestimmten Ziels.",
-      alt: "VMware Workstation-Geräteübersicht der Kali-VM mit Custom-Adaptern VMnet0 und VMnet8.", preview: "/evidence/labor-00/kali-vm-settings.png", publicationStatus: "review-required",
-      english: { title: "Kali – VMware device overview", source: "VMware Workstation · Kali", category: "VM configuration", claim: "The device overview shows two configured network adapters: Custom (VMnet0) and Custom (VMnet8).", caption: "Current screenshot of the VM device overview. It proves the adapter configuration, not active connectivity or reachability of a particular target.", alt: "VMware Workstation device overview for the Kali VM showing Custom adapters VMnet0 and VMnet8." },
+      alt: "VMware Workstation-Geräteübersicht der Wazuh-VM mit den Adapterbezeichnungen Custom (VMnet0) und Custom (VMnet8).", preview: "/evidence/labor-00/wazuh-vm-settings.png", placeholder: false, publicationStatus: "review-required",
+      english: { title: "Wazuh – VMware device overview", source: "VMware Workstation · Wazuh", category: "VM configuration", claim: "The Wazuh VM screenshot shows the adapter labels Custom (VMnet0) and Custom (VMnet8).", caption: "Current screenshot of the VM device overview. It proves the displayed adapter labels, not active connectivity, agent status, or network isolation.", alt: "VMware Workstation device overview for the Wazuh VM showing Custom (VMnet0) and Custom (VMnet8)." },
     },
     {
       id: "EV-L00-P03", title: "FreeRADIUS – VMware-Geräteübersicht", source: "VMware Workstation · FreeRADIUS", category: "VM-Konfiguration", capturedAt: "2026-12-04 13:58 · Zeitzone nicht dokumentiert",
-      claim: "Die Geräteübersicht zeigt zwei konfigurierte Netzwerkadapter: Custom (VMnet0) und Custom (VMnet8).",
+      claim: "Der Screenshot der FreeRADIUS-VM zeigt die Adapterbezeichnungen Custom (VMnet0) und Custom (VMnet8).",
       caption: "Aktueller Screenshot der VM-Geräteübersicht. Er belegt die Adapterkonfiguration, nicht einen laufenden RADIUS-Dienst oder eine Netzwerk-Integration.",
-      alt: "VMware Workstation-Geräteübersicht der FreeRADIUS-VM mit Custom-Adaptern VMnet0 und VMnet8.", preview: "/evidence/labor-00/freeradius-vm-settings.png", publicationStatus: "review-required",
-      english: { title: "FreeRADIUS – VMware device overview", source: "VMware Workstation · FreeRADIUS", category: "VM configuration", claim: "The device overview shows two configured network adapters: Custom (VMnet0) and Custom (VMnet8).", caption: "Current screenshot of the VM device overview. It does not prove a running RADIUS service or network integration.", alt: "VMware Workstation device overview for the FreeRADIUS VM showing Custom adapters VMnet0 and VMnet8." },
+      alt: "VMware Workstation-Geräteübersicht der FreeRADIUS-VM mit den Adapterbezeichnungen Custom (VMnet0) und Custom (VMnet8).", preview: "/evidence/labor-00/freeradius-vm-settings.png", publicationStatus: "review-required",
+      english: { title: "FreeRADIUS – VMware device overview", source: "VMware Workstation · FreeRADIUS", category: "VM configuration", claim: "The FreeRADIUS VM screenshot shows the adapter labels Custom (VMnet0) and Custom (VMnet8).", caption: "Current screenshot of the VM device overview. It does not prove a running RADIUS service or network integration.", alt: "VMware Workstation device overview for the FreeRADIUS VM showing Custom (VMnet0) and Custom (VMnet8)." },
     },
     {
       id: "EV-L00-P04", title: "Linux01 – dokumentierte Dienste", source: "VMware Workstation · Linux01-VM-Notizen", category: "VM-Beschreibung", capturedAt: "2026-12-04 13:46 · Zeitzone nicht dokumentiert",
@@ -47,13 +40,6 @@ export const publicEvidence: Record<string, EvidenceItem[]> = {
       caption: "Die Liste stammt aus dem Beschreibungstext der VM. Sie belegt nicht, dass die Dienste installiert sind, lauschen oder erreichbar sind.",
       alt: "VMware Workstation-Seitenleiste für Linux01 mit VM-Ressourcen, Netzwerkadaptern und einer Notiz zu Diensten und Ports.", preview: "/evidence/labor-00/linux01-vm-description.png", publicationStatus: "review-required",
       english: { title: "Linux01 – documented services", source: "VMware Workstation · Linux01 VM notes", category: "VM description", claim: "The VMware description lists intended services and ports for Linux01.", caption: "The list is in the VM description text. It does not prove that the services are installed, listening, or reachable.", alt: "VMware Workstation sidebar for Linux01 showing VM resources, network adapters, and service and port notes." },
-    },
-    {
-      id: "EV-L00-P05", title: "Netzwerkdiagramm – Entwurfsansicht", source: "Portfolio-Abbildung · Original", category: "Architekturentwurf", capturedAt: "2026-11-30 · Zeitzone nicht dokumentiert",
-      claim: "Das Bild zeigt eine frühere schematische Darstellung, keine verifizierte Netzwerktopologie.",
-      caption: "Ältere schematische Abbildung. Sie ist kein vollständiges Ist-Diagramm und bleibt bis zur fachlichen Prüfung als Entwurf gekennzeichnet.",
-      alt: "Frühere schematische Portfolio-Abbildung mit Kali, Windows-Domäne und Wazuh.", preview: "/evidence/labor-00/netzwerkdiagramm-probe.png", publicationStatus: "review-required",
-      english: { title: "Network diagram – draft", source: "Portfolio diagram · original", category: "Architecture draft", claim: "The image shows an earlier schematic, not a verified network topology.", caption: "Older schematic. It is not a complete as-built diagram and remains marked as a draft pending review.", alt: "Earlier portfolio schematic showing Kali, the Windows domain, and Wazuh." },
     },
     {
       id: "EV-L00-P06", title: "DC01 – Windows Server 2019 / AD DS", source: "DC01 · Windows Server 2019", category: "Active Directory", claim: "Ausstehend: Screenshot der Active-Directory-Umgebung auf DC01.", caption: "Platzhalter. Nach Aufnahme einen geprüften Screenshot ergänzen, der den DC01-Kontext und die eingerichtete Domäne nachvollziehbar zeigt.", alt: "Platzhalter für den noch fehlenden DC01-Screenshot.", placeholder: true, publicationStatus: "review-required",

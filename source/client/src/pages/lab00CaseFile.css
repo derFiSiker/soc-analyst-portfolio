@@ -1,5 +1,6 @@
 .lab00-casefile { min-height: 100vh; color: #e8eee8; background: radial-gradient(ellipse at 12% 0%, rgba(253,225,0,.07), transparent 34rem), #080b0a; }
 .lab00-topbar { position: sticky; z-index: 20; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; padding: 12px clamp(18px,4vw,64px); border-bottom: 1px solid #29312d; background: rgba(8,11,10,.94); backdrop-filter: blur(14px); }
+.lab00-topbar-actions { display: flex; align-items: center; gap: clamp(12px,2vw,24px); }
 .lab00-brand { display: inline-flex; align-items: center; gap: 11px; color: #eef4ed; text-decoration: none; }
 .lab00-brand img { width: 34px; height: 34px; object-fit: contain; filter: hue-rotate(-22deg); }
 .lab00-brand span { display: grid; gap: 3px; }
@@ -15,6 +16,7 @@
 .lab00-toc li a:hover { border-left-color: #fde100; color: #f5f7f2; }
 .lab00-toc-back { padding: 12px 8px 0; border-top: 1px solid #29312d; font-size: 8px; }
 .lab00-document { min-width: 0; padding: clamp(24px,4.2vw,58px); border: 1px solid #303a34; background: linear-gradient(145deg,rgba(18,24,21,.98),rgba(10,14,12,.98)); box-shadow: 0 26px 90px rgba(0,0,0,.28); }
+.lab00-translation-notice { padding: 14px 16px; border: 1px solid rgba(253,225,0,.5); border-left: 3px solid #fde100; background: rgba(253,225,0,.06); color: #f0df83 !important; }
 .lab00-document h2, .lab00-document h3 { scroll-margin-top: 100px; }
 .lab00-document h2 { margin: 58px 0 22px; padding-top: 22px; border-top: 1px solid #39423c; color: #f0f3ed; font: 600 clamp(25px,3vw,38px)/1.12 "Space Grotesk",sans-serif; letter-spacing: -.04em; }
 .lab00-document h2:first-child { margin: 0 0 30px; padding: 0 0 25px; border-top: 0; border-bottom: 2px solid #fde100; font-size: clamp(33px,4.2vw,52px); }
@@ -46,6 +48,7 @@
 }
 @media (max-width: 560px) {
   .lab00-topbar { min-height: 66px; padding: 10px 15px; }
+  .lab00-topbar-actions { gap: 9px; }
   .lab00-return { gap: 5px; font-size: 8px; }
   .lab00-shell { padding: 16px 12px 54px; }
   .lab00-document { padding: 21px 17px 30px; }
