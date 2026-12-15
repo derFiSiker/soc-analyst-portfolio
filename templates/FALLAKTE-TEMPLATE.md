@@ -1,8 +1,18 @@
 # Fallakte – Labor XX: Titel
 
-> Status: geplant / in Durchführung / abgeschlossen  
-> Use-Case-ID: `CASE-XX` · Verantwortlich:  · Letzte Aktualisierung:  
-> Zeitangaben: Zeitzone/Offset angeben; für Korrelation zusätzlich UTC verwenden.
+> Status: geplant / in Durchführung / abgeschlossen
+> Use-Case-ID: `CASE-XX`
+> Verantwortlich: Marco Lütkemüller
+> Letzte Aktualisierung: `YYYY-MM-DD`
+> Zeitangaben: lokale Zeitzone sowie UTC angeben.
+
+## Veröffentlichungsstatus
+
+- [ ] Nur kontrollierte Laboraktivitäten dokumentiert
+- [ ] Keine Zugangsdaten, privaten IPs oder personenbezogenen Daten veröffentlicht
+- [ ] Original-Evidenz intern aufbewahrt
+- [ ] Screenshots und Exporte geprüft und bereinigt
+- [ ] Tatsächliche Durchführung von geplantem Ablauf getrennt
 
 ## 1. Fallinformationen und Status
 - Status und tatsächlicher Bearbeitungsstand:

@@ -15,7 +15,7 @@ Die Startseite und die Detailseiten lesen Inhalte über `portfolioContent[langua
 
 | Website-Bereich | Datei und Stelle | Änderbare Inhalte und Hinweise |
 | --- | --- | --- |
-| Startseite | `client/src/content/portfolioContent.ts` → `de` / `en` → `hero`, `profile`, `skills`, `learning`, `writing`, `contact`, `terminal` | Überschriften, Einleitungen, Profiltexte, Fähigkeiten, Lernstationen, Artikel, Kontakttexte und Terminal-Antworten. Die Reihenfolge und Form der Daten beibehalten, zum Beispiel die drei `hero.titleLines` oder die Einträge unter `terminal.commands`. |
+| Startseite | `client/src/content/portfolioContent.ts` → `de` / `en` → `hero`, `profile`, `skills`, `learning`, `writing`, `contact`, `terminal` | Überschriften, Einleitungen, Profiltexte, Fähigkeiten, Lernstationen, Artikel, Kontakttexte und Terminal-Antworten. Deutsch und Englisch parallel pflegen. Fallakten im Lernpfad sind eigene Homelab-Übungen und müssen mit realistischem Status gepflegt werden. |
 | Lebenslauf / CV-Bereich | `client/src/content/portfolioContent.ts` → `de.cv` / `en.cv`; Darstellung in `client/src/pages/Home.tsx` | Überschrift, Kurzprofil, Berufserfahrung, Kompetenzen, Projekte und Ausbildung je Sprache. Beide `cv`-Objekte parallel pflegen. Der PDF-Button öffnet den Browser-Druckdialog; dort „Als PDF speichern“ wählen. Drucklayout und ausgeblendeter Skills-Block liegen in `client/src/index.css`. |
 | Stack im Hero | `client/src/content/portfolioContent.ts` → `stack` | Die Stack-Liste ist derzeit außerhalb von `de` und `en` definiert und daher für beide Sprachen gemeinsam. Sie wird mit den Symbolen in `client/src/pages/Home.tsx` kombiniert; beim Ändern der Anzahl auch `stackIcons` dort beachten. |
 | Projektübersicht: Labor 00 | `client/src/content/portfolioContent.ts` → `projects.platform` in `de` und `en` | Titel, Kurzbeschreibung, Tags und Status des hervorgehobenen Plattformprojekts. Das Bild wird separat in `Home.tsx` als `platformImage` festgelegt. Der Kartenlink in `ProjectSection.tsx` führt fest auf `case-studies/lab-00-foundation/`; die Daten-Eigenschaft `target` ändert diesen Link momentan nicht. |
@@ -108,7 +108,7 @@ Das Room-00-Projektbild ist in `client/src/pages/Home.tsx` als `platformImage` a
 
 Der IONOS-Export läuft über `scripts/build-ionos-static.mjs`. Er kopiert `dist/public` nach `ionos-static`, überträgt danach aber zusätzlich eine festgelegte Dateiliste aus `deployment-assets/` in `ionos-static/assets/`. Diese Kopien überschreiben gleichnamige Dateien aus dem Client-Build. Wenn eines der dort gelisteten Assets geändert wird, müssen deshalb `client/public/assets/` und `deployment-assets/` synchron gehalten werden. Neue Dateien unter `client/public/assets/` werden vom Vite-Build mitkopiert; zusätzliche Einträge in der Exportliste sind nur nötig, wenn die Datei gezielt aus `deployment-assets/` kopiert werden soll.
 
-Das Exportskript ersetzt verbliebene ältere `/manus-storage/...`-Referenzen über seine Zuordnung `manuscriptToStatic`. Das Hero-Bild wird in Desktop- und Mobilansicht direkt aus `client/public/assets/marco-soc-hero.jpg` geladen.
+Das Hero-Bild wird in Desktop- und Mobilansicht direkt aus `client/public/assets/marco-soc-hero.jpg` geladen.
 
 ## Projekt- und Repository-Links
 

@@ -1,4 +1,4 @@
-# FALLAKTE 00-001 – Aufbau und technische Validierung von LAB-00
+# FALLAKTE 00-001 - Aufbau und technische Validierung von LAB-00
 
   
 
@@ -38,7 +38,7 @@ Im dokumentierten Stand besteht die Umgebung aus einem Windows-Active-Directory-
 
   
 
-**Ergebnis:** Die grundlegende Windows-Laborstruktur ist eingerichtet. Auf Alice-PC sind lokale Telemetriekomponenten installiert und der Wazuh-Agent-Dienst wurde erfolgreich gestartet. Eine vollständig validierte Überwachungskette – von der lokalen Ereigniserzeugung bis zur zentralen Detection – ist mit den vorliegenden Nachweisen noch nicht belegt.
+**Ergebnis:** Die grundlegende Windows-Laborstruktur ist eingerichtet. Auf Alice-PC sind lokale Telemetriekomponenten installiert und der Wazuh-Agent-Dienst wurde erfolgreich gestartet. Eine vollständig validierte Überwachungskette - von der lokalen Ereigniserzeugung bis zur zentralen Detection - ist mit den vorliegenden Nachweisen noch nicht belegt.
 
   
 
@@ -110,7 +110,7 @@ Die technische Überwachung ist in getrennten Prüfschritten zu betrachten:
 
   
 
-`Windows / Sysmon` ➔ `lokales Eventlog` ➔ `Wazuh-Agent` ➔ `Wazuh-Manager` ➔ `Decoder / Detection-Regel` ➔ `Alert`
+`Windows / Sysmon` -> `lokales Eventlog` -> `Wazuh-Agent` -> `Wazuh-Manager` -> `Decoder / Detection-Regel` -> `Alert`
 
   
 
@@ -126,7 +126,7 @@ Die Installation einer Komponente oder der erfolgreiche Start eines Dienstes bel
 
   
 
-### LAB-001 – Prüfung der Domänenanbindung von Alice-PC
+### LAB-001 - Prüfung der Domänenanbindung von Alice-PC
 
   
 
@@ -138,7 +138,7 @@ Die Installation einer Komponente oder der erfolgreiche Start eines Dienstes bel
 
   
 
-Die erste Ausführung von `nltest /dsgetdc:purpleteamlab.test` schlug mit `1355 – ERROR_NO_SUCH_DOMAIN` fehl. Zum Prüfzeitpunkt war die virtuelle Maschine DC-01 ausgeschaltet.
+Die erste Ausführung von `nltest /dsgetdc:purpleteamlab.test` schlug mit `1355 - ERROR_NO_SUCH_DOMAIN` fehl. Zum Prüfzeitpunkt war die virtuelle Maschine DC-01 ausgeschaltet.
 
   
 
@@ -150,7 +150,7 @@ Nach dem Einschalten von DC-01 wurde die Abfrage wiederholt. Alice-PC lokalisier
 
   
 
-### LAB-002 – Installation des Wazuh-Agenten auf Alice-PC
+### LAB-002 - Installation des Wazuh-Agenten auf Alice-PC
 
   
 
@@ -206,7 +206,7 @@ Die dokumentierte Ausgabe bestätigte, dass der Wazuh-Dienst erfolgreich gestart
 
   
 
-### LAB-003 – Installation von Sysmon auf Alice-PC
+### LAB-003 - Installation von Sysmon auf Alice-PC
 
   
 
@@ -272,7 +272,7 @@ Set-Location C:\Sysmon
 
 | Windows-Active-Directory-Umgebung | DC-01 und zwei Windows-Clients eingerichtet |
 
-| Alice-PC – Domänenzugehörigkeit | `PartOfDomain = True` |
+| Alice-PC - Domänenzugehörigkeit | `PartOfDomain = True` |
 
 | DC-Lokalisierung bei ausgeschaltetem DC-01 | Fehler `1355` |
 

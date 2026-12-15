@@ -4,7 +4,7 @@
  * Open this file in Visual Studio Code to change all visible portfolio content.
  * Edit `de` for German and `en` for English. Keep the object keys unchanged.
  * Project cards use `projects.platform` and `projects.cases`; their documentation
- * appears under `caseStudies` and is linked with static-safe #case-... anchors.
+ * appears under `caseStudies` and is linked through static case-study routes.
  */
 
 export type Language = "de" | "en";
@@ -34,19 +34,19 @@ export const portfolioContent = {
     stack: sharedStack,
     profile: {
       marker: "About Me",
-      statement: "Infrastruktur wird zur Detection-Grundlage, wenn Identitäten, Endpoints und Netzwerkverkehr gemeinsam lesbar werden.",
-      body: "Ich bin Fachinformatiker für Systemintegration mit praktischer Erfahrung in Routing, Switching, Firewall- und VPN-Betrieb, Windows- und Active-Directory-Administration sowie VMware-Virtualisierung. Mein Schwerpunkt verschiebt diese Basis gezielt in Richtung Blue Team: Log-Analyse, Detection Engineering und Incident-Response-Workflows.",
+      statement: "Mein Weg in die Security Operations verbindet Berufspraxis in IT-Infrastruktur mit gezieltem SOC-Training und dokumentierter Homelab-Praxis.",
+      body: "Als Fachinformatiker für Systemintegration (IHK, 2026) bringe ich Erfahrung aus einem betrieblichen Pflichtpraktikum bei SOXSIS und meiner Tätigkeit in der Elektronik- und IT-Infrastruktur bei Menerga mit. Darauf aufbauend vertiefe ich Log-Analyse, Detection und Incident Response durch abgeschlossene SOC-Grundlagentrainings, den laufenden TryHackMe-SOC-Level-1-Pfad und klar abgegrenzte Übungen im eigenen Security-Lab.",
       facts: [["PROFIL", "Angehender SOC Analyst"], ["BASIS", "Systemintegration & Netzwerke"], ["METHODE", "Aufbauen / Beobachten / Iterieren"]],
       capabilities: ["TCP/IP · VLAN · DNS · DHCP · NAT", "Active Directory · GPO · Rollenmodelle", "Router · Switches · Firewalls · VPN", "VMware · Security Labs · Vulnerability Scanning", "2nd-Level-Support · Dokumentation · Betrieb"],
     },
     cv: {
       eyebrow: "BERUFLICHES PROFIL",
       heading: ["Systemintegration trifft", "Security Operations."],
-      intro: "Zielorientierter Fachinformatiker für Systemintegration mit starkem Fundament in Elektro- und Netzwerkinfrastruktur. Mit IHK-Abschluss (01/2026) und Praxis in M365-/Hybrid-Migrationen sowie IT-Security (SIEM-/SOC-Homelabs) liegt mein Fokus auf Systemadministration, Netzwerktechnik und industrieller IT im Ruhrgebiet.",
+      intro: "Fachinformatiker für Systemintegration (IHK, Abschluss 01/2026) mit Berufspraxis im betrieblichen Pflichtpraktikum bei SOXSIS und mehrjähriger Tätigkeit als Elektroniker mit IT-Infrastrukturaufgaben bei Menerga. Meine Schwerpunkte sind Netzwerktechnik, Windows und Active Directory, M365-/Hybrid-Themen sowie VMware. Für den Einstieg in Security Operations ergänze ich diese Basis durch abgeschlossene SOC-Grundlagentrainings, den TryHackMe-SOC-Level-1-Pfad (58 %) und nachvollziehbar dokumentierte Übungen im eigenen Homelab. Ziel ist eine Junior-SOC-/Blue-Team-Rolle im Ruhrgebiet.",
       experienceTitle: "Berufserfahrung",
       experience: [
-        { period: "2024 — 2025", title: "Netzwerk- & Systemadministrator / IT-Spezialist", organization: "SOXSIS GmbH · IT-Dienstleister", location: "Moers", points: ["Konfiguration und Überwachung von Enterprise-Routern, Switches, Firewalls und VPN-Verbindungen zur Sicherung von Verfügbarkeit und Datensicherheit.", "Administration von Windows-Serverlandschaften, Active Directory und Gruppenrichtlinien in virtualisierten VMware-Umgebungen.", "Umsetzung rollenbasierter Zugriffsmodelle (RBAC), 1st-/2nd-Level-Support und technische Systemdokumentation."] },
-        { period: "2018 — 2023", title: "Elektroniker / IT-Infrastruktur-Experte", organization: "Menerga GmbH · Klimatechnik", location: "Mülheim an der Ruhr", points: ["Strukturierte Netzwerkverkabelung mit Kupfer und LWL sowie Pflege technischer Dokumentation.", "USV-Systeme installieren, warten und prüfen; Hardware und Fehler in Rechenzentren und Büroinfrastrukturen diagnostizieren."] },
+        { period: "09/2024 — 04/2025", title: "Betriebliches Pflichtpraktikum (IT- und Netzwerkadministration)", organization: "SOXSIS GmbH · im Rahmen der Umschulung", location: "Moers", points: ["Konfiguration und Überwachung von Routern, Switches, Firewalls und VPN-Verbindungen zur Unterstützung von Verfügbarkeit und Datensicherheit.", "Mitarbeit an Windows-Serverlandschaften, Active Directory und Gruppenrichtlinien in virtualisierten VMware-Umgebungen.", "Unterstützung bei rollenbasierten Zugriffsmodellen (RBAC), 1st-/2nd-Level-Support und technischer Systemdokumentation."] },
+        { period: "08/2018 — 03/2023", title: "Elektroniker / IT-Infrastruktur", organization: "Menerga GmbH · Klimatechnik", location: "Mülheim an der Ruhr", points: ["Strukturierte Netzwerkverkabelung mit Kupfer und LWL sowie Pflege technischer Dokumentation.", "USV-Systeme installieren, warten und prüfen; Hardware und Fehler in Rechenzentren und Büroinfrastrukturen diagnostizieren."] },
       ],
       skillsTitle: "Fachliche Schwerpunkte",
       skills: [
@@ -58,42 +58,34 @@ export const portfolioContent = {
       ],
       projectsTitle: "Security-Projekte",
       projects: [
-        { title: "SIEM-Implementierung · SOC-Homelab", detail: "Virtualisierte Lernumgebung für zentrale Telemetrie, kontrollierte Use Cases und strukturierte Triage-Dokumentation." },
-        { title: "Active Directory Lateral Movement", detail: "Labor 02 ist für Dezember 2026 geplant. Pass-the-Hash und Kerberoasting sollen anhand der Windows Event-IDs 4624, 4688 und 4769 untersucht werden." },
-        { title: "Detection Case Roadmap", detail: "Labor 01 zu Network Discovery ist aktuell in Arbeit. Labor 02 und 03 sind für Dezember 2026 geplant; Labor 04 und 05 für Januar 2027." },
+        { title: "Fallakte 00-001 · LAB Foundation (eigenes Homelab)", detail: "Aufbau und lokale Prüfung der Laborinfrastruktur und erster Telemetrie. Zentrale Übertragung, Netzwerkisolation und Baseline sind ausdrücklich als offen dokumentiert." },
+        { title: "Fallakte 00-002 · Network Discovery (in Arbeit)", detail: "Kontrollierte Netzwerkerkundung und Service-Enumeration als selbstständige Übung; Detection und Ergebnisse werden erst nach Prüfung als abgeschlossen ausgewiesen." },
+        { title: "Fallakten 00-003 bis 00-006 · geplante Detection-Roadmap", detail: "Lateral Movement, Brute Force, PowerShell und Ransomware sind geplante Homelab-Übungen. Sie werden nicht als bereits durchgeführte Berufspraxis dargestellt." },
       ],
       educationTitle: "Ausbildung & Weiterbildung",
       education: [
         { period: "2023 — 2026", title: "Fachinformatiker für Systemintegration", organization: "Umschulung · cimdata Bildungsakademie GmbH, Duisburg", detail: "IHK-Abschlussprüfung im Januar 2026 erfolgreich bestanden." },
         { period: "2000 — 2003", title: "Elektroinstallateur", organization: "Ausbildung · Elektro Kalitzky", detail: "IHK-Abschlussprüfung im Juni 2003." },
         { period: "Q1 / 2026", title: "TryHackMe Pre-SOC & SOC101", organization: "Abgeschlossene Trainings", detail: "Grundlagen- und SOC-Training mit praktischen Security-Lab-Übungen." },
+        { period: "2026 — laufend", title: "TryHackMe SOC Level 1", organization: "Weiterbildung · in Arbeit", detail: "Der Lernpfad ist zu 58 % abgeschlossen (Stand Dezember 2026)." },
         { period: "01 / 2027", title: "CompTIA Network+", organization: "Weiterbildung · Präsenzprüfung geplant", detail: "Vorbereitung auf Netzwerkanalyse, Protokollhierarchien und Troubleshooting." },
       ],
       download: "CV als PDF speichern",
     },
     projects: {
-      marker: "Purple Team Labore",
+      marker: "Security-Lab-Fallakten",
       heading: ["Infrastruktur als", "Beweisgrundlage."],
-      intro: "LAB-00 ist die übergeordnete Active-Directory-Laborumgebung. Die sechs zugehörigen Fallakten dokumentieren den Aufbau und die Untersuchungsfälle.",
-      platformLabel: "Plattform / Homelab",
-      casesLabel: "Fallakten · Status",
+      intro: "Die Fallakten dokumentieren die Entstehung des Security-Labors und die darauf aufbauenden Untersuchungen.",
+      casesLabel: "Fallakten / Status",
       walkthrough: "Case Study öffnen",
       repository: "Repository",
       
-platform: {
-  title: "LAB-00: Active Directory & Security Operations",
-  summary: "Im November 2026 neu aufgebautes Active-Directory-Labor mit DC-01 und zwei Windows-Clients. Wazuh-Agent und Sysmon sind auf allen drei Systemen lokal eingerichtet und getestet; zentrale Telemetrie und Netzisolation bleiben offen.",
-  tags: [
-    "Labor 00",
-    "Active Directory",
-    "Wazuh",
-    "Kali Linux",
-    "VMware",
-    "Purple Team Lab"
-  ],
-  state: "Infrastruktur eingerichtet · Baseline offen",
-  target: "#case-siem-implementation"
-},
+      platform: {
+        title: "FALLAKTE 00-001: LAB Foundation",
+        summary: "Dokumentiert die Entstehung und technische Teilvalidierung des Security-Labors: virtualisierte Umgebung, Systeme und erste Telemetrie mit klar abgegrenzten offenen Prüfpunkten.",
+        tags: ["Security Lab", "Virtualisierung", "Wazuh", "Sysmon", "Netzwerkgrundlage"],
+        state: "Infrastruktur eingerichtet / Baseline offen",
+      },
 
       cases: [
         { id: "network-discovery", title: "Network Discovery Monitoring", summary: "Netzwerkerkundung, Port-Scans und Service-Enumeration als beobachtbares Verhalten modellieren und mit Detection-Logik verknüpfen.", tags: ["Kali Linux", "Wazuh", "Wireshark", "Network Monitoring"], state: "In Arbeit", date: "Aktueller Fall" },
@@ -110,17 +102,25 @@ platform: {
       note: "Die Indikatoren zeigen den aktuellen Portfolio-Fokus. Entscheidend sind belastbare Umgebungen, saubere Dokumentation und wiederholbare Abläufe — nicht isolierte Tool-Namen.",
       status: "AKTIVER STATUS",
       active: "Praxis & Aufbau",
-      items: [["Security Operations", "SIEM · Log-Analyse · Detection · Triage", 82], ["Windows & Active Directory", "GPO · Rollen · Endpoint Visibility", 88], ["Netzwerke & Firewall", "VLAN · VPN · DNS · Paket-Analyse", 90], ["Virtualisierung", "VMware · Lab-Architektur · Server", 86], ["Linux & Security Labs", "Kali · Wazuh · Vulnerability Scanning", 79], ["Automation & Dokumentation", "PowerShell · technische Dokumentation", 76]],
+      items: [["Security Operations", "SIEM · Log-Analyse · Detection · Triage", 52], ["Windows & Active Directory", "GPO · Rollen · Endpoint Visibility", 72], ["Netzwerke & Firewall", "VLAN · VPN · DNS · Paket-Analyse", 70], ["Virtualisierung", "VMware · Lab-Architektur · Server", 80], ["Linux & Security Labs", "Kali · Wazuh · Vulnerability Scanning", 65], ["Automation und Detektion", "PowerShell · technische Dokumentation", 70]],
     },
     learning: {
       marker: "Learning Journey",
       heading: ["Lernen als", "nachvollziehbarer Pfad."],
-      intro: "Qualifikationen und Trainings, aus denen die aktuelle SOC-Ausrichtung entsteht.",
+      intro: "Der Pfad trennt abgeschlossene Qualifikationen, laufende Weiterbildung und eigene, dokumentierte Homelab-Übungen. Die Fallakten zeigen kontrollierte Lernpraxis, keine bezahlten Berufseinsätze.",
+      openCaseFile: "Fallakte öffnen",
       items: [
-        { date: "01 / 2026", status: "Abgeschlossen", title: "Fachinformatiker für Systemintegration (IHK)", detail: "Umschulung bei cimdata Bildungsakademie GmbH; IHK-Abschlussprüfung erfolgreich bestanden." },
+        { date: "09/2023 — 01/2026", status: "Abgeschlossen", title: "Fachinformatiker für Systemintegration (IHK)", detail: "Umschulung bei cimdata Bildungsakademie GmbH in Duisburg; IHK-Abschlussprüfung im Januar 2026 erfolgreich bestanden." },
         { date: "Q1 / 2026", status: "Abgeschlossen", title: "TryHackMe Pre-SOC", detail: "Grundlagenorientiertes SOC-Training mit praktischen Security-Lab-Übungen." },
         { date: "Q1 / 2026", status: "Abgeschlossen", title: "SOC101 Course", detail: "Security-Operations-Center-Grundlagen mit Fokus auf Monitoring, Detection und Response." },
-        { date: "IN VORBEREITUNG", status: "Geplant", title: "CompTIA Network+", detail: "Netzwerkanalyse, Protokollhierarchien und Troubleshooting als Vertiefung der operativen Basis." },
+        { date: "2026 — laufend", status: "In Arbeit", title: "TryHackMe SOC Level 1", detail: "Der Lernpfad ist zu 58 % abgeschlossen (Stand Dezember 2026); Inhalte werden parallel in eigenen, kontrollierten Lab-Übungen vertieft." },
+        { date: "11 / 2026 · LAB-00", status: "Baseline offen", title: "Eigene Homelab-Praxis: Fallakte 00-001 · LAB Foundation", detail: "Aufbau und lokale Prüfung der Systeme sowie erster Telemetrie. Zentrale Ereignisübertragung, Netzisolation und eine vollständige Baseline bleiben offen.", href: "/case-studies/lab-00-foundation/" },
+        { date: "12 / 2026 · LAB-01", status: "In Arbeit", title: "Eigene Homelab-Praxis: Fallakte 00-002 · Network Discovery", detail: "Kontrollierte Netzwerkerkundung, Port- und Service-Erkennung als dokumentierter Detection-Use-Case; Ergebnisse werden erst nach Verifikation ergänzt.", href: "/case-studies/network-discovery/" },
+        { date: "12 / 2026", status: "Geplant", title: "Eigene Homelab-Praxis: Fallakte 00-003 · Active Directory Lateral Movement", detail: "Geplante Übung zu Lateral-Movement-Signalen und Windows-Ereignissen. Noch nicht als durchgeführter Praxisfall ausgewiesen.", href: "/case-studies/ad-lateral-movement/" },
+        { date: "12 / 2026", status: "Geplant", title: "Eigene Homelab-Praxis: Fallakte 00-004 · Brute Force Detection", detail: "Geplante Übung zur Erkennung wiederholter Authentifizierungsfehler über Log- und Zeitfensteranalyse.", href: "/case-studies/brute-force/" },
+        { date: "01 / 2027", status: "Geplant", title: "Eigene Homelab-Praxis: Fallakte 00-005 · Suspicious PowerShell", detail: "Geplante Übung zu auffälliger PowerShell-Ausführung und Endpoint-Telemetrie.", href: "/case-studies/powershell/" },
+        { date: "01 / 2027", status: "Geplant", title: "Eigene Homelab-Praxis: Fallakte 00-006 · Ransomware Behaviour", detail: "Geplante verhaltensbasierte Übung zu Datei-, Registry- und Netzwerkindikatoren.", href: "/case-studies/ransomware/" },
+        { date: "01 / 2027", status: "Geplant", title: "CompTIA Network+", detail: "Prüfung für Januar 2027 vorgesehen; Vertiefung von Netzwerkanalyse, Protokollhierarchien und Troubleshooting." },
       ],
     },
     caseStudies: [
@@ -195,15 +195,15 @@ platform: {
     brandBackToTop: "Marco Lütkemüller — back to top", menuOpen: "Open navigation", menuClose: "Close navigation",
     hero: { eyebrow: "ASPIRING SOC ANALYST / SYSTEMS INTEGRATION SPECIALIST", titleLines: ["Build.", "Detect.", "Document."], intro: "Marco Lütkemüller connects systems integration, network administration, and hands-on detection experiments into traceable security operations use cases.", inspect: "Inspect case studies", github: "View GitHub", imageLabel: "Abstract SOC homelab workbench", stackLabel: "Homelab stack", telemetry: { title: "HOMELAB / SCOPE", source: "TELEMETRY", sourceValue: "Windows event logs", siem: "ANALYSIS", siemValue: "Wazuh SIEM", lab: "LAB", labValue: "VMware · network boundaries under review", mode: "MODE", modeValue: "controlled tests" } },
     stack: sharedStack,
-    profile: { marker: "About Me", statement: "Infrastructure becomes a detection foundation when identities, endpoints, and network traffic are readable together.", body: "I am a systems integration specialist with practical experience in routing, switching, firewall and VPN operations, Windows and Active Directory administration, and VMware virtualisation. I am intentionally extending that foundation toward Blue Team work: log analysis, detection engineering, and incident-response workflows.", facts: [["PROFILE", "Aspiring SOC Analyst"], ["FOUNDATION", "Systems & Networks"], ["METHOD", "Build / Observe / Iterate"]], capabilities: ["TCP/IP · VLAN · DNS · DHCP · NAT", "Active Directory · GPO · role models", "Routers · switches · firewalls · VPN", "VMware · security labs · vulnerability scanning", "Second-level support · documentation · operations"] },
+    profile: { marker: "About Me", statement: "My path into security operations builds on professional IT-infrastructure experience, focused SOC training, and documented hands-on homelab practice.", body: "I completed the IHK qualification as a Systems Integration Specialist in 2026, following an internship at SOXSIS and infrastructure work at Menerga. I am extending that foundation through completed SOC fundamentals training, the ongoing TryHackMe SOC Level 1 path, and clearly scoped exercises in my own security lab.", facts: [["PROFILE", "Aspiring SOC Analyst"], ["FOUNDATION", "Systems & Networks"], ["METHOD", "Build / Observe / Iterate"]], capabilities: ["TCP/IP · VLAN · DNS · DHCP · NAT", "Active Directory · GPO · role models", "Routers · switches · firewalls · VPN", "VMware · security labs · vulnerability scanning", "Second-level support · documentation · operations"] },
     cv: {
       eyebrow: "PROFESSIONAL PROFILE",
       heading: ["Systems integration meets", "security operations."],
-      intro: "Goal-oriented Systems Integration Specialist with a strong foundation in electrical and network infrastructure. With an IHK qualification (01/2026) and practical experience in Microsoft 365 and hybrid migrations as well as IT security (SIEM / SOC homelabs), my focus is systems administration, networking, and industrial IT in the Ruhr area.",
+      intro: "Systems Integration Specialist with an IHK qualification completed in January 2026, an in-company internship at SOXSIS, and several years of electronics and IT-infrastructure work at Menerga. My focus includes networking, Windows and Active Directory, Microsoft 365 / hybrid topics, and VMware. I am building toward a junior SOC / Blue Team role through completed SOC fundamentals training, the TryHackMe SOC Level 1 path (58% complete), and clearly documented exercises in my own homelab.",
       experienceTitle: "Professional experience",
       experience: [
-        { period: "2024 — 2025", title: "Network & Systems Administrator / IT Specialist", organization: "SOXSIS GmbH · IT services provider", location: "Moers", points: ["Configured and monitored enterprise routers, switches, firewalls, and VPN connections to support availability and data security.", "Administered Windows Server environments, Active Directory, and Group Policy in virtualised VMware environments.", "Implemented role-based access control (RBAC), provided first-/second-level support, and maintained technical system documentation."] },
-        { period: "2018 — 2023", title: "Electronics Technician / IT Infrastructure Specialist", organization: "Menerga GmbH · HVAC technology", location: "Mülheim an der Ruhr", points: ["Installed structured copper and fibre-optic network cabling and maintained technical documentation.", "Installed, maintained, and tested UPS systems; diagnosed hardware and faults in data-centre and office infrastructure."] },
+        { period: "09/2024 — 04/2025", title: "In-company internship (IT and network administration)", organization: "SOXSIS GmbH · as part of retraining", location: "Moers", points: ["Configured and monitored routers, switches, firewalls, and VPN connections to support availability and data security.", "Supported Windows Server environments, Active Directory, and Group Policy in virtualised VMware environments.", "Assisted with role-based access control (RBAC), first-/second-level support, and technical system documentation."] },
+        { period: "08/2018 — 03/2023", title: "Electronics Technician / IT Infrastructure", organization: "Menerga GmbH · HVAC technology", location: "Mülheim an der Ruhr", points: ["Installed structured copper and fibre-optic network cabling and maintained technical documentation.", "Installed, maintained, and tested UPS systems; diagnosed hardware and faults in data-centre and office infrastructure."] },
       ],
       skillsTitle: "Core competencies",
       skills: [
@@ -215,36 +215,28 @@ platform: {
       ],
       projectsTitle: "Security projects",
       projects: [
-        { title: "SIEM Implementation · SOC Homelab", detail: "Virtualised learning environment for centralised telemetry, controlled use cases, and structured triage documentation." },
-        { title: "Active Directory Lateral Movement", detail: "Lab 02 is planned for December 2026. Pass-the-Hash and Kerberoasting will be examined using Windows Event IDs 4624, 4688, and 4769." },
-        { title: "Detection Case Roadmap", detail: "Lab 01 on network discovery is in progress. case files 02 and 03 are planned for December 2026; case files 04 and 05 for January 2027." },
+        { title: "Case File 00-001 · LAB Foundation (own homelab)", detail: "Built and locally checked the lab infrastructure and initial telemetry. Central event forwarding, network isolation, and the full baseline are explicitly marked as open." },
+        { title: "Case File 00-002 · Network Discovery (in progress)", detail: "A controlled, self-directed exercise in network discovery and service enumeration; detection results are only marked complete after verification." },
+        { title: "Case Files 00-003 to 00-006 · planned detection roadmap", detail: "Lateral movement, brute force, PowerShell, and ransomware are planned homelab exercises, not completed professional engagements." },
       ],
       educationTitle: "Education & development",
       education: [
         { period: "2023 — 2026", title: "Systems Integration Specialist", organization: "Retraining · cimdata Bildungsakademie GmbH, Duisburg", detail: "Successfully passed the IHK final examination in January 2026." },
         { period: "2000 — 2003", title: "Electrical Installer", organization: "Apprenticeship · Elektro Kalitzky", detail: "IHK final examination in June 2003." },
         { period: "Q1 / 2026", title: "TryHackMe Pre-SOC & SOC101", organization: "Completed training", detail: "Foundational SOC training with practical security lab exercises." },
+        { period: "2026 — ongoing", title: "TryHackMe SOC Level 1", organization: "Professional development · in progress", detail: "The path is 58% complete as of December 2026." },
         { period: "01 / 2027", title: "CompTIA Network+", organization: "Professional development · in-person exam scheduled", detail: "Preparing in network analysis, protocol hierarchies, and troubleshooting." },
       ],
       download: "Save CV as PDF",
     },
     projects: {
-      marker: "Purple Team Labs", heading: ["Infrastructure as", "evidence."], intro: "LAB-00 is the parent Active Directory lab environment. Its six case files document the build and the investigation scenarios.", platformLabel: "Platform / Homelab", casesLabel: "Case files · status", walkthrough: "Open case study", repository: "Repository",
+      marker: "Security Lab Case Files", heading: ["Infrastructure as", "evidence."], intro: "The case files document the creation of the security lab and the investigations built on top of it.", casesLabel: "Case files / status", walkthrough: "Open case study", repository: "Repository",
       platform: {
-  title: "LAB-00: Active Directory & Security Operations",
-  summary:
-    "An Active Directory lab rebuilt in November 2026 with DC-01 and two Windows clients. Wazuh Agent and Sysmon are installed and locally tested on all three systems; central telemetry and network isolation remain open.",
-  tags: [
-    "LAB-00",
-    "Active Directory",
-    "Wazuh",
-    "Kali Linux",
-    "VMware",
-    "Purple Team Lab",
-  ],
-  state: "Infrastructure ready · baseline open",
-  target: "#case-siem-implementation",
-},
+        title: "CASE FILE 00-001: LAB Foundation",
+        summary: "Documents the creation and initial technical validation of the security lab: its virtualized environment, systems, and first telemetry components, with open checks clearly identified.",
+        tags: ["Security Lab", "Virtualization", "Wazuh", "Sysmon", "Network Foundation"],
+        state: "Infrastructure ready / baseline open",
+      },
       cases: [
         { id: "network-discovery", title: "Network Discovery Monitoring", summary: "Model network discovery, port scans, and service enumeration as observable behavior connected to detection logic.", tags: ["Kali Linux", "Wazuh", "Wireshark", "Network Monitoring"], state: "In progress", date: "Current case" },
         { id: "ad-lateral-movement", title: "Active Directory Lateral Movement", summary: "Detect and classify lateral movement techniques in an Active Directory environment using Wazuh and Windows event logs.", tags: ["Wazuh", "Active Directory", "Event ID 4624", "Event ID 4688", "Event ID 4769"], state: "Planned", date: "December 2026" },
@@ -253,8 +245,26 @@ platform: {
         { id: "ransomware", title: "Ransomware Behaviour Detection", summary: "Assess file encryption, registry modification, and unusual network communication as behavioral detection signals.", tags: ["Behavioral Detection", "Windows", "Network Monitoring", "Incident Response"], state: "Planned", date: "January 2027" },
       ],
     },
-    skills: { marker: "Capability map", heading: ["Operational foundation,", "made visible."], intro: "Capabilities from professional practice, systems integration, and active security learning.", note: "Indicators reflect the current portfolio focus. Their value is in resilient environments, clear documentation, and repeatable operating workflows — not isolated tool names.", status: "ACTIVE STATUS", active: "Practice & build", items: [["Security Operations", "SIEM · log analysis · detection · triage", 82], ["Windows & Active Directory", "GPO · roles · endpoint visibility", 88], ["Networks & Firewall", "VLAN · VPN · DNS · packet analysis", 90], ["Virtualisation", "VMware · lab architecture · servers", 86], ["Linux & Security Labs", "Kali · Wazuh · vulnerability scanning", 79], ["Automation & Documentation", "PowerShell · technical documentation", 76]] },
-    learning: { marker: "Learning Journey", heading: ["Learning as a", "traceable path."], intro: "Qualifications and training that establish the current SOC direction.", items: [{ date: "01 / 2026", status: "Completed", title: "Systems Integration Specialist (IHK)", detail: "Reskilling with cimdata Bildungsakademie GmbH; IHK final examination successfully completed." }, { date: "Q1 / 2026", status: "Completed", title: "TryHackMe Pre-SOC", detail: "Foundational SOC training with hands-on security lab exercises." }, { date: "Q1 / 2026", status: "Completed", title: "SOC101 Course", detail: "Security operations centre fundamentals focused on monitoring, detection, and response." }, { date: "IN PROGRESS", status: "Planned", title: "CompTIA Network+", detail: "Network analysis, protocol hierarchies, and troubleshooting to deepen the operational foundation." }] },
+    skills: { marker: "Capability map", heading: ["Operational foundation,", "made visible."], intro: "Capabilities from professional practice, systems integration, and active security learning.", note: "Indicators reflect the current portfolio focus. Their value is in resilient environments, clear documentation, and repeatable operating workflows — not isolated tool names.", status: "ACTIVE STATUS", active: "Practice & build", items: [["Security Operations", "SIEM · log analysis · detection · triage", 52], ["Windows & Active Directory", "GPO · roles · endpoint visibility", 72], ["Networks & Firewall", "VLAN · VPN · DNS · packet analysis", 70], ["Virtualisation", "VMware · lab architecture · servers", 80], ["Linux & Security Labs", "Kali · Wazuh · vulnerability scanning", 65], ["Automation & Detection", "PowerShell · technical documentation", 70]] },
+    learning: {
+      marker: "Learning Journey",
+      heading: ["Learning as a", "traceable path."],
+      intro: "This path separates completed qualifications, ongoing training, and documented exercises in my own homelab. The case files show controlled learning practice, not paid professional engagements.",
+      openCaseFile: "Open case file",
+      items: [
+        { date: "09/2023 — 01/2026", status: "Completed", title: "Systems Integration Specialist (IHK)", detail: "Retraining at cimdata Bildungsakademie GmbH in Duisburg; passed the IHK final examination in January 2026." },
+        { date: "Q1 / 2026", status: "Completed", title: "TryHackMe Pre-SOC", detail: "Foundational SOC training with practical security lab exercises." },
+        { date: "Q1 / 2026", status: "Completed", title: "SOC101 Course", detail: "Security operations centre fundamentals focused on monitoring, detection, and response." },
+        { date: "2026 — ongoing", status: "In progress", title: "TryHackMe SOC Level 1", detail: "The path is 58% complete as of December 2026; learning continues alongside controlled lab exercises." },
+        { date: "11 / 2026 · LAB-00", status: "Baseline open", title: "Own homelab practice: Case File 00-001 · LAB Foundation", detail: "Built and locally checked the systems and initial telemetry. Central event forwarding, network isolation, and a complete baseline remain open.", href: "/case-studies/lab-00-foundation/" },
+        { date: "12 / 2026 · LAB-01", status: "In progress", title: "Own homelab practice: Case File 00-002 · Network Discovery", detail: "Controlled network discovery, port and service enumeration as a documented detection use case; findings will be added after verification.", href: "/case-studies/network-discovery/" },
+        { date: "12 / 2026", status: "Planned", title: "Own homelab practice: Case File 00-003 · Active Directory Lateral Movement", detail: "Planned exercise in lateral-movement signals and Windows events; not yet presented as a completed practice case.", href: "/case-studies/ad-lateral-movement/" },
+        { date: "12 / 2026", status: "Planned", title: "Own homelab practice: Case File 00-004 · Brute Force Detection", detail: "Planned exercise in detecting repeated authentication failures through log and time-window analysis.", href: "/case-studies/brute-force/" },
+        { date: "01 / 2027", status: "Planned", title: "Own homelab practice: Case File 00-005 · Suspicious PowerShell", detail: "Planned exercise in suspicious PowerShell execution and endpoint telemetry.", href: "/case-studies/powershell/" },
+        { date: "01 / 2027", status: "Planned", title: "Own homelab practice: Case File 00-006 · Ransomware Behaviour", detail: "Planned behavioural exercise in file, registry, and network indicators.", href: "/case-studies/ransomware/" },
+        { date: "01 / 2027", status: "Planned", title: "CompTIA Network+", detail: "Exam planned for January 2027; further study in network analysis, protocol hierarchies, and troubleshooting." },
+      ],
+    },
     caseStudies: [
 {
   id: "siem-implementation",

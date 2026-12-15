@@ -11,8 +11,8 @@ Dieses Repository enthält die Portfolio-Website unter `source/` und die technis
 - [Evidenz](../evidence/README.md): Ablage und Freigabe von Screenshots und Artefakten.
 - [Vorlagen](../templates/): Fallakte und öffentliche Laborseite.
 
-Die bisherige Baseline-Datei `Purple_Team_Homelab_Baseline_v1_0.md` bleibt als historische technische Arbeitsquelle erhalten. Ihre Installationsschritte und alten Domänenwerte sind nicht automatisch aktuell; maßgeblich für bestätigte Fakten ist vorerst die neue Labor-00-Dokumentation samt Validierungsprotokoll.
+
 
 ## Website
 
-Die React/Vite-Quelle liegt in `source/`. `source/ionos-static/`, `source/static-site/` und das Repository-Root-Verzeichnis `static-site/` sind generierte bzw. bereitgestellte Ausgaben und keine maßgeblichen Quellen. Die nicht mehr verwendeten CV-Quellen unter `cv-source/` wurden entfernt; die veröffentlichten CV-PDFs unter `source/client/public/assets/` bleiben aktive Website-Assets.
+Die React/Vite-Quelle liegt in `source/`. `source/ionos-static/` ist das ausschließlich konfigurierte IONOS-Deployment-Artefakt; `source/deployment-assets/` enthält die für den Export erforderlichen Bilder und CV-PDFs. Die früheren statischen Ausgaben unter `static-site/` und `source/static-site/`, das Quellarchiv `source/source-archive.zip` und die veralteten Upload-Anleitungen wurden am 15.12.2026 bereinigt. Die nicht mehr verwendeten CV-Quellen unter `cv-source/` waren bereits entfernt. Aktive Website-Assets liegen weiterhin unter `source/client/public/assets/`.

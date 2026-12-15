@@ -8,7 +8,7 @@ import Home from "./pages/Home";
 import CaseStudyPage from "./pages/CaseStudyPage";
 import LegalPage from "./pages/LegalPage";
 
-const Lab00CaseFile = lazy(() => import("./pages/Lab00CaseFile"));
+const CaseFilePage = lazy(() => import("./pages/CaseFilePage"));
 
 /** Signal Trace: global dark theme required for the carbon, slate, and BVB09 Yellow SOC portfolio experience. */
 
@@ -17,8 +17,8 @@ function Router({ language }: { language: "de" | "en" }) {
   const path = window.location.pathname.replace(/\/+$/, "");
   const caseMatch = path.match(/\/case-studies\/([^/]+)(?:\/index\.html)?$/);
 
-  if (caseMatch?.[1] === "lab-00-foundation") {
-    return <Suspense fallback={<div className="lab00-route-loading" role="status" aria-label={language === "de" ? "Fallakte wird geladen" : "Loading case file"} />}><Lab00CaseFile /></Suspense>;
+  if (caseMatch?.[1] === "lab-00-foundation" || caseMatch?.[1] === "network-discovery") {
+    return <Suspense fallback={<div className="casefile-route-loading" role="status" aria-label={language === "de" ? "Fallakte wird geladen" : "Loading case file"} />}><CaseFilePage caseId={caseMatch[1]} /></Suspense>;
   }
   if (caseMatch) return <CaseStudyPage caseId={caseMatch[1]} />;
   // A static export opened as /static-site/index.html must render the portfolio,

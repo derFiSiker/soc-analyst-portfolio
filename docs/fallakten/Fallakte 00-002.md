@@ -12,7 +12,7 @@
 
 | **Umgebung** | LAB-00 (`192.168.42.0/24` / Domäne `purpleteamlab.test`) |
 
-| **Stand / Status** | 10.12.2026 – Untersuchung abgeschlossen (Phasen ND-001 bis ND-004) |
+| **Stand / Status** | 10.12.2026 - Untersuchung abgeschlossen (Phasen ND-001 bis ND-004) |
 
 | **Quellsystem** | Kali Linux (`192.168.42.100`, Interface `eth0`, Nmap `7.991`, `dig 9.20.30`) |
 
@@ -56,7 +56,7 @@ Diese Fallakte untersucht die Sichtbarkeit und Detektierbarkeit von kontrolliert
 
 | **Kali Linux** | Angreifer / Scan-Quelle | `192.168.42.100` | `006` | `4.14.7` | Aktiv (`eth0` UP) |
 
-| **Wazuh-Manager** | Zentrale SIEM-Instanz | `192.168.42.20` | – | `4.14.7` | Aktiv |
+| **Wazuh-Manager** | Zentrale SIEM-Instanz | `192.168.42.20` | - | `4.14.7` | Aktiv |
 
 | **Bob-PC** | Windows-Client (Pilotsystem) | `192.168.42.30` | `009` | `4.14.7` | `active` |
 
@@ -72,9 +72,9 @@ Diese Fallakte untersucht die Sichtbarkeit und Detektierbarkeit von kontrolliert
 
 ### 2.2 Validierte Überwachungskette
 
-Jede Aktivität wurde entlang folgender Kette geprüft:  
+Jede Aktivität wurde entlang folgender Kette geprüft:  
 
-`Netzwerkaktivität (Kali)` ➔ `Lokales OS / Sysmon-Log (Host)` ➔ `Wazuh-Agent` ➔ `Wazuh-Manager / Archiv` ➔ `Decoder & Detection-Regel (Alert)`
+`Netzwerkaktivität (Kali)` -> `Lokales OS / Sysmon-Log (Host)` -> `Wazuh-Agent` -> `Wazuh-Manager / Archiv` -> `Decoder & Detection-Regel (Alert)`
 
   
 
@@ -98,9 +98,9 @@ Jede Aktivität wurde entlang folgender Kette geprüft:  
 
 * **Telemetrie & Detection (`Bob-PC` / Agent `009`):**
 
-  * Im Archiv (`wazuh-archives-4.x-2026.12.09`) lagen im Umfeld lediglich zwei unbeteiligte Systemereignisse vor: Sysmon `EID 22` (`lsass.exe` DNS-Abfrage nach `BOB-PC` um `11:24:01.694Z` – kein Bezug, da Nmap mit `-n` lief) und Sysmon `EID 7` (`explorer.exe` lädt `taskschd.dll` um `11:29:37.190Z` – reguläre Windows-Aktivität).
+  * Im Archiv (`wazuh-archives-4.x-2026.12.09`) lagen im Umfeld lediglich zwei unbeteiligte Systemereignisse vor: Sysmon `EID 22` (`lsass.exe` DNS-Abfrage nach `BOB-PC` um `11:24:01.694Z` - kein Bezug, da Nmap mit `-n` lief) und Sysmon `EID 7` (`explorer.exe` lädt `taskschd.dll` um `11:29:37.190Z` - reguläre Windows-Aktivität).
 
-  * **Einordnung:** Da Kali und die Ziele im selben Layer-2-Segment liegen, nutzt privilegiertes `nmap -sn` lokale ARP-Requests. Sysmon `Event ID 3` greift erst ab Layer 3/4, weshalb zielseitig keine Netzwerk-Telemetrie entsteht.
+  * **Einordnung:** Da Kali und die Ziele im selben Layer-2-Segment liegen, nutzt privilegiertes `nmap -sn` lokale ARP-Requests. Sysmon `Event ID 3` greift erst ab Layer 3/4, weshalb zielseitig keine Netzwerk-Telemetrie entsteht.
 
   
 
@@ -112,7 +112,7 @@ Jede Aktivität wurde entlang folgender Kette geprüft:  
 
   
 
-* **Zeitpunkt & Beleg Scan-Start:** `09.12.2026`, `18:18:31` (`+01:00`) bzw. `2026-12-09T17:18:31.822Z` – belegt durch den `sudo`-Archiveintrag von **Agent `006` (`Kali`)** im Index `wazuh-archives-4.x-2026.12.09` (Rule `5402`, `journald`, Laufzeit: `8,56` s).
+* **Zeitpunkt & Beleg Scan-Start:** `09.12.2026`, `18:18:31` (`+01:00`) bzw. `2026-12-09T17:18:31.822Z` - belegt durch den `sudo`-Archiveintrag von **Agent `006` (`Kali`)** im Index `wazuh-archives-4.x-2026.12.09` (Rule `5402`, `journald`, Laufzeit: `8,56` s).
 
 * **Befehl:** `sudo nmap -sS -n --reason -oA ND-002_Port_Discovery 192.168.42.30 192.168.42.31 192.168.42.40`
 
@@ -134,9 +134,9 @@ Jede Aktivität wurde entlang folgender Kette geprüft:  
 
 * **Telemetrie & Detection (`Agent 006`, `007`, `008`, `009`):**
 
-  * **Quellseite (`Agent 006`):** `sudo`-Befehl über `journald` (Rule `5402`, MITRE `T1548.003`) im Archiv verifiziert.
+  * **Quellseite (`Agent 006`):** `sudo`-Befehl über `journald` (Rule `5402`, MITRE `T1548.003`) im Archiv verifiziert.
 
-  * **Zielseite (`Agent 007`, `008`, `009`):** Im Fenster `18:18`–`18:21` CET zeigten sich auf `DC01` reguläre Authentifizierungs-/Kerberos-Events sowie unbeteiligte Sysmon-Events (z. B. `EID 11` `svchost.exe` / `lastalive0.dat` um `18:08:11` CET). Ein Sysmon-Netzwerkereignis (`EID 3`) oder Wazuh-Alert für `192.168.42.100` entstand **nicht**, da Nmap bei `-sS` nach `SYN-ACK` per `RST` abbricht, ohne den TCP-Handshake abzuschließen.
+  * **Zielseite (`Agent 007`, `008`, `009`):** Im Fenster `18:18`-`18:21` CET zeigten sich auf `DC01` reguläre Authentifizierungs-/Kerberos-Events sowie unbeteiligte Sysmon-Events (z. B. `EID 11` `svchost.exe` / `lastalive0.dat` um `18:08:11` CET). Ein Sysmon-Netzwerkereignis (`EID 3`) oder Wazuh-Alert für `192.168.42.100` entstand **nicht**, da Nmap bei `-sS` nach `SYN-ACK` per `RST` abbricht, ohne den TCP-Handshake abzuschließen.
 
   
 
@@ -150,35 +150,35 @@ Jede Aktivität wurde entlang folgender Kette geprüft:  
 
 * **Zeitpunkt & Beleg Scan-Start:**
 
-  * Clients (`.30`, `.31`): `10.12.2026`, `13:50:24` (`+01:00`) / Nmap-Start `13:51 +0100` (Laufzeit: `6,69` s)
+  * Clients (`.30`, `.31`): `10.12.2026`, `13:50:24` (`+01:00`) / Nmap-Start `13:51 +0100` (Laufzeit: `6,69` s)
 
-  * DC-01 (`.40`): `10.12.2026`, `13:53:32` (`+01:00`) / Nmap-Start `13:53 +0100` (Laufzeit: `6,77` s); im Archiv (`Agent 006`, Rule `5402`) um `2026-12-10T12:53:49.704Z` (`13:53:49 +01:00`) belegt
+  * DC-01 (`.40`): `10.12.2026`, `13:53:32` (`+01:00`) / Nmap-Start `13:53 +0100` (Laufzeit: `6,77` s); im Archiv (`Agent 006`, Rule `5402`) um `2026-12-10T12:53:49.704Z` (`13:53:49 +01:00`) belegt
 
 * **Befehle:**
 
-  * `sudo nmap -sV -n --reason -p 135 -oA ND-003_Service_Discovery_Clients 192.168.42.30 192.168.42.31`
+  * `sudo nmap -sV -n --reason -p 135 -oA ND-003_Service_Discovery_Clients 192.168.42.30 192.168.42.31`
 
-  * `sudo nmap -sV -n --reason -p 53,88,135,139,389,445,464,593,636,3268,3269,5985 -oA ND-003_Service_Discovery_DC01 192.168.42.40`
+  * `sudo nmap -sV -n --reason -p 53,88,135,139,389,445,464,593,636,3268,3269,5985 -oA ND-003_Service_Discovery_DC01 192.168.42.40`
 
 * **Erkannte Dienste & Versionen (`syn-ack`, `ttl 128`, Windows):**
 
-  * **192.168.42.30 (`00:0C:29:AD:6B:4E`):** `135/tcp` (`msrpc`) – Microsoft Windows RPC
+  * **192.168.42.30 (`00:0C:29:AD:6B:4E`):** `135/tcp` (`msrpc`) - Microsoft Windows RPC
 
-  * **192.168.42.31 (`00:0C:29:20:04:14`):** `135/tcp` (`msrpc`) – Microsoft Windows RPC
+  * **192.168.42.31 (`00:0C:29:20:04:14`):** `135/tcp` (`msrpc`) - Microsoft Windows RPC
 
-  * **DC-01 / `192.168.42.40` (`00:0C:29:36:EA:BE`):**
+  * **DC-01 / `192.168.42.40` (`00:0C:29:36:EA:BE`):**
 
-    * Identifiziert: `53/tcp` (Simple DNS Plus), `88/tcp` (Microsoft Windows Kerberos, Serverzeit `12:53:53Z`), `135/tcp` (Microsoft Windows RPC), `139/tcp` (Microsoft Windows netbios-ssn), `389/tcp` & `3268/tcp` (Microsoft Windows Active Directory LDAP, Domain `purpleteamlab.test`, Site `Default-First-Site-Name`), `593/tcp` (Microsoft Windows RPC over HTTP 1.0), `5985/tcp` (Microsoft HTTPAPI httpd 2.0)
+    * Identifiziert: `53/tcp` (Simple DNS Plus), `88/tcp` (Microsoft Windows Kerberos, Serverzeit `12:53:53Z`), `135/tcp` (Microsoft Windows RPC), `139/tcp` (Microsoft Windows netbios-ssn), `389/tcp` & `3268/tcp` (Microsoft Windows Active Directory LDAP, Domain `purpleteamlab.test`, Site `Default-First-Site-Name`), `593/tcp` (Microsoft Windows RPC over HTTP 1.0), `5985/tcp` (Microsoft HTTPAPI httpd 2.0)
 
-    * Unbestätigt / gewrappt: `445/tcp` (`microsoft-ds?`), `464/tcp` (`kpasswd5?`), `636/tcp` (`tcpwrapped`), `3269/tcp` (`tcpwrapped`)
+    * Unbestätigt / gewrappt: `445/tcp` (`microsoft-ds?`), `464/tcp` (`kpasswd5?`), `636/tcp` (`tcpwrapped`), `3269/tcp` (`tcpwrapped`)
 
 * **Telemetrie & Detection (`DC01` / `Agent 008`):**
 
-  * **Sysmon Event ID 3** (`NetworkConnect`, `utcTime`: `2026-12-10 12:53:53.027` / `13:53:53 +01:00`) von `192.168.42.100:47192` auf `192.168.42.40:5985` (`tcp`, `initiated: false`, `Image: System`).
+  * **Sysmon Event ID 3** (`NetworkConnect`, `utcTime`: `2026-12-10 12:53:53.027` / `13:53:53 +01:00`) von `192.168.42.100:47192` auf `192.168.42.40:5985` (`tcp`, `initiated: false`, `Image: System`).
 
-  * **Wazuh-Regel `92110` (Level `4`):** *"Detected WinRM activity from 192.168.42.100 to 192.168.42.40"* (`MITRE T1021.006` / `T1021`).
+  * **Wazuh-Regel `92110` (Level `4`):** *"Detected WinRM activity from 192.168.42.100 to 192.168.42.40"* (`MITRE T1021.006` / `T1021`).
 
-  * **Einordnung:** Durch den vollständigen Verbindungsaufbau und die Service-Probes bei `-sV` entstand auf `DC01` erstmals zielseitige Netzwerk- und Detection-Telemetrie.
+  * **Einordnung:** Durch den vollständigen Verbindungsaufbau und die Service-Probes bei `-sV` entstand auf `DC01` erstmals zielseitige Netzwerk- und Detection-Telemetrie.
 
   
 
@@ -194,25 +194,25 @@ Jede Aktivität wurde entlang folgender Kette geprüft:  
 
 * **Befehle:**
 
-  * `dig @192.168.42.40 purpleteamlab.test SOA +time=2 +tries=1`
+  * `dig @192.168.42.40 purpleteamlab.test SOA +time=2 +tries=1`
 
-  * `dig @192.168.42.40 _ldap._tcp.dc._msdcs.purpleteamlab.test SRV +time=2 +tries=1`
+  * `dig @192.168.42.40 _ldap._tcp.dc._msdcs.purpleteamlab.test SRV +time=2 +tries=1`
 
-  * `dig @192.168.42.40 _kerberos._tcp.purpleteamlab.test SRV +time=2 +tries=1`
+  * `dig @192.168.42.40 _kerberos._tcp.purpleteamlab.test SRV +time=2 +tries=1`
 
 * **Erhaltene DNS- & AD-Informationen (UDP/53, `NOERROR`, `aa`):**
 
-  * **Zone / DC-Hostname:** `purpleteamlab.test` wird autoritativ durch `dc01.purpleteamlab.test.` (`192.168.42.40`) bedient (`SOA` Serial `70`, `hostmaster.purpleteamlab.test.`).
+  * **Zone / DC-Hostname:** `purpleteamlab.test` wird autoritativ durch `dc01.purpleteamlab.test.` (`192.168.42.40`) bedient (`SOA` Serial `70`, `hostmaster.purpleteamlab.test.`).
 
-  * **LDAP SRV:** `_ldap._tcp.dc._msdcs.purpleteamlab.test` ➔ `dc01.purpleteamlab.test.:389` (Prio `0`, Weight `100`).
+  * **LDAP SRV:** `_ldap._tcp.dc._msdcs.purpleteamlab.test` -> `dc01.purpleteamlab.test.:389` (Prio `0`, Weight `100`).
 
-  * **Kerberos SRV:** `_kerberos._tcp.purpleteamlab.test` ➔ `dc01.purpleteamlab.test.:88` (Prio `0`, Weight `100`).
+  * **Kerberos SRV:** `_kerberos._tcp.purpleteamlab.test` -> `dc01.purpleteamlab.test.:88` (Prio `0`, Weight `100`).
 
 * **Telemetrie & Detection (`DC01` / `Agent 008` & `Kali` / `Agent 006`):**
 
-  * **Zielseite (`DC01`, Agent `008`):** Im Zeitraum `14:08:50`–`14:10:45` CET lagen 8 Archiveinträge vor – ausschließlich reguläre Windows-Logon-/Logoff-Events ohne Bezug zu `192.168.42.100` oder UDP/53.
+  * **Zielseite (`DC01`, Agent `008`):** Im Zeitraum `14:08:50`-`14:10:45` CET lagen 8 Archiveinträge vor - ausschließlich reguläre Windows-Logon-/Logoff-Events ohne Bezug zu `192.168.42.100` oder UDP/53.
 
-  * **Quellseite (`Kali`, Agent `006`):** Im selben Zeitraum 6 Archiveinträge (`CRON`/`systemd` – `phpsessionclean.service`), kein Audit-/Command-Log der unprivilegierten `dig`-Aufrufe.
+  * **Quellseite (`Kali`, Agent `006`):** Im selben Zeitraum 6 Archiveinträge (`CRON`/`systemd` - `phpsessionclean.service`), kein Audit-/Command-Log der unprivilegierten `dig`-Aufrufe.
 
   
 
@@ -224,43 +224,43 @@ Jede Aktivität wurde entlang folgender Kette geprüft:  
 
   
 
-* **F-001 Blind Spot bei Layer-2 Host Discovery (ARP-Sweep):**  
+* **F-001 Blind Spot bei Layer-2 Host Discovery (ARP-Sweep):**  
 
-  * **Beobachtung:** Ein unauthentifizierter ARP-Host-Scan im lokalen Subnetz (`ND-001`) bleibt auf Endpoint-Ebene (Windows Event Logs / Sysmon) unsichtbar und löst im Wazuh-SIEM keinen Alert aus.
+  * **Beobachtung:** Ein unauthentifizierter ARP-Host-Scan im lokalen Subnetz (`ND-001`) bleibt auf Endpoint-Ebene (Windows Event Logs / Sysmon) unsichtbar und löst im Wazuh-SIEM keinen Alert aus.
 
-  * **Auswirkung:** Aktive Hosts im Segment lassen sich ohne Endpoint-Telemetrie enumerieren.
+  * **Auswirkung:** Aktive Hosts im Segment lassen sich ohne Endpoint-Telemetrie enumerieren.
 
-  * **Gegenmaßnahme (Empfehlung):** Einsatz netzwerkbasierter Sensoren (z. B. Suricata/Zeek auf Span-Port/Gateway oder ARP-Watch/NAC) zur Erkennung von Layer-2-Reconnaissance.
-
-  
-
-* **F-002 Fehlende Endpoint-Telemetrie und Detection bei halboffenem TCP-SYN-Scan (`-sS`):**  
-
-  * **Beobachtung:** Der TCP-SYN-Portscan (`ND-002`) gegen `DC-01`, `Alice-PC` und `Bob-PC` erzeugte trotz aktiver Wazuh-Agents (`007`, `008`, `009`) und laufendem Sysmon weder ein Sysmon-Netzwerkereignis (`Event ID 3`) noch einen Detection-Alert im Wazuh-Dashboard. Lediglich auf dem überwachten Quellsystem (`Kali`, Agent `006`) wurde die `sudo`-Ausführung protokolliert.
-
-  * **Auswirkung:** Ein Angreifer auf einem nicht überwachten System kann offene Dienste und Domain-Controller-Rollen (`53`, `88`, `389`, `445`, `5985`) kartieren, ohne auf den Windows-Zielen eine SIEM-Warnung auszulösen.
-
-  * **Gegenmaßnahme (Empfehlung):** Aktivierung des Windows-Firewall-Droploggings (`pfirewall.log`) mit Weiterleitung an Wazuh sowie Ergänzung eines netzwerkbasierten IDS (z. B. Suricata) zur Erkennung von SYN-Scan-Mustern.
+  * **Gegenmaßnahme (Empfehlung):** Einsatz netzwerkbasierter Sensoren (z. B. Suricata/Zeek auf Span-Port/Gateway oder ARP-Watch/NAC) zur Erkennung von Layer-2-Reconnaissance.
 
   
 
-* **F-003 Auslösung der WinRM-Detection-Regel (`92110` / `T1021.006`) durch `nmap -sV`-Service-Probing:**  
+* **F-002 Fehlende Endpoint-Telemetrie und Detection bei halboffenem TCP-SYN-Scan (`-sS`):**  
 
-  * **Beobachtung:** Während des Service-Scans (`ND-003`, `nmap -sV`) gegen `DC-01` (`192.168.42.40`) erzeugte die aktive Service-Erkennung auf Port `5985/tcp` ein Sysmon-Netzwerkereignis (`Event ID 3`, Quelle `192.168.42.100:47192`) und löste auf `DC01` (`Agent 008`) Wazuh-Regel `92110` (Level `4`, *Detected WinRM activity*, `MITRE T1021.006`) aus – ohne dass eine tatsächliche WinRM-Sitzung oder Authentifizierung stattfand.
+  * **Beobachtung:** Der TCP-SYN-Portscan (`ND-002`) gegen `DC-01`, `Alice-PC` und `Bob-PC` erzeugte trotz aktiver Wazuh-Agents (`007`, `008`, `009`) und laufendem Sysmon weder ein Sysmon-Netzwerkereignis (`Event ID 3`) noch einen Detection-Alert im Wazuh-Dashboard. Lediglich auf dem überwachten Quellsystem (`Kali`, Agent `006`) wurde die `sudo`-Ausführung protokolliert.
 
-  * **Auswirkung:** Service-Discovery-Probes können Alerts für *Lateral Movement* (`T1021.006`) auslösen und im SOC Fehlalarme erzeugen oder echte WinRM-Zugriffe überlagern.
+  * **Auswirkung:** Ein Angreifer auf einem nicht überwachten System kann offene Dienste und Domain-Controller-Rollen (`53`, `88`, `389`, `445`, `5985`) kartieren, ohne auf den Windows-Zielen eine SIEM-Warnung auszulösen.
 
-  * **Gegenmaßnahme (Empfehlung):** Kontextprüfung in Detection-Regeln schärfen (Korrelation mit HTTP-/WinRM-Payloads oder Authentifizierungs-/Session-Events) und `nmap -sV`-Probes im SOC-Kontext als Scan-Signatur einordnen.
+  * **Gegenmaßnahme (Empfehlung):** Aktivierung des Windows-Firewall-Droploggings (`pfirewall.log`) mit Weiterleitung an Wazuh sowie Ergänzung eines netzwerkbasierten IDS (z. B. Suricata) zur Erkennung von SYN-Scan-Mustern.
 
   
 
-* **F-004 Fehlende Telemetrie bei unauthentifizierter DNS- und AD-SRV-Discovery (`ND-004`):**  
+* **F-003 Auslösung der WinRM-Detection-Regel (`92110` / `T1021.006`) durch `nmap -sV`-Service-Probing:**  
 
-  * **Beobachtung:** Gezielte `dig`-Abfragen (`SOA`, `_ldap._tcp.dc._msdcs.purpleteamlab.test SRV`, `_kerberos._tcp.purpleteamlab.test SRV`) gegen `DC-01` (`192.168.42.40`, UDP/53) lieferten vollständige Informationen zu Zone, DC-Hostname (`dc01.purpleteamlab.test`) sowie LDAP- (`389/tcp`) und Kerberos-Diensten (`88/tcp`), ohne auf `DC01` (`Agent 008`) oder `Kali` (`Agent 006`) verwertbare Discovery- oder DNS-Query-Events zu hinterlassen.
+  * **Beobachtung:** Während des Service-Scans (`ND-003`, `nmap -sV`) gegen `DC-01` (`192.168.42.40`) erzeugte die aktive Service-Erkennung auf Port `5985/tcp` ein Sysmon-Netzwerkereignis (`Event ID 3`, Quelle `192.168.42.100:47192`) und löste auf `DC01` (`Agent 008`) Wazuh-Regel `92110` (Level `4`, *Detected WinRM activity*, `MITRE T1021.006`) aus - ohne dass eine tatsächliche WinRM-Sitzung oder Authentifizierung stattfand.
 
-  * **Auswirkung:** Ein Angreifer kann Active-Directory-Strukturen und kritische Dienste über unauthentifizierte DNS-Abfragen kartieren, ohne Endpoint- oder SIEM-Spuren zu erzeugen.
+  * **Auswirkung:** Service-Discovery-Probes können Alerts für *Lateral Movement* (`T1021.006`) auslösen und im SOC Fehlalarme erzeugen oder echte WinRM-Zugriffe überlagern.
 
-  * **Gegenmaßnahme (Empfehlung):** DNS-Query-/Analytical-Logging auf dem DNS-Server aktivieren oder netzwerkbasierte DNS-Telemetrie ergänzen und auffällige `SRV`- bzw. Zonenabfragen überwachen.
+  * **Gegenmaßnahme (Empfehlung):** Kontextprüfung in Detection-Regeln schärfen (Korrelation mit HTTP-/WinRM-Payloads oder Authentifizierungs-/Session-Events) und `nmap -sV`-Probes im SOC-Kontext als Scan-Signatur einordnen.
+
+  
+
+* **F-004 Fehlende Telemetrie bei unauthentifizierter DNS- und AD-SRV-Discovery (`ND-004`):**  
+
+  * **Beobachtung:** Gezielte `dig`-Abfragen (`SOA`, `_ldap._tcp.dc._msdcs.purpleteamlab.test SRV`, `_kerberos._tcp.purpleteamlab.test SRV`) gegen `DC-01` (`192.168.42.40`, UDP/53) lieferten vollständige Informationen zu Zone, DC-Hostname (`dc01.purpleteamlab.test`) sowie LDAP- (`389/tcp`) und Kerberos-Diensten (`88/tcp`), ohne auf `DC01` (`Agent 008`) oder `Kali` (`Agent 006`) verwertbare Discovery- oder DNS-Query-Events zu hinterlassen.
+
+  * **Auswirkung:** Ein Angreifer kann Active-Directory-Strukturen und kritische Dienste über unauthentifizierte DNS-Abfragen kartieren, ohne Endpoint- oder SIEM-Spuren zu erzeugen.
+
+  * **Gegenmaßnahme (Empfehlung):** DNS-Query-/Analytical-Logging auf dem DNS-Server aktivieren oder netzwerkbasierte DNS-Telemetrie ergänzen und auffällige `SRV`- bzw. Zonenabfragen überwachen.
 
   
 
@@ -268,11 +268,11 @@ Jede Aktivität wurde entlang folgender Kette geprüft:  
 
   
 
-## 5. Abschlussfazit – Gesamtübersicht ND-001 bis ND-004
+## 5. Abschlussfazit - Gesamtübersicht ND-001 bis ND-004
 
   
 
-| Test-ID | Aktivität & Methode | Angreifer-Ergebnis (Kali) | Quell-Telemetrie (`Agent 006`) | Ziel-Telemetrie (`007`–`009`) | Wazuh Detection / Rule | Kernerkenntnis |
+| Test-ID | Aktivität & Methode | Angreifer-Ergebnis (Kali) | Quell-Telemetrie (`Agent 006`) | Ziel-Telemetrie (`007`-`009`) | Wazuh Detection / Rule | Kernerkenntnis |
 
 |---|---|---|---|---|---|---|
 
@@ -280,13 +280,13 @@ Jede Aktivität wurde entlang folgender Kette geprüft:  
 
 | **ND-002** | Port Discovery (`nmap -sS`) | Clients: `135/tcp`; DC-01: 12 offene AD-Ports | `sudo`-Log verifiziert (`17:18:31.822Z`, Rule `5402`) | Kein Sysmon `EID 3` (halboffener Scan ohne Handshake) | Keine | Halboffene SYN-Scans bleiben ohne Firewall-Droplog/NIDS unsichtbar (`F-002`). |
 
-| **ND-003** | Service Discovery (`nmap -sV`) | Dienste, Banner, Domain & Serverzeit erkannt | `sudo`-Log verifiziert (`12:53:49.704Z`, Rule `5402`) | Sysmon `EID 3` auf `DC01` (`5985/tcp` von `.100:47192`) | **Rule `92110`** (Level 4, `T1021.006`) | Erst aktive Service-Probes lösen EID 3 & Rule-Treffer aus – inkl. False-Positive-Kontext (`F-003`). |
+| **ND-003** | Service Discovery (`nmap -sV`) | Dienste, Banner, Domain & Serverzeit erkannt | `sudo`-Log verifiziert (`12:53:49.704Z`, Rule `5402`) | Sysmon `EID 3` auf `DC01` (`5985/tcp` von `.100:47192`) | **Rule `92110`** (Level 4, `T1021.006`) | Erst aktive Service-Probes lösen EID 3 & Rule-Treffer aus - inkl. False-Positive-Kontext (`F-003`). |
 
 | **ND-004** | DNS & AD Discovery (`dig`, UDP/53) | `SOA`, LDAP- (`389`) & Kerberos-SRV (`88`) erhalten | Keine `dig`-Spur (unprivilegierter Aufruf) | Kein DNS-/Sysmon-Event zu `.100` | Keine | Unauthentifizierte DNS-/AD-Aufklärung ist ohne DNS-Query-Logging blind (`F-004`). |
 
   
 
-**Gesamtfazit für das Detection Engineering in LAB-00:**  
+**Gesamtfazit für das Detection Engineering in LAB-00:**  
 
 Eine rein hostbasierte Überwachung mit Standard-Windows-Logs und Sysmon reicht für die frühzeitige Erkennung von Netzwerk-Reconnaissance nicht aus: Von vier typischen Discovery-Schritten war auf den Zielsystemen nur **ein einziger Probe (`ND-003`, Port `5985/tcp`)** sichtbar. Um die Aufklärungsphase zuverlässig abzudecken, sind drei gezielte Verbesserungen sinnvoll: (1) **Netzwerksensorik (Suricata/Zeek)** für ARP-, SYN-Scan- und DNS-Traffic, (2) **Windows-Firewall-Droplogging** für verworfene Portscan-Pakete sowie (3) **DNS-Query-Logging** auf dem Domain Controller.
 
@@ -310,7 +310,7 @@ Eine rein hostbasierte Überwachung mit Standard-Windows-Logs und Sysmon reicht 
 
 | **E-003** | Nmap Host-Discovery-Output (`ND-001_Host_Discovery.*`) | Kali Linux | Gesichert |
 
-| **E-004** | Wazuh Agent Overview & Keepalives (`006`–`009`) | Wazuh Dashboard | Gesichert |
+| **E-004** | Wazuh Agent Overview & Keepalives (`006`-`009`) | Wazuh Dashboard | Gesichert |
 
 | **E-005** | Wazuh Archiv-Events (`EID 22`, `EID 7` für Agent `009`) | `wazuh-archives-4.x-2026.12.09` | Gesichert |
 
@@ -318,7 +318,7 @@ Eine rein hostbasierte Überwachung mit Standard-Windows-Logs und Sysmon reicht 
 
 | **E-007** | Kali `sudo`-Archiveintrag (`17:18:31.822Z`, Rule `5402`, Agent `006`) | `wazuh-archives-4.x-2026.12.09` | Gesichert |
 
-| **E-008** | Threat-Hunting- & Alert-Prüfung (`ND-002` Fenster `18:18`–`18:21` CET) | Wazuh Dashboard (`007`, `008`, `009`) | Gesichert |
+| **E-008** | Threat-Hunting- & Alert-Prüfung (`ND-002` Fenster `18:18`-`18:21` CET) | Wazuh Dashboard (`007`, `008`, `009`) | Gesichert |
 
 | **E-009** | Nmap Service-Discovery-Outputs (`ND-003_Service_Discovery_Clients.*` & `_DC01.*`) | Kali Linux | Gesichert |
 
@@ -328,4 +328,4 @@ Eine rein hostbasierte Überwachung mit Standard-Windows-Logs und Sysmon reicht 
 
 | **E-012** | DNS- & AD-SRV-Abfragen (`ND-004_DNS_Discovery.txt`, `dig` `SOA`/`SRV`) | Kali Linux | Gesichert |
 
-| **E-013** | Threat-Hunting-Prüfung (`ND-004` Fenster `14:08:50`–`14:10:45` CET, `Agent 006` & `008`) | `wazuh-archives-4.x-2026.12.10` | Gesichert |
+| **E-013** | Threat-Hunting-Prüfung (`ND-004` Fenster `14:08:50`-`14:10:45` CET, `Agent 006` & `008`) | `wazuh-archives-4.x-2026.12.10` | Gesichert |

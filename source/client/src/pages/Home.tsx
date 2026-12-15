@@ -9,7 +9,6 @@ import {
   ArrowUpRight,
   BookOpenCheck,
   Check,
-  ChevronRight,
   CircleDot,
   Command,
   ExternalLink,
@@ -73,6 +72,12 @@ export default function Home() {
     if (twitterDescription) twitterDescription.content = copy.metaDescription;
     window.dispatchEvent(new CustomEvent("portfolio-language-change", { detail: language }));
   }, [language, copy]);
+
+  useEffect(() => {
+    const targetId = window.location.hash.slice(1);
+    if (!targetId) return;
+    requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView());
+  }, []);
 
   const playTerminalClick = () => {
     if (!terminalSoundEnabled) return;
@@ -165,13 +170,19 @@ export default function Home() {
           </div>
         </section>
 
-        <ProjectSection projects={copy.projects} platformImage={platformImage} language={language} />
-
-        <section className="case-studies-section" aria-label={copy.projects.casesLabel}>{copy.caseStudies.map((caseStudy, index) => <article id={`case-${caseStudy.id}`} className="case-study" key={caseStudy.id}><div className="case-study-head"><SectionMarker number={String(index).padStart(2, "0")} label={caseStudy.kind} language={language} /><a href="#projects">{copy.projects.marker} <ChevronRight size={14} /></a></div><div className="case-study-title"><h2>{caseStudy.title}</h2><p>{caseStudy.lead}</p></div><div className="case-study-grid"><section><span className="case-label">{language === "de" ? "UMGEBUNG" : "ENVIRONMENT"}</span><ul className="case-environment">{caseStudy.environment.map((item) => <li key={item}>{item}</li>)}</ul></section><section><span className="case-label">{caseStudy.scenarioTitle}</span><p>{caseStudy.scenario}</p></section><section><span className="case-label">{caseStudy.methodTitle}</span><p>{caseStudy.method}</p></section><section><span className="case-label">{caseStudy.findingsTitle}</span><p>{caseStudy.findings}</p></section></div><div className="case-study-bottom"><div><span className="case-label">{language === "de" ? "FALLAKTEN-FOKUS" : "CASE FILE FOCUS"}</span><ul className="case-lessons">{caseStudy.lessons.map((lesson) => <li key={lesson}>{lesson}</li>)}</ul></div><aside><span className="case-label">{language === "de" ? "WERKZEUGE" : "TOOLS"}</span><ul className="tag-list">{caseStudy.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul></aside></div></article>)}</section>
+        <ProjectSection projects={copy.projects} platformImage={platformImage} />
 
         <section id="skills" className="content-section skills-section"><div className="section-heading skills-heading"><SectionMarker number="02" label={copy.skills.marker} language={language} /><div><h2>{copy.skills.heading[0]}<br /><i>{copy.skills.heading[1]}</i></h2><p>{copy.skills.intro}</p></div></div><div className="skill-layout"><div className="skills-matrix">{copy.skills.items.map(([category, detail, level], index) => <div className="skill-row" key={category}><div className="skill-index">0{index + 1}</div><div className="skill-label"><strong>{category}</strong><span>{detail}</span></div><div className="skill-meter" aria-label={`${category}: ${level}%`}><i style={{ width: `${level}%` }} /></div><b className="skill-level">{level}</b></div>)}</div><aside className="skills-note"><div className="note-icon"><Activity size={22} /></div><p>{copy.skills.note}</p><div><span>{copy.skills.status}</span><b><Check size={15} />{copy.skills.active}</b></div></aside></div></section>
 
-        <section id="learning" className="learning-section"><div className="section-heading"><SectionMarker number="03" label={copy.learning.marker} language={language} /><div><h2>{copy.learning.heading[0]}<br /><i>{copy.learning.heading[1]}</i></h2><p>{copy.learning.intro}</p></div></div><div className="learning-timeline">{copy.learning.items.map((item, index) => <article className="learning-item" key={item.title}><div className="learning-node"><span>0{index + 1}</span><i /></div><div className="learning-meta"><span>{item.date}</span><b className={item.status.toLowerCase().includes("planned") || item.status.toLowerCase().includes("geplant") ? "is-planned" : ""}>{item.status}</b></div><div><h3>{item.title}</h3><p>{item.detail}</p></div><BookOpenCheck size={20} /></article>)}</div></section>
+        <section id="learning" className="learning-section">
+          <div className="section-heading"><SectionMarker number="03" label={copy.learning.marker} language={language} /><div><h2>{copy.learning.heading[0]}<br /><i>{copy.learning.heading[1]}</i></h2><p>{copy.learning.intro}</p></div></div>
+          <div className="learning-timeline">{copy.learning.items.map((item, index) => <article className="learning-item" key={item.title}>
+            <div className="learning-node"><span>{String(index + 1).padStart(2, "0")}</span><i /></div>
+            <div className="learning-meta"><span>{item.date}</span><b className={item.status.toLowerCase().includes("planned") || item.status.toLowerCase().includes("geplant") ? "is-planned" : ""}>{item.status}</b></div>
+            <div className="learning-item-copy"><h3>{item.title}</h3><p>{item.detail}</p>{"href" in item && item.href && <a className="learning-item-link" href={item.href}>{copy.learning.openCaseFile}<ArrowUpRight size={14} /></a>}</div>
+            <BookOpenCheck size={20} />
+          </article>)}</div>
+        </section>
 
         <section id="writing" className="content-section writing-section"><div className="section-heading"><SectionMarker number="04" label={copy.writing.marker} language={language} /><div><h2>{copy.writing.heading[0]}<br /><i>{copy.writing.heading[1]}</i></h2><p>{copy.writing.intro}</p></div></div><div className="article-list">{copy.writing.items.map((article, index) => <a className="article-row" href="#contact" key={article.title}><span className="article-number">0{index + 1}</span><div><span className="article-type">{article.type}</span><h3>{article.title}</h3><p>{article.description}</p></div><span className="article-time">{article.readTime}</span><ArrowUpRight className="article-arrow" size={21} /></a>)}</div></section>
       </main>
