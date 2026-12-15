@@ -99,12 +99,13 @@ export default function Home() {
 
   const submitContact = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const form = event.currentTarget;
     if (!hasFormspreeEndpoint()) { setFormStatus("setup"); return; }
     setFormStatus("sending");
     try {
-      const response = await fetch(formspreeEndpoint, { method: "POST", body: new FormData(event.currentTarget), headers: { Accept: "application/json" } });
+      const response = await fetch(formspreeEndpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
       if (!response.ok) throw new Error("Form submission failed");
-      event.currentTarget.reset();
+      form.reset();
       setFormStatus("sent");
     } catch {
       setFormStatus("error");
