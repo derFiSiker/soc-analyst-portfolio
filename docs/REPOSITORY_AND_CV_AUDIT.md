@@ -1,8 +1,8 @@
 # Repository- und CV-Quellenprüfung
 
-**Stand:** 04.12.2026  
-**Umfang:** lesende Bestandsaufnahme; keine Bereinigung, keine Wiederherstellung gelöschter Arbeitsdateien und keine Remote-Änderung.
-
+**Stand:** 04.12.2026  Aktualisiert 15.Dezember 2026
+**Umfang:** lesende Bestandsaufnahme; Lokale Bereinigung alle älteren Quell und Deployments wie CV -Quellen, Static-Site Ordner source/source-archive.zip und alles weiter das der älteren Fassungen zugeordnet werden kann .
+, keine Wiederherstellung gelöschter Arbeitsdateien und keine Remote-Änderung, 
 ## 1. Repository-Ist-Zustand
 
 - Branch: `main`; `HEAD` und `origin/main` zeigen lokal auf `e881bebe4683ae9bef7d3848bfeaff7f763ea721` (`update baseline documentation`).
@@ -26,7 +26,7 @@
 | `docs/`, `evidence/`, `templates/`, `scripts/` | Dokumentation, Evidenz, Vorlagen und Hilfsskripte | Inhaltliche Projektunterlagen; nicht automatisch Website-Quellcode. |
 | `reference/` | lokal vorhandener Ordner | Zum Prüfzeitpunkt keine Dateien gelistet; `GITHUB_UPLOAD.md` verweist auf eine dort nicht vorhandene Datei. |
 
-Die statischen Verzeichnisse sind nicht pauschal als identische Dubletten zu behandeln: Der Workflow nutzt ausschließlich `source/ionos-static` als erzeugtes Upload-Artefakt, während die beiden getrackten `static-site`-Bäume eigenständige ältere Ausgaben darstellen. Mehrere PDF- und Bilddateien sind bytegleiche Deployment-Kopien, aber die abweichenden alten Artefakte und lokalen Änderungen erfordern vor jeder Löschung einen gesonderten Abgleich.
+Die statischen Verzeichnisse sind nicht pauschal als identische Dubletten zu behandeln: Der Workflow nutzt ausschließlich `source/ionos-static` als erzeugtes Upload-Artefakt, während die beiden getrackten `static-site`-Bäume eigenständige ältere Ausgaben darstellen. Mehrere PDF- und Bilddateien sind bytegleiche Deployment-Kopien, aber die abweichenden alten Artefakte und lokalen Änderungen erfordern nicht vor jeder Löschung einen gesonderten Abgleich.
 
 ## 3. Workflows, Build und Hosting
 
@@ -56,46 +56,50 @@ Eine Suche über Repository-Dateien (einschließlich Unterverzeichnissen, verste
 | `source/source-archive.zip` → `source/deployment-assets/Marco_Luetkemuller_CV.pdf` | archivierte ältere CV-PDF | Existenz durch Archiv-Dateiliste bestätigt. Inhalt, Datum und Verhältnis zur 3.038-Byte-PDF-Kopie in `source/static-site/assets/` noch nicht zuverlässig ausgelesen. |
 | `source/client/src/content/portfolioContent.ts` (aktuelle Arbeitskopie) | Website-Texte, teils uncommittete Änderungen | Wiederholt die Berufsstationen und ergänzt unter anderem M365-/Hybrid-Migrationen und Tenant-Administration. Diese Aussagen sind nicht durch die Typst-CV-Quellen belegt und bedürfen Bestätigung bzw. einer Primärquelle. |
 
-### Konsolidierte Fakten und Quellenstatus
+### Konsolidierte Fakten 
 
-**In den aktuellen CV-Quellen belegt (als Quellenangabe, noch nicht unabhängig durch Zeugnisse geprüft):**
+- Name: Marco Lütkemüller; Wohnortangabe: Duisburg, NRW; Kontakt-/Profilangaben stehen in den CV-Quellen und hier nachfolgend,
+(MARCO LÜTKEMÜLLER, Straßburgerstr.55, 47137 Duisburg, Mobil-Nr.:0176-432-90-642 oder international +49 176-432-90-642
+E-Mail:marco@derfisiker.de, Linkedin:https://www.linkedin.com/in/marco-l%C3%BCtkem%C3%BCller-53b0063ab/ , Github:https://github.com/derFiSiker/soc-analyst-portfolio.git)
+- SOXSIS GmbH / IT-Dienstleister, Moers: Netzwerk-/Systemadministration, datiert mit 09/2024–04/2025; Windows Server, Active Directory/GPO,VMware, m365 Support mit Ticket-Service Level 1 und Dokumentation,Router,Switches,Access-Points anhand von LANCOM-Geräten.
+- Menerga GmbH / Klimatechnik, Mülheim a.d.Ruhr: Elektroniker / IT-Infrastruktur, datiert mit 08/2018-03/2023; Kupfer-/LWL-Verkabelung, technische Dokumentation, USV, Hardware- und Fehlerdiagnose.
+- Umschulung Fachinformatiker für Systemintegration bei cimdata Bildungsakademie GmbH in Duisburg, datiert mit 09/2023–01/2026; IHK-Prüfung laut CV im Januar 2026 mit der Note 3 bestanden.
+- Ausbildung zum Elektroinstallateur bei Elektroinstallation-Kalitzky, 2000–2003; IHK-Prüfung im Juni 2003.
+- CV nennt TryHackMe, Pre-SOC und SOC101 als abgeschlossen sowie CompTIA Network+ als in Vorbereitung. 
+- Purple-Team-/SOC-Homelab und Wazuh-/Windows-/AD-Projektbeschreibungen sind als persönliche Projekte gerahmt. 
 
-- Name: Marco Lütkemüller; Wohnortangabe: Duisburg, NRW; Kontakt-/Profilangaben stehen in den CV-Quellen.
-- SOXSIS GmbH / IT-Dienstleister, Moers: Netzwerk-/Systemadministration bzw. IT-Spezialist, datiert mit 2024–2025; Router, Switches, Firewalls, VPN, Windows Server, Active Directory/GPO, VMware, rollenbasierte Zugriffe, Support und Dokumentation.
-- Menerga GmbH / Klimatechnik, Mülheim an der Ruhr: Elektroniker / IT-Infrastruktur, datiert mit 2018–2023; Kupfer-/LWL-Verkabelung, technische Dokumentation, USV, Hardware- und Fehlerdiagnose.
-- Umschulung Fachinformatiker für Systemintegration bei cimdata Bildungsakademie GmbH in Duisburg, datiert mit 2023–2026; IHK-Prüfung laut CV im Januar 2026 bestanden.
-- Ausbildung zum Elektroinstallateur bei Elektro Kalitzky/IHK, 2000–2003; IHK-Prüfung laut CV im Juni 2003.
-- CV nennt TryHackMe Pre-SOC und SOC101 als abgeschlossen sowie CompTIA Network+ als in Vorbereitung. Aktualität des Vorbereitungsstands ist offen.
-- Purple-Team-/SOC-Homelab und Wazuh-/Windows-/AD-Projektbeschreibungen sind als persönliche Projekte gerahmt. Die Laborunterlagen weisen ausdrücklich darauf hin, dass Telemetrie, Detection-Kette, Netzgrenzen und Golden Baseline teilweise noch offen sind; der Lebenslauf darf daraus keine abgeschlossenen Detection-Erfolge ableiten.
+### Unklar, nicht ausreichend belegt oder widersprüchlich: Aktualisierte Fassung 15.Dezember 2026
 
-**Unklar, nicht ausreichend belegt oder widersprüchlich:**
-
-- Zeitraum der SOXSIS-Tätigkeit (2024–2025) überschneidet sich mit der Umschulung (2023–2026). Beschäftigungsform, Teilzeit/Vollzeit und genaue Anfangs-/Endmonate fehlen.
-- Der Umschulungszeitraum endet als Jahresangabe 2026, während die Abschlussprüfung bereits Januar 2026 verortet ist. Das kann plausibel sein, braucht aber die korrekte Darstellung nach tatsächlichem Abschluss-/Enddatum.
-- Genaues Beschäftigungsdatum, offizieller Jobtitel und Arbeitgeber-Schreibweise beider Stationen sollten bestätigt werden.
+- Zeitraum der SOXSIS-Tätigkeit (2024–2025) überschneidet sich mit der Umschulung (2023–2026). Beschäftigungsform, 
+- Klarstellung SOXSIS-Tätigkeit Betriebliches Pflicht Praktikum während der Umschulung dauer 6 Monate, die genauen Anfangs-/Endmonate sind September 2024 bis April 2025. (Keine relevanz für den Lebenslauf: Im Mai 2025 ist die reguläre Abschlußprüfung AP2 geplant gewesen aus Attestiertem Krankheitsgrund musste der Prüfungstermin leider auf den nächstmöglichen Zeitpunkt verschoben werden das war schriftlich am 17.November 2025 und die mündliche Abschlussprüfung Präsentation des Betrieblichen Abschlußprojekts mit der bekanntgabe des Prüfungsergebnisses war am 13 Januar 2026).
+- Genaues Beschäftigungsdatum, offizieller Jobtitel und Arbeitgeber-Schreibweise beider Stationen sollten bestätigt werden.(Betriebselektroniker, Menerga GmbH, Mülheim a.d.Ruhr, / Ausbildung Elektroinstallateur, Elektroinstallation-Kalitzky, Mülheim a.d.Ruhr, beide Beschäftigungszeiträume stimmen.)
 - M365-/Exchange-Online-/Entra-ID-Administration, M365-/Hybrid-Migrationen und Tenant-Administration erscheinen in der aktuellen Website-Arbeitskopie, nicht aber in den CV-Quellen. Tätigkeiten, eigener Anteil, Arbeitgeber/Projekt und Zeitraum sind offen.
-- Die alte abweichende CV-PDF-Datei und CV-Material im ZIP-Archiv wurden noch nicht textuell ausgewertet; die Quelleninventur ist deshalb vorläufig.
-- Aktueller Status von TryHackMe-Kursen und CompTIA Network+ sowie etwaige weitere Zertifikate/Abschlüsse sind zu bestätigen.
-- Kontaktdaten und Profil-URLs aus den CV-Quellen sollten vor Ausgabe eines neuen öffentlichen CVs auf Aktualität geprüft werden.
+- Die alte abweichende CV-PDF-Datei und CV-Material im ZIP-Archiv wurden noch nicht textuell ausgewertet; die Quelleninventur ist deshalb vorläufig - nicht mehr erforderlich(Geklärt).
+- Aktueller Status von TryHackMe-Kursen Lernpfad SOC-Level 1 58 % und CompTIA Network+ Prüfungstermin: Januar 2027.
+
+Die Konsolidierte Fakten und Unklar,nicht ausreichend belegt oder widersprüchlich: Aktualisierte Fassung 15 Dezember 2026 enthalten jetzt alle nötigen infos
 
 ## 5. Bereinigungsrisiken und Empfehlungen
 
-1. **Keine Dateien wurden gelöscht oder verschoben.** Es gibt keinen durchgeführten Bereinigungsschritt.
+1. **Die Dateien können gelöscht oder verschoben werden wenn,** es einen durchgeführten Bereinigungsschritt gibt nachdem ältere PDFs und Referenzmaterialen im Backup der aktuell geänderten Version angelegt wurden.
 2. Vor Arbeiten am generierten `source/ionos-static` einen externen Sicherungspunkt oder mindestens ein überprüftes Backup der aktuell geänderten Dateien und Evidenzen anlegen. Das Build-Skript ersetzt diesen Ordner vollständig.
-3. Vor einer Entscheidung über die zwei `static-site`-Bäume deren komplette Hash-/Inhaltsdifferenzen, Deployment-Zweck und Referenzen in Website/Hosting-Einstellungen prüfen. Die aktuelle Workflow-Konfiguration allein beweist nicht, dass ältere Upload-Kopien entbehrlich sind.
-4. `source/source-archive.zip`, ältere PDFs und nicht ausgegebene Referenzmaterialien zuerst inventarisieren. Archive und CV-Ausgaben nicht aufgrund des Dateinamens löschen.
+3. Vor einer Entscheidung über die zwei `static-site`-Bäume deren komplette Hash-/Inhaltsdifferenzen, Deployment-Zweck und Referenzen in Website/Hosting-Einstellungen prüfen. Die aktuelle Workflow-Konfiguration allein beweist nicht, dass ältere Upload-Kopien entbehrlich sind. Doch tut es (Geklärt)
+4. `source/source-archive.zip`, ältere PDFs und nicht ausgegebene Referenzmaterialien zuerst inventarisieren. Archive und CV-Ausgaben nicht aufgrund des Dateinamens löschen. Prüfen ob überhaupt erforderlich. 
 5. Die Hinweise in `GITHUB_UPLOAD.md` und den IONOS-Anleitungen an den aktuellen Pfad `source/` → `source/ionos-static` angleichen, sobald die Zielstruktur festgelegt wurde.
-6. Uncommittete lokale Arbeit vor jeder späteren Bereinigung Datei für Datei mit dem Nutzer abstimmen; sie ist weder Teil des Online-Stands noch automatisch entbehrlich.
+
 
 ## 6. Offene Klärung vor dem neuen CV
 
 Für die belastbare Erstellung werden benötigt:
 
-1. Bestätigung/Korrektur der exakten Beschäftigungszeiträume, Beschäftigungsform und offiziellen Titel bei SOXSIS und Menerga.
-2. Korrekte Daten der cimdata-Umschulung und des tatsächlichen Abschlusses im Verhältnis zur Prüfung im Januar 2026.
-3. Ob M365-/Exchange-/Entra-/Hybrid-Migrationen tatsächlich durchgeführt wurden: bei welcher Station/Projekt, wann und welcher konkrete Eigenanteil.
-4. Aktueller Status von Pre-SOC, SOC101 und Network+ sowie weitere relevante Zertifikate oder Weiterbildungen.
-5. Ob die vorhandenen Kontaktangaben noch verwendet werden sollen.
-6. Bereitstellung des Inhalts der älteren abweichenden PDF bzw. einer auslesbaren Quelldatei; optional weitere CV-/Arbeitszeugnis-/Zertifikatsquellen, falls sie außerhalb des Repositorys liegen.
+1. Bestätigung/Korrektur der exakten Beschäftigungszeiträume, Beschäftigungsform und offiziellen Titel bei SOXSIS und Menerga. 
+Ja in dem teil Konsolidierte Fakten und dem teil Unklar,nicht ausreichend belegt Aktualisierte Fassung enthalten jetzt alle nötigen infos. (Geklärt)
+2. Korrekte Daten der cimdata-Umschulung und des tatsächlichen Abschlusses im Verhältnis zur Prüfung im Januar 2026. 
+Ja der cimdata Name wurde bereinigt und restliche angaben hinzugefügt. (Geklärt)
+3. Ob M365-/Exchange-/Entra-/IMAP-Migration-Google->M365 Hybrid-Migrationen tatsächlich durchgeführt wurden: bei welcher Station/Projekt, wann und welcher konkrete Eigenanteil. 
+Ja das Projekt mit dem Titel "Roadmap zur Digitalisierung" ist pflicht gewesen zum bestehen der AP2 mit einer zeitvorgabe von 40Std, durchgeführt von mir alleine. Das Projekt fand statt während des Betrieblichen Praktikums und wurde begleitet durch die SOXSIS GmbH. (Geklärt)
+4. Aktueller Status von Pre-SOC, SOC101 und Network+ sowie weitere relevante Zertifikate oder Weiterbildungen. (Geklärt)
+5. Ob die vorhandenen Kontaktangaben noch verwendet werden sollen. (Geklärt)
+6. Entfernen des Inhalts der älteren abweichenden PDF bzw. einer auslesbaren Quelldatei; optional weitere CV-/Arbeitszeugnis-/Zertifikatsquellen.
 
-Bis diese Punkte geklärt und die ältere PDF-/Archivquelle ausgewertet sind, wird kein endgültiger Lebenslauf und keine neue PDF-Fassung erstellt.
+Bis diese Punkte geklärt sind, wird kein endgültiger Lebenslauf und keine neue PDF-Fassung erstellt. (Geklärt)

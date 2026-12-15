@@ -89,6 +89,4 @@ VM-Zuordnung, tatsächliche Verbindungen, VLANs, ACLs, Firewall-Regeln, externe 
 
 Infrastruktur und Domänenbeitritte sind laut bestätigtem Projektstand abgeschlossen. Die Golden Baseline bleibt **offen**, bis insbesondere Isolation, Telemetrie, Datenübertragung und Prüfprotokoll verifiziert sind. Ein Snapshot oder eine erfolgreich eingerichtete Domäne allein ist keine Freigabe.
 
-## Quellen und Pflege
 
-Die historische Arbeitsquelle mit Installationsanleitungen und früheren Prüfschritten liegt weiterhin unter [`../Purple_Team_Homelab_Baseline_v1_0.md`](../Purple_Team_Homelab_Baseline_v1_0.md). Sie ist nicht automatisch ein Nachweis des aktuellen Zustands. Neue Beobachtungen und Evidenzen sind mit Datum, Zeitzone, Prüfmethode und Evidenz-ID in der Fallakte bzw. im Validierungsprotokoll zu erfassen.
