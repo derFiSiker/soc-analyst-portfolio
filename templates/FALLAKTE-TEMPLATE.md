@@ -1,3 +1,22 @@
+---
+# Front-Matter: wird von der Website gelesen (source/scripts/case-files.mjs).
+# Ein neuer Fall = diese Datei als docs/fallakten/Fallakte NN-NNN.md anlegen.
+id: fall-id-klein          # Slug der Route /case-studies/<id>/ (klein, Bindestriche)
+number: "00-00X"           # muss zum Dateinamen passen
+title: "Kurzer Seitentitel"
+status: "Geplant"          # Anzeige auf der Karte
+statusKey: geplant         # geplant | in-arbeit | abgeschlossen
+date: "TT.MM.JJJJ"
+tags: [Tag1, Tag2]
+attack: [T1046]            # MITRE-ATT&CK-IDs für ATTACK_MAPPING.md
+variant: network           # foundation | network (CSS-Variante)
+stamp: "LABEL / LABEL"     # Stempel auf der Hero-Karte
+repo: ""                   # optional: GitHub-Repo-Slug für den Repository-Link
+description: "Ein Satz für Meta-Beschreibung und Fallback-Karte."
+summary: "Kurzfassung für die Startseiten-Karte (DE)."
+summaryEn: "Card summary for the homepage (EN)."
+---
+
 # Fallakte – Labor XX: Titel
 
 > Status: geplant / in Durchführung / abgeschlossen
@@ -63,8 +82,10 @@ Quellen, Abfragen, Zeitfenster und alternative Erklärungen aufführen.
 |---|---|---|---|---|
 
 ## 13. Evidenzverzeichnis
-| Evidenz-ID | Typ | Titel | Quelle | Zeitpunkt inkl. Zone | Aussage | Pfad/URL | Freigabe |
-|---|---|---|---|---|---|---|---|
+| Evidenz-ID | Beleg / Artefakt | Quelle | Aussage |
+|---|---|---|---|
+
+Zeitpunkt, Pfad und Freigabestatus je Beleg werden zusätzlich in `docs/fallakten/evidence/` geführt, nicht in dieser Tabelle.
 
 ## 14. Gegenmaßnahmen
 - Umgesetzt (mit Nachweis):

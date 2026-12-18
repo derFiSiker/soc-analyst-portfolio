@@ -1,3 +1,20 @@
+---
+id: network-discovery
+number: "00-002"
+title: "Network Discovery & Detection"
+status: "Untersuchung abgeschlossen"
+statusKey: abgeschlossen
+date: "10.12.2026"
+tags: [Kali Linux, Wazuh, Wireshark, Network Monitoring]
+attack: [T1046, T1018, T1016, T1590]
+variant: network
+stamp: "DETECTION / TELEMETRY"
+repo: network-discovery-monitoring
+description: "Kontrollierte Netzwerkerkundung in LAB-00: Host-, Port-, Service- und DNS-/AD-Discovery mit Telemetrie- und Detection-Analyse."
+summary: "Netzwerkerkundung, Port-Scans und Service-Enumeration als beobachtbares Verhalten modellieren und mit Detection-Logik verknüpfen."
+summaryEn: "Model network discovery, port scans, and service enumeration as observable behavior connected to detection logic."
+---
+
 # FALLAKTE 00-002 Network Discovery, Telemetrie und Detection in LAB-00
 
   

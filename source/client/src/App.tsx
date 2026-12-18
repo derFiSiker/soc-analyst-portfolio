@@ -7,6 +7,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import CaseStudyPage from "./pages/CaseStudyPage";
 import LegalPage from "./pages/LegalPage";
+import { isCaseFileId } from "@/content/caseFiles";
 
 const CaseFilePage = lazy(() => import("./pages/CaseFilePage"));
 
@@ -17,7 +18,7 @@ function Router({ language }: { language: "de" | "en" }) {
   const path = window.location.pathname.replace(/\/+$/, "");
   const caseMatch = path.match(/\/case-studies\/([^/]+)(?:\/index\.html)?$/);
 
-  if (caseMatch?.[1] === "lab-00-foundation" || caseMatch?.[1] === "network-discovery") {
+  if (caseMatch?.[1] && isCaseFileId(caseMatch[1])) {
     return <Suspense fallback={<div className="casefile-route-loading" role="status" aria-label={language === "de" ? "Fallakte wird geladen" : "Loading case file"} />}><CaseFilePage caseId={caseMatch[1]} /></Suspense>;
   }
   if (caseMatch) return <CaseStudyPage caseId={caseMatch[1]} />;

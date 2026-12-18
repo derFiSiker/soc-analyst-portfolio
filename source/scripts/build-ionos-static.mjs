@@ -12,7 +12,16 @@ const root = process.cwd();
 const staticBuild = path.join(root, "dist", "public");
 const deploymentAssets = path.join(root, "deployment-assets");
 const output = path.join(root, "ionos-static");
-const caseStudyIds = ["siem-implementation", "lab-00-foundation", "network-discovery", "ad-lateral-movement", "brute-force", "powershell", "ransomware"];
+
+// Generated from docs/fallakten/*.md — a new case file needs no code change here.
+const caseFileManifest = JSON.parse(
+  await readFile(path.join(root, "client/src/content/caseFiles.generated.json"), "utf8"),
+);
+
+// Legacy CaseStudyPage routes live in portfolioContent.ts and are not Markdown
+// case files. They keep their physical entry points for direct links.
+const legacyCaseStudyIds = ["siem-implementation", "ad-lateral-movement", "brute-force", "powershell", "ransomware"];
+const caseStudyIds = [...new Set([...legacyCaseStudyIds, ...caseFileManifest.map((entry) => entry.id)])];
 const assetNames = [
   "marco-soc-hero.jpg",
   "project-siem.jpg",

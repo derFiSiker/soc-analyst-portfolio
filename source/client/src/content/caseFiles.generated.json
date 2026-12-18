@@ -1,0 +1,52 @@
+[
+  {
+    "id": "lab-00-foundation",
+    "number": "00-001",
+    "title": "LAB-00 Foundation",
+    "status": "Infrastruktur eingerichtet / Baseline offen",
+    "statusKey": "in-arbeit",
+    "date": "04.11.2026",
+    "tags": [
+      "Security Lab",
+      "Virtualisierung",
+      "Wazuh",
+      "Sysmon",
+      "Netzwerkgrundlage"
+    ],
+    "attack": [],
+    "variant": "foundation",
+    "stamp": "FOUNDATION / VALIDATION",
+    "repo": null,
+    "description": "Technische Aufbau- und Validierungsdokumentation der Active-Directory-Laborumgebung LAB-00.",
+    "summary": "Dokumentiert die Entstehung und technische Teilvalidierung des Security-Labors: virtualisierte Umgebung, Systeme und erste Telemetrie mit klar abgegrenzten offenen Prüfpunkten.",
+    "summaryEn": "Documents the creation and initial technical validation of the security lab: its virtualized environment, systems, and first telemetry components, with open checks clearly identified.",
+    "file": "Fallakte 00-001.md"
+  },
+  {
+    "id": "network-discovery",
+    "number": "00-002",
+    "title": "Network Discovery & Detection",
+    "status": "Untersuchung abgeschlossen",
+    "statusKey": "abgeschlossen",
+    "date": "10.12.2026",
+    "tags": [
+      "Kali Linux",
+      "Wazuh",
+      "Wireshark",
+      "Network Monitoring"
+    ],
+    "attack": [
+      "T1046",
+      "T1018",
+      "T1016",
+      "T1590"
+    ],
+    "variant": "network",
+    "stamp": "DETECTION / TELEMETRY",
+    "repo": "network-discovery-monitoring",
+    "description": "Kontrollierte Netzwerkerkundung in LAB-00: Host-, Port-, Service- und DNS-/AD-Discovery mit Telemetrie- und Detection-Analyse.",
+    "summary": "Netzwerkerkundung, Port-Scans und Service-Enumeration als beobachtbares Verhalten modellieren und mit Detection-Logik verknüpfen.",
+    "summaryEn": "Model network discovery, port scans, and service enumeration as observable behavior connected to detection logic.",
+    "file": "Fallakte 00-002.md"
+  }
+]

@@ -1,3 +1,19 @@
+---
+id: lab-00-foundation
+number: "00-001"
+title: "LAB-00 Foundation"
+status: "Infrastruktur eingerichtet / Baseline offen"
+statusKey: in-arbeit
+date: "04.11.2026"
+tags: [Security Lab, Virtualisierung, Wazuh, Sysmon, Netzwerkgrundlage]
+attack: []
+variant: foundation
+stamp: "FOUNDATION / VALIDATION"
+description: "Technische Aufbau- und Validierungsdokumentation der Active-Directory-Laborumgebung LAB-00."
+summary: "Dokumentiert die Entstehung und technische Teilvalidierung des Security-Labors: virtualisierte Umgebung, Systeme und erste Telemetrie mit klar abgegrenzten offenen Prüfpunkten."
+summaryEn: "Documents the creation and initial technical validation of the security lab: its virtualized environment, systems, and first telemetry components, with open checks clearly identified."
+---
+
 # FALLAKTE 00-001 - Aufbau und technische Validierung von LAB-00
 
   
