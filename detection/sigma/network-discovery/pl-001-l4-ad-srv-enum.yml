@@ -1,0 +1,28 @@
+title: PL-001 L4 AD Service Location (SRV) Enumeration
+id: 8da81fc3-d95d-46c6-9076-466baf8c7c3f
+status: experimental
+description: >
+  Detects DNS queries for Active Directory service location records
+  (_ldap._tcp.dc._msdcs, _kerberos._tcp) issued by a non-domain-controller
+  host, matching the unauthenticated dig discovery in ND-004.
+references:
+  - https://attack.mitre.org/techniques/T1018/
+  - docs/fallakten/Fallakte 00-002.md
+author: Marco Lütkemüller
+date: 2026-12-18
+tags:
+  - attack.discovery
+  - attack.t1018
+logsource:
+  product: windows
+  category: dns_query
+detection:
+  selection:
+    QueryName|startswith:
+      - '_ldap._tcp.dc._msdcs.'
+      - '_kerberos._tcp.'
+  condition: selection
+falsepositives:
+  - Domain-joined clients performing legitimate DC locator requests
+  - Monitoring and inventory tooling
+level: low

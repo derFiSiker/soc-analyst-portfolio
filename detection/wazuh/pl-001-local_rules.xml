@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PL-001 — lokale Wazuh-Regeln (Fallakte 00-002)
+  Zielort im Wazuh-Manager: /var/ossec/etc/rules/pl-001-local_rules.xml
+  Status: DRAFT — alle Regeln mit `wazuh-logtest` und im Loop-Log verifizieren.
+  Built-in-Regeln werden nicht editiert; lokale Regeln entschärfen oder ergänzen.
+-->
+<group name="pl001,">
+
+  <!-- =====================================================================
+       L2 — Windows Firewall Drop-Log (pfirewall.log) → SYN-Scan-Burst (F-002)
+       Quelle: Wazuh-Agent auf DC-01/Alice/Bob, localfile auf pfirewall.log.
+       ===================================================================== -->
+
+  <rule id="100110" level="0">
+    <decoded_as>pl001-pfirewall</decoded_as>
+    <action>DROP</action>
+    <description>PL-001 L2 Basis: Windows-Firewall-Drop (pfirewall.log)</description>
+  </rule>
+
+  <rule id="100111" level="8" frequency="20" timeframe="60">
+    <if_matched_sid>100110</if_matched_sid>
+    <same_source_ip />
+    <description>PL-001 L2: 20+ Firewall-Drops von $(srcip) in 60s (TCP-SYN-Scan)</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+  </rule>
+
+  <!-- =====================================================================
+       L3 — WinRM-Regel 92110 tuning (F-003)
+       Beobachtung: nmap -sV auf 5985 erzeugt Sysmon EID 3 und löst 92110 aus,
+       ohne dass eine WinRM-Sitzung existiert.
+       Ansatz: 92110 per Level-0-Kindregel entschärfen und nur dann erneut
+       alarmieren, wenn eine passende Anmeldung (4624) folgt.
+       TODO(PL-001-L3): Regel-ID für 4624-Erfolgslogon je Wazuh-Version prüfen
+       (hier 60106 angenommen) und Korrelation mit `wazuh-logtest` verifizieren.
+       ===================================================================== -->
+
+  <rule id="100120" level="0">
+    <if_sid>92110</if_sid>
+    <description>PL-001 L3: WinRM-Probe unterdrückt (92110 ohne Session-Kontext)</description>
+  </rule>
+
+  <rule id="100121" level="10" frequency="2" timeframe="300">
+    <if_sid>60106</if_sid>
+    <if_matched_sid>100120</if_matched_sid>
+    <same_source_ip />
+    <description>PL-001 L3: WinRM-Verbindung mit anschließender Anmeldung von $(srcip)</description>
+    <mitre>
+      <id>T1021.006</id>
+    </mitre>
+  </rule>
+
+  <!-- =====================================================================
+       L4 — DNS-/AD-SRV-Enumeration (F-004)
+       Variante A (bevorzugt): DNS-Server-Debug-/Analytical-Log auf DC-01,
+       localfile auf C:\Windows\System32\dns\dns.log.
+       TODO(PL-001-L4): tatsächliches Logformat prüfen und Decoder anpassen.
+       ===================================================================== -->
+
+  <rule id="100130" level="0">
+    <if_sid>1002</if_sid>
+    <match>_ldap._tcp.dc._msdcs</match>
+    <description>PL-001 L4 Basis: DNS-SRV-Abfrage _ldap._tcp.dc._msdcs</description>
+  </rule>
+
+  <rule id="100131" level="8">
+    <if_sid>100130</if_sid>
+    <description>PL-001 L4: AD-LDAP-SRV-Enumeration von $(srcip)</description>
+    <mitre>
+      <id>T1018</id>
+    </mitre>
+  </rule>
+
+  <rule id="100132" level="8">
+    <if_sid>1002</if_sid>
+    <match>_kerberos._tcp</match>
+    <description>PL-001 L4: AD-Kerberos-SRV-Enumeration von $(srcip)</description>
+    <mitre>
+      <id>T1018</id>
+    </mitre>
+  </rule>
+
+</group>

@@ -1,0 +1,28 @@
+title: PL-001 L3 WinRM Network Connection to 5985
+id: cdd669bc-b88b-4c65-a8c4-9152e9fb36dd
+status: experimental
+description: >
+  Detects a network connection to WinRM (5985/tcp) on a Windows host, based on
+  Sysmon Event ID 3. Serves as the canonical tuning base for Wazuh rule 92110,
+  which fired on an nmap -sV service probe without any WinRM session.
+references:
+  - https://attack.mitre.org/techniques/T1021/006/
+  - docs/fallakten/Fallakte 00-002.md
+author: Marco Lütkemüller
+date: 2026-12-18
+tags:
+  - attack.lateral_movement
+  - attack.t1021.006
+logsource:
+  product: windows
+  category: network_connection
+detection:
+  selection:
+    EventID: 3
+    Initiated: 'false'
+    DestinationPort: 5985
+  condition: selection
+falsepositives:
+  - Legitimate WinRM administration and monitoring
+  - Vulnerability scanners and service discovery probes
+level: low

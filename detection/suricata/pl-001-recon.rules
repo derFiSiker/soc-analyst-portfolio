@@ -1,0 +1,55 @@
+# PL-001 — Recon-Detection, LAB-00 (Fallakte 00-002)
+# Status aller Regeln: DRAFT — Thresholds/Feldnamen im Loop-Log verifizieren.
+
+# ---------------------------------------------------------------------------
+# L1 — ARP-Host-Discovery (F-001)
+# Suricata kann ARP nicht mit klassischer Regel-Syntax alarmieren. Vorgesehen:
+# ARP-Events in eve.json schreiben (suricata.yaml: eve.types: [arp]) und die
+# Burst-Erkennung in Wazuh (Korrelation über data.src_ip) oder Zeek vornehmen.
+# SID 1000001 ist dafür reserviert und hier absichtlich nicht als Regel belegt.
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# L2 — TCP-SYN-Scan (F-002)
+# Kontext: ND-002 (nmap -sS) erzeugt auf Windows-Zielen kein Sysmon-EID-3.
+# Voraussetzungen:
+#   * HOME_NET in suricata.yaml enthält 192.168.42.0/24
+#   * Regeln sind unter rule-files eingebunden
+# ---------------------------------------------------------------------------
+alert tcp any any -> $HOME_NET any ( \
+  msg:"PL-001 L2 TCP-SYN-Scan (>=20 SYN ohne Handshake in 60s, gleiche Quelle)"; \
+  flags:S,12; \
+  threshold: type both, track by_src, count 20, seconds 60; \
+  metadata: created_at 2026_12_18, mitre_technique_id T1046, loop PL-001-L2, status draft; \
+  classtype:attempted-recon; \
+  sid:1000002; rev:1; )
+
+# ---------------------------------------------------------------------------
+# L3 — WinRM-Service-Probe (F-003)
+# ND-003 (nmap -sV -p5985) löst auf DC-01 Sysmon EID 3 und Wazuh 92110 aus,
+# ohne dass eine WinRM-Sitzung existiert. Diese Suricata-Regel fängt den
+# Probe-Charakter auf Netzebene ab (HTTP-Probe auf /wsman ohne Session).
+# Hinweis: Inhaltliche Absicherung gegen echte WinRM-Sessions erfolgt in Wazuh
+# über die Korrelation mit 4624 (siehe wazuh/pl-001-local_rules.xml).
+# ---------------------------------------------------------------------------
+alert tcp any any -> $HOME_NET 5985 ( \
+  msg:"PL-001 L3 WinRM-Service-Probe (5985/tcp ohne Session-Kontext)"; \
+  flow:to_server,established; \
+  content:"/wsman"; http_uri; nocase; \
+  threshold: type limit, track by_src, count 5, seconds 60; \
+  metadata: created_at 2026_12_18, mitre_technique_id T1021.006, loop PL-001-L3, status draft; \
+  classtype:attempted-recon; \
+  sid:1000004; rev:1; )
+
+# ---------------------------------------------------------------------------
+# L4 — DNS-/AD-SRV-Enumeration (F-004)
+# Kontext: ND-004 (dig _ldap._tcp.dc._msdcs… SRV / _kerberos._tcp… SRV).
+# Nur DC-interne Anfragen von Nicht-DCs sind verdächtig; 192.168.42.40 ist der
+# DC selbst.
+# ---------------------------------------------------------------------------
+alert dns any any -> $HOME_NET any ( \
+  msg:"PL-001 L4 AD-SRV-Enumeration (_ldap/_kerberos._tcp)"; \
+  dns.query; pcre:"/^_(ldap|kerberos)\\._tcp\\./i"; \
+  metadata: created_at 2026_12_18, mitre_technique_id T1018, loop PL-001-L4, status draft; \
+  classtype:attempted-recon; \
+  sid:1000003; rev:1; )

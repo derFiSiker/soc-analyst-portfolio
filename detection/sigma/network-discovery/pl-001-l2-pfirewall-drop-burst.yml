@@ -1,0 +1,28 @@
+title: PL-001 L2 Windows Firewall Dropped TCP Connection Burst
+id: 9cd8d478-1309-436c-8962-e591799f1f32
+status: experimental
+description: >
+  Detects repeated dropped inbound TCP connections from the same source in a
+  short window, based on the Windows Firewall drop log (pfirewall.log). Closes
+  the endpoint-side visibility gap for half-open SYN scans (ND-002).
+references:
+  - https://attack.mitre.org/techniques/T1046/
+  - docs/fallakten/Fallakte 00-002.md
+author: Marco Lütkemüller
+date: 2026-12-18
+tags:
+  - attack.discovery
+  - attack.t1046
+logsource:
+  product: windows
+  service: firewall
+detection:
+  selection:
+    action: DROP
+    protocol: TCP
+  timeframe: 60s
+  condition: selection | count() by src_ip >= 20
+falsepositives:
+  - Port scanners used for inventory
+  - Misconfigured clients retrying connections
+level: medium

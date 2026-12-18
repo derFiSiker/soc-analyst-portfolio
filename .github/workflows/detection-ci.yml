@@ -1,0 +1,46 @@
+name: Detection CI
+
+on:
+  push:
+    paths:
+      - "detection/**"
+      - "lab/**"
+      - "docs/fallakten/**"
+      - "templates/**"
+      - "source/scripts/**"
+      - "source/client/src/content/caseFiles*"
+      - ".github/workflows/detection-ci.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.x"
+
+      - name: Install PyYAML
+        run: pip install --quiet pyyaml
+
+      - name: Validate detection artifacts
+        run: python3 lab/tools/validate_detection.py
+
+      - name: Shell syntax check
+        run: |
+          find lab -name "*.sh" -print0 | xargs -0 -n1 bash -n
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: v22
+
+      - name: Case file manifest is up to date
+        run: |
+          node source/scripts/generate-case-manifest.mjs
+          git diff --exit-code -- source/client/src/content/caseFiles.generated.json

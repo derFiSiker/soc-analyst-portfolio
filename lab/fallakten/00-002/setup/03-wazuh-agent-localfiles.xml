@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PL-001 — localfile-Blöcke für den Wazuh-Agent auf DC-01
+  Einfügen in C:\Program Files (x86)\ossec-agent\ossec.conf innerhalb von <ossec_config>.
+  Danach Dienst neu starten: Restart-Service WazuhSvc
+  Status: DRAFT — im Loop verifizieren (Pfad, Format, Agent-ID 008).
+-->
+<localfile>
+  <log_format>syslog</log_format>
+  <location>C:\Windows\System32\LogFiles\Firewall\pfirewall.log</location>
+</localfile>
+
+<localfile>
+  <log_format>syslog</log_format>
+  <location>C:\Windows\System32\dns\dns.log</location>
+</localfile>

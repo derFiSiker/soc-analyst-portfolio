@@ -30,3 +30,6 @@ exports/
 # Local editor state
 .vscode/settings.json
 .idea/
+
+# Lab run output (raw attack/verify data)
+lab/**/runs/

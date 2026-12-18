@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PL-001 — lokaler Decoder für Windows-Firewall-Droplog (pfirewall.log)
+  Zielort im Wazuh-Manager: /var/ossec/etc/decoders/pl-001-local_decoder.xml
+  Status: DRAFT — mit `wazuh-logtest` gegen eine echte pfirewall.log-Zeile prüfen.
+
+  Erwartetes Format (Windows Firewall Log v1.5), Beispiel:
+  2026-12-10 13:53:53 DROP TCP 192.168.42.100 192.168.42.40 47192 5985 60 S 0 0 65280 - - - SEND
+-->
+<decoder name="pl001-pfirewall">
+  <prematch>^\d\d\d\d-\d\d-\d\d \d\d:\d\d:\d\d (DROP|ALLOW) (TCP|UDP|ICMP) </prematch>
+</decoder>
+
+<decoder name="pl001-pfirewall-fields">
+  <parent>pl001-pfirewall</parent>
+  <regex>^(\S+) (\S+) (\S+) (\S+) (\S+) (\S+) (\S+) (\S+)</regex>
+  <order>action,protocol,srcip,dstip,srcport,dstport</order>
+</decoder>
