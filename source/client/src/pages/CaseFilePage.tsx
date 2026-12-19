@@ -21,7 +21,7 @@ function nodeText(node: ReactNode): string {
 type EvidenceRow = { id: string; title: string; source: string; statement: string };
 
 function parseEvidenceRegister(markdown: string): EvidenceRow[] {
-  const section = markdown.split(/^## 6\. Evidenzregister/m)[1] ?? "";
+  const section = markdown.split(/^## 6\. (?:Evidenzregister|Evidence register)/m)[1] ?? "";
   return Array.from(section.matchAll(/^\|\s*\*\*(E-\d+)\*\*\s*\|([^|]*)\|([^|]*)\|([^|]*)\|/gm), (match) => ({
     id: match[1],
     title: match[2].replace(/[*`]/g, "").trim(),
@@ -58,11 +58,13 @@ function CaseFileDocument({ caseFile }: { caseFile: CaseFileEntry }) {
     return stored === "en" || stored === "de" ? stored : "de";
   });
   const copy = language === "de"
-    ? { back: "Portfolio-Übersicht", toc: "Aktennavigation", overview: "Zur Projektübersicht", language: "Sprache auswählen", translationNotice: "Die technische Falldokumentation ist derzeit nur auf Deutsch verfügbar.", dossier: "Technische Fallakte", caseLabel: "Fallakte", repository: "Repository öffnen", timelineLabel: "Zeitlinie / Phasen", evidenceHeading: "Evidenzregister — Artefakte", evidencePending: "Artefakt ausstehend — wird ergänzt", evidenceNote: "Die Platzhalter markieren die im Evidenzregister (§6) geführten Belege. Originaldateien (Screenshots, Log-Exporte, PCAPs) werden nach Prüfung hier eingebettet." }
-    : { back: "Portfolio overview", toc: "Case navigation", overview: "Back to projects", language: "Select language", translationNotice: "The technical case documentation is currently available in German only.", dossier: "Technical case file", caseLabel: "Case file", repository: "Open repository", timelineLabel: "Timeline / phases", evidenceHeading: "Evidence register — artefacts", evidencePending: "Artefact pending — to be added", evidenceNote: "These placeholders mark the items listed in the evidence register (§6). Original files (screenshots, log exports, PCAPs) will be embedded here after review." };
-  const markdown = stripFrontMatter(getCaseMarkdown(caseFile));
+    ? { back: "Portfolio-Übersicht", toc: "Aktennavigation", overview: "Zur Projektübersicht", language: "Sprache auswählen", dossier: "Technische Fallakte", caseLabel: "Fallakte", repository: "Repository öffnen", timelineLabel: "Zeitlinie / Phasen", evidenceHeading: "Evidenzregister — Artefakte", evidencePending: "Artefakt ausstehend — wird ergänzt", evidenceNote: "Die Platzhalter markieren die im Evidenzregister (§6) geführten Belege. Originaldateien (Screenshots, Log-Exporte, PCAPs) werden nach Prüfung hier eingebettet.", loopTitle: "Purple Loop / Detection Engineering", loopSteps: ["Attack", "Detect", "Lücke finden", "Regel schreiben", "Re-Run", "Beweis sichern"], loopStatus: "Baseline dokumentiert. Der erste PL-001-Lauf und sein verifizierter Re-Run stehen noch aus.", statusLabel: "Arbeitsstand" }
+    : { back: "Portfolio overview", toc: "Case navigation", overview: "Back to projects", language: "Select language", dossier: "Technical case file", caseLabel: "Case file", repository: "Open repository", timelineLabel: "Timeline / phases", evidenceHeading: "Evidence register — artefacts", evidencePending: "Artefact pending — to be added", evidenceNote: "These placeholders mark the items listed in the evidence register (§6). Original files (screenshots, log exports, PCAPs) will be embedded here after review.", loopTitle: "Purple Loop / Detection Engineering", loopSteps: ["Attack", "Detect", "Find the gap", "Write the rule", "Re-run", "Prove the detection"], loopStatus: "Baseline documented. The first PL-001 run and its verified re-run are still pending.", statusLabel: "Current status" };
+  const sourceMarkdown = getCaseMarkdown(caseFile, language);
+  const translationMissing = language === "en" && sourceMarkdown === undefined;
+  const markdown = stripFrontMatter(sourceMarkdown ?? getCaseMarkdown(caseFile, "de") ?? "");
   const markdownTitle = markdown.match(/^#\s+(.+)$/m)?.[1] ?? caseFile.title;
-  const title = markdownTitle.replace(/^FALLAKTE\s+\d{2}-\d{3}\s*[–—-]?\s*/iu, "");
+  const title = markdownTitle.replace(/^(?:FALLAKTE|CASE FILE)\s+\d{2}-\d{3}\s*[–—-]?\s*/iu, "");
   const renderMarkdown = markdown.replace(/(^\|[^\r\n]*\|\r?\n)(?:[ \t]*\r?\n)+(?=\|)/gmu, "$1");
   const sections = Array.from(markdown.matchAll(/^## (\d+\. .+)$/gm), (match) => match[1]);
   const phases = Array.from(markdown.matchAll(/^### (?:\d+(?:\.\d+)?\s+)?((?:LAB|ND)-\d+)\s+(?:-\s+)?(.+)$/gm), (match) => {
@@ -120,6 +122,7 @@ function CaseFileDocument({ caseFile }: { caseFile: CaseFileEntry }) {
           <i />
           <small>{caseFile.stamp}</small>
         </aside>
+        <p className="casefile-live-status"><span>{copy.statusLabel}</span>{language === "en" ? caseFile.statusEn || caseFile.status : caseFile.status}</p>
       </section>
 
       <div className="casefile-layout">
@@ -128,13 +131,21 @@ function CaseFileDocument({ caseFile }: { caseFile: CaseFileEntry }) {
           <ol>{sections.map((section) => <li key={section}><a href={`#${headingId(section)}`}>{section}</a></li>)}</ol>
           <a className="casefile-toc-back" href="/#projects">{copy.overview}<ArrowUpRight size={13} /></a>
         </nav>
-        <main className="casefile-document" lang="de">
-          {language === "en" && <p className="casefile-translation-note" role="note">{copy.translationNotice}</p>}
+        <main className="casefile-document" lang={translationMissing ? "de" : language}>
+          {translationMissing && <p className="casefile-translation-note" role="note">An English translation is not available yet. The German source document is shown below.</p>}
           {phases.length > 0 && (
             <nav className="casefile-timeline" aria-label={copy.timelineLabel}>
               <span className="casefile-timeline-label">{copy.timelineLabel}</span>
               <ol>{phases.map((phase) => <li key={phase.code}><a href={`#${phase.id}`}><b>{phase.code}</b><span>{phase.title}</span></a></li>)}</ol>
             </nav>
+          )}
+          {caseFile.id === "network-discovery" && (
+            <section className="casefile-purple-loop" aria-labelledby="casefile-loop-title">
+              <p className="casefile-purple-loop-label">PL-001 / {copy.loopTitle}</p>
+              <h2 id="casefile-loop-title">{copy.loopTitle}</h2>
+              <ol>{copy.loopSteps.map((step, index) => <li key={step}><b>0{index + 1}</b><span>{step}</span></li>)}</ol>
+              <p className="casefile-purple-loop-status">{copy.loopStatus}</p>
+            </section>
           )}
           <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
             h1: () => null,

@@ -3,6 +3,7 @@ id: lab-00-foundation
 number: "00-001"
 title: "LAB-00 Foundation"
 status: "Infrastruktur eingerichtet / Baseline offen"
+statusEn: "Infrastructure set up / baseline open"
 statusKey: in-arbeit
 date: "04.11.2026"
 tags: [Security Lab, Virtualisierung, Wazuh, Sysmon, Netzwerkgrundlage]

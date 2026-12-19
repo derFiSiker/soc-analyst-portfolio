@@ -141,3 +141,23 @@
   .casefile-toc li a, .casefile-timeline li a, .casefile-evidence-card { transform: none !important; }
 }
 
+.casefile-live-status { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin: 0; padding-top: 15px; border-top: 1px solid rgba(253,225,0,.24); color: #e7e9ec; font: 500 11px/1.6 "JetBrains Mono",monospace; }
+.casefile-live-status span { color: var(--case-yellow); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+.casefile-purple-loop { margin: 24px 0 38px; padding: 22px; border: 1px solid rgba(255,46,77,.55); border-left: 4px solid #FF2E4D; background: linear-gradient(120deg,rgba(255,46,77,.08),rgba(253,225,0,.035) 60%,transparent); }
+.casefile-purple-loop-label { margin: 0 0 10px !important; color: #FF667B !important; font: 500 9px/1.4 "JetBrains Mono",monospace !important; letter-spacing: .12em; text-transform: uppercase; }
+.casefile-purple-loop h2 { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; clip-path: none !important; color: #f0f1f3; font: 600 clamp(20px,2.4vw,28px)/1.15 "Space Grotesk",sans-serif !important; letter-spacing: -.03em; }
+.casefile-purple-loop h2::before { display: none; }
+.casefile-purple-loop ol { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 8px; margin: 18px 0 !important; padding: 0 !important; list-style: none; }
+.casefile-purple-loop li { display: grid; align-content: start; gap: 8px; min-width: 0; min-height: 76px; padding: 10px; border: 1px solid #35383d; background: rgba(8,9,11,.72); }
+.casefile-purple-loop li b { color: #FF667B; font: 600 9px/1 "JetBrains Mono",monospace; letter-spacing: .08em; }
+.casefile-purple-loop li span { color: #e4e6e9; font: 500 11px/1.35 "Space Grotesk",sans-serif; overflow-wrap: anywhere; }
+.casefile-purple-loop-status { margin: 0 !important; padding-top: 13px; border-top: 1px solid rgba(255,46,77,.25); color: #b7bbc1 !important; font-size: 12px !important; }
+@media (max-width: 900px) {
+  .casefile-purple-loop ol { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  .casefile-live-status { gap: 6px; font-size: 9px; }
+  .casefile-purple-loop { padding: 16px; }
+  .casefile-purple-loop ol { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+

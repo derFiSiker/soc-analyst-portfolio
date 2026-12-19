@@ -4,6 +4,7 @@
     "number": "00-001",
     "title": "LAB-00 Foundation",
     "status": "Infrastruktur eingerichtet / Baseline offen",
+    "statusEn": "Infrastructure set up / baseline open",
     "statusKey": "in-arbeit",
     "date": "04.11.2026",
     "tags": [
@@ -26,8 +27,9 @@
     "id": "network-discovery",
     "number": "00-002",
     "title": "Network Discovery & Detection",
-    "status": "Untersuchung abgeschlossen",
-    "statusKey": "abgeschlossen",
+    "status": "Baseline abgeschlossen / erster Purple-Loop-Lauf ausstehend",
+    "statusEn": "Baseline complete / first Purple Loop run pending",
+    "statusKey": "purple-loop-ready",
     "date": "10.12.2026",
     "tags": [
       "Kali Linux",

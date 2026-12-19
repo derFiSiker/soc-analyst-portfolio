@@ -4,6 +4,10 @@ Werkzeuge für den Loop **Attack → Detect → Lücke → Regel → Re-Run → 
 zur Fallakte 00-002. Die inhaltliche Doku bleibt in
 `docs/fallakten/Fallakte 00-002.md`; hier liegen Skripte, Setup und Loop-Log.
 
+**Portfolio-Stand:** Die ND-001–ND-004-Baseline ist dokumentiert. PL-001 ist
+für die erste iterative Detection-Prüfung vorbereitet; bis ein Lauf samt
+Re-Run im `loop-log.md` belegt ist, gelten die neuen Regeln als unvalidiert.
+
 ## Voraussetzungen
 
 - Kali Linux `192.168.42.100` im Lab-Netz, `nmap`, `dig`, `jq`

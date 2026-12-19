@@ -7,12 +7,14 @@
  * only step required to publish it.
  */
 import manifest from "./caseFiles.generated.json";
+import type { Language } from "./portfolioContent";
 
 export type CaseFileEntry = {
   id: string;
   number: string;
   title: string;
   status: string;
+  statusEn: string;
   statusKey: string;
   date: string;
   tags: string[];
@@ -28,10 +30,16 @@ export type CaseFileEntry = {
 
 export const caseFiles = manifest as CaseFileEntry[];
 
-const markdownFiles = import.meta.glob(
-  "../../../../docs/fallakten/Fallakte [0-9][0-9]-[0-9][0-9][0-9].md",
-  { query: "?raw", import: "default", eager: true },
-) as Record<string, string>;
+const markdownFiles = {
+  ...import.meta.glob(
+    "../../../../docs/fallakten/Fallakte [0-9][0-9]-[0-9][0-9][0-9].md",
+    { query: "?raw", import: "default", eager: true },
+  ),
+  ...import.meta.glob(
+    "../../../../docs/fallakten/Fallakte [0-9][0-9]-[0-9][0-9][0-9].en.md",
+    { query: "?raw", import: "default", eager: true },
+  ),
+} as Record<string, string>;
 
 const markdownByFile = new Map(
   Object.entries(markdownFiles).map(([filePath, markdown]) => [filePath.split("/").pop() ?? filePath, markdown]),
@@ -45,8 +53,9 @@ export function getCaseFile(value: string): CaseFileEntry | undefined {
   return caseFiles.find((entry) => entry.id === value);
 }
 
-export function getCaseMarkdown(entry: CaseFileEntry): string {
-  return markdownByFile.get(entry.file) ?? "";
+export function getCaseMarkdown(entry: CaseFileEntry, language: Language): string | undefined {
+  const file = language === "en" ? entry.file.replace(/\.md$/u, ".en.md") : entry.file;
+  return markdownByFile.get(file);
 }
 
 /** Removes the YAML front matter so it never renders as document content. */

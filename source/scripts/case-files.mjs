@@ -111,6 +111,7 @@ export function toManifestEntry(frontMatter, file) {
     number,
     title: asString(frontMatter.title),
     status: asString(frontMatter.status),
+    statusEn: asString(frontMatter.statusEn),
     statusKey: asString(frontMatter.statusKey) || "in-arbeit",
     date: asString(frontMatter.date),
     tags: asList(frontMatter.tags),

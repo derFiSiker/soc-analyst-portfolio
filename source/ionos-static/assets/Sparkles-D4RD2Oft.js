@@ -1,4 +1,4 @@
-import{R as S,l as _,j as z,M as C,k as u,u as F,_ as V,f as w,V as I,h as O,d as k}from"./Float-CP2YHNJ6.js";import{r}from"./index-BPpV8a75.js";const j=()=>parseInt(S.replace(/\D+/g,"")),T=j();class $ extends k{constructor(){super({uniforms:{time:{value:0},pixelRatio:{value:1}},vertexShader:`
+import{R as S,l as _,j as z,M as C,k as u,u as F,_ as V,f as w,V as I,h as O,d as k}from"./Float-BMwcicyk.js";import{r}from"./index-CgcOmrd6.js";const j=()=>parseInt(S.replace(/\D+/g,"")),T=j();class $ extends k{constructor(){super({uniforms:{time:{value:0},pixelRatio:{value:1}},vertexShader:`
         uniform float pixelRatio;
         uniform float time;
         attribute float size;  
