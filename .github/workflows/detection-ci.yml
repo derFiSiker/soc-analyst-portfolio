@@ -44,3 +44,8 @@ jobs:
         run: |
           node source/scripts/generate-case-manifest.mjs
           git diff --exit-code -- source/client/src/content/caseFiles.generated.json
+
+      - name: GitHub case-file copies are up to date
+        run: |
+          node source/scripts/sync-github-case-files.mjs
+          git diff --exit-code -- source/github-repositories

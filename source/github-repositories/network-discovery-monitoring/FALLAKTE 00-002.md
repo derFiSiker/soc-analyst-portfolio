@@ -1,3 +1,5 @@
+<!-- Generated from docs/fallakten/Fallakte 00-002.md. Do not edit manually; run node source/scripts/sync-github-case-files.mjs. -->
+
 # FALLAKTE 00-002 Network Discovery, Telemetrie und Detection in LAB-00
 
   
@@ -12,7 +14,7 @@
 
 | **Umgebung** | LAB-00 (`192.168.42.0/24` / Domäne `purpleteamlab.test`) |
 
-| **Stand / Status** | 10.12.2026 - Untersuchung abgeschlossen (Phasen ND-001 bis ND-004) |
+| **Stand / Status** | 10.12.2026 - Baseline ND-001 bis ND-004 abgeschlossen; erster PL-001-Purple-Loop-Lauf ausstehend |
 
 | **Quellsystem** | Kali Linux (`192.168.42.100`, Interface `eth0`, Nmap `7.991`, `dig 9.20.30`) |
 
@@ -35,6 +37,8 @@ Diese Fallakte untersucht die Sichtbarkeit und Detektierbarkeit von kontrolliert
   
 
 **Gesamtergebnis (ND-001 bis ND-004):** Zwischen dem 09.12.2026 und 10.12.2026 wurden vier typische Aufklärungsphasen durchgeführt: Host Discovery (`ND-001`), TCP-SYN-Portscan (`ND-002`), Service Discovery (`ND-003`) sowie DNS-/AD-Enumeration (`ND-004`). Während aus Angreifersicht alle vier Schritte ein vollständiges Infrastruktur- und Active-Directory-Bild lieferten, blieb die Aktivität auf Zielseite weitgehend unentdeckt: Weder der lokale ARP-Sweep (`ND-001`) noch der halboffene SYN-Scan (`ND-002`) noch die unauthentifizierten UDP/53-DNS-Abfragen (`ND-004`) erzeugten zielseitige Detection-Events. Erst beim aktiven Service-Probing (`ND-003`, `nmap -sV`) entstand auf `DC-01` ein verwertbares Sysmon-Netzwerkereignis (`Event ID 3`) inklusive Wazuh-Regelauslösung (`Rule 92110` / `T1021.006`) durch den Probe auf WinRM (`5985/tcp`).
+
+Die abgeschlossene Baseline ist der Startpunkt, nicht das Ende der Fallakte. PL-001 führt die Findings erstmals durch einen wiederholbaren Purple-Loop: **Attack → Detect → Lücke finden → Regel schreiben → Re-Run → Beweis sichern**. Das Loop-Gerüst ist vorbereitet; ein erster verifizierter Lauf ist noch nicht protokolliert.
 
   
 
@@ -329,3 +333,18 @@ Eine rein hostbasierte Überwachung mit Standard-Windows-Logs und Sysmon reicht 
 | **E-012** | DNS- & AD-SRV-Abfragen (`ND-004_DNS_Discovery.txt`, `dig` `SOA`/`SRV`) | Kali Linux | Gesichert |
 
 | **E-013** | Threat-Hunting-Prüfung (`ND-004` Fenster `14:08:50`-`14:10:45` CET, `Agent 006` & `008`) | `wazuh-archives-4.x-2026.12.10` | Gesichert |
+
+---
+
+## 7. PL-001 Purple Loop — nächste Untersuchungsphase
+
+Der dokumentierte Stand aus ND-001 bis ND-004 ist die **Baseline**. PL-001 macht daraus einen iterativen Detection-Engineering-Prozess:
+
+1. **Attack:** denselben kontrollierten Recon-Schritt im autorisierten LAB-00 wiederholen.
+2. **Detect:** Quell-, Host- und Netzwerksensor-Telemetrie sowie Wazuh/Suricata prüfen.
+3. **Lücke finden:** erwartete gegen tatsächlich beobachtete Events und Alerts abgleichen.
+4. **Regel schreiben:** eine Detection-Regel für das belegte Verhalten erstellen oder gezielt nachschärfen.
+5. **Re-Run:** denselben Angriff mit der neuen Regel erneut ausführen und auf Regressionen prüfen.
+6. **Beweis sichern:** Zeitfenster, Regel-ID, Ergebnis und Rohdaten im PL-001-Loop-Log und Evidenzregister festhalten.
+
+**Status:** Das Runner- und Testgerüst ist vorhanden. Der erste Lauf und der dazugehörige Re-Run sind noch offen; deshalb wird keine der neuen Regeln als erfolgreich validiert dargestellt. Die Findings F-001 bis F-004 und die Ergebnisse ND-001 bis ND-004 bleiben die dokumentierte Ausgangsbasis.

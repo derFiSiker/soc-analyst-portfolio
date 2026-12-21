@@ -1,9 +1,21 @@
 # Evidenz-Ablage je Fallakte
 
-Ablage für die Originalbelege zu den Evidenzregister-Einträgen (§6) der
+Ablage für die Originalbelege zu den Evidenzregister-Einträgen (Abschnitt 6) der
 Fallakten in `docs/fallakten/`. Die Website zeigt für jeden Eintrag zunächst
 einen Platzhalter („Artefakt ausstehend — wird ergänzt“); die echten Dateien
 werden erst nach Prüfung veröffentlicht.
+
+## Abgrenzung der Ablagen
+
+| Ablage | Zweck | Veröffentlicht |
+|---|---|---|
+| `docs/fallakten/evidence/` | Interne Originale je Fallakte und Phase | Nein |
+| `evidence/` | Kuratierte, geprüfte Kopien für Portfolio und Freigabe | Nur nach Prüfung |
+| `source/client/public/evidence/` | Tatsächlich von der Website ausgelieferte Dateien | Ja |
+
+Originale bleiben unverändert in dieser Ablage. Für die Website wird eine
+bereinigte Kopie erstellt; die technische Aussage darf durch die Bereinigung
+nicht verfälscht werden. Der Freigabe-Check steht in `evidence/README.md`.
 
 ## Struktur
 

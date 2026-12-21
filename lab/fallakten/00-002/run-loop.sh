@@ -36,10 +36,10 @@ while [ $# -gt 0 ]; do
     --loop) LOOP="${2:?}"; shift 2 ;;
     --attack) ATTACK="${2:?}"; shift 2 ;;
     --verify) VERIFY="${2:?}"; shift 2 ;;
-    --rule-id) RULE_ID="${2:?}"; shift 2 ;;
+    --rule-id) RULE_ID="${2:-}"; shift 2 ;;
     --expect) EXPECT="${2:?}"; shift 2 ;;
     --wait) WAIT_SECONDS="${2:?}"; shift 2 ;;
-    --note) NOTE="${2:?}"; shift 2 ;;
+    --note) NOTE="${2:-}"; shift 2 ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unbekannte Option: $1" >&2; usage >&2; exit 2 ;;
   esac
@@ -55,20 +55,22 @@ else
 fi
 [ -f "$ATTACK_PATH" ] || { echo "Attack-Skript nicht gefunden: $ATTACK" >&2; exit 2; }
 
-RUN_ID="$(date -u +%Y%m%dT%H%M%SZ)"
+RUN_ID="${RUN_ID:-$(date -u +%Y%m%dT%H%M%SZ)}"
 RUN_DIR="$CASE_DIR/runs/$RUN_ID"
-export RUN_DIR
-mkdir -p "$RUN_DIR"
+LOOP_ID="PL-001-$LOOP"
+LOOP_DIR="$RUN_DIR/$LOOP_ID"
+export RUN_DIR LOOP_DIR
+mkdir -p "$LOOP_DIR"
 
 START_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 START_EPOCH="$(date +%s)"
 
 log "PL-001-$LOOP · Run $RUN_ID · Attacke $(basename "$ATTACK_PATH")"
 set +e
-bash "$ATTACK_PATH" >"$RUN_DIR/attack-output.txt" 2>&1
+bash "$ATTACK_PATH" >"$LOOP_DIR/attack-output.txt" 2>&1
 ATTACK_RC=$?
 set -e
-cat "$RUN_DIR/attack-output.txt" >&2
+cat "$LOOP_DIR/attack-output.txt" >&2
 
 END_EPOCH="$(date +%s)"
 END_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
@@ -87,7 +89,7 @@ verify_api() {
   command -v curl >/dev/null 2>&1 || { echo "curl fehlt." >&2; return 2; }
   command -v jq >/dev/null 2>&1 || { echo "jq fehlt." >&2; return 2; }
 
-  local query_file="$RUN_DIR/query.json"
+  local query_file="$LOOP_DIR/query.json"
   jq -n --arg start "$START_UTC" --arg end "$QUERY_END_UTC" --arg rule "$RULE_ID" '
     {
       size: 5,
@@ -110,7 +112,7 @@ verify_api() {
 
   local response
   response="$(curl "${curl_args[@]}" "$WAZUH_INDEXER_URL/wazuh-alerts-*/_search" || true)"
-  printf '%s\n' "$response" >"$RUN_DIR/verify-response.json"
+  printf '%s\n' "$response" >"$LOOP_DIR/verify-response.json"
 
   local hits
   hits="$(printf '%s' "$response" | jq -r '(.hits.total.value // .hits.total) // empty' 2>/dev/null || true)"
@@ -166,6 +168,7 @@ jq -n \
   --argjson attack_rc "$ATTACK_RC" \
   --arg start_utc "$START_UTC" \
   --arg end_utc "$END_UTC" \
+  --arg query_end_utc "$QUERY_END_UTC" \
   --argjson duration_s "$DURATION" \
   --arg verify "$VERIFY" \
   --arg rule_id "$RULE_ID" \
@@ -175,22 +178,23 @@ jq -n \
   --arg note "$NOTE" \
   '{
     loop: $loop, run_id: $run_id, attack: $attack, attack_rc: $attack_rc,
-    start_utc: $start_utc, end_utc: $end_utc, duration_s: $duration_s,
+    start_utc: $start_utc, end_utc: $end_utc, query_end_utc: $query_end_utc,
+    duration_s: $duration_s,
     verify: $verify, rule_id: $rule_id, expect: $expect, result: $result,
     hits: (if $hits == "" then null else ($hits | tonumber) end),
     note: $note
-  }' >"$RUN_DIR/result.json"
+  }' >"$LOOP_DIR/result.json"
 
 {
   echo ""
-  echo "### PL-001-$LOOP · $START_UTC"
+  echo "### $LOOP_ID · $START_UTC"
   echo "- Run-ID: \`$RUN_ID\`"
   echo "- Attacke: \`$(basename "$ATTACK_PATH")\` (Exit $ATTACK_RC, ${DURATION}s)"
   echo "- Zeitfenster UTC: \`$START_UTC\` – \`$QUERY_END_UTC\`"
   echo "- Erwartung: \`$EXPECT\` · Ergebnis: **\`$RESULT\`** · Prüfung: \`$VERIFY\`"
   [ -n "$RULE_ID" ] && echo "- Regel-ID: \`$RULE_ID\`"
   [ -n "$NOTE" ] && echo "- Notiz: $NOTE"
-  echo "- Rohdaten: \`lab/fallakten/00-002/runs/$RUN_ID/\`"
+  echo "- Rohdaten: \`lab/fallakten/00-002/runs/$RUN_ID/$LOOP_ID/\`"
 } >>"$CASE_DIR/loop-log.md"
 
 log "Ergebnis: $RESULT (erwartet: $EXPECT) — protokolliert in loop-log.md"

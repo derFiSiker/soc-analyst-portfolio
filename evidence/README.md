@@ -1,6 +1,6 @@
 # Evidenzverwaltung
 
-Diese Ablage ist für bewusst freigegebene, bereinigte Evidenz bestimmt. Keine Rohlogs, EVTX-Dateien, PCAPs, Passwörter, Tokens, privaten Schlüssel, MAC-Adressen oder privaten Hostpfade einchecken. Interne Originale bleiben außerhalb der öffentlichen Website.
+Diese Ablage ist für bewusst freigegebene, bereinigte Evidenz bestimmt. Keine Rohlogs, EVTX-Dateien, PCAPs, Passwörter, Tokens, privaten Schlüssel, MAC-Adressen oder privaten Hostpfade einchecken. Interne Originale je Fallakte und Phase liegen unter `docs/fallakten/evidence/` und werden nicht veröffentlicht.
 
 ## Struktur
 

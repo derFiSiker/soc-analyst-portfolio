@@ -33,3 +33,9 @@ exports/
 
 # Lab run output (raw attack/verify data)
 lab/**/runs/
+
+# Generated IONOS static export (rebuilt by CI on every deploy)
+source/ionos-static/
+
+# Local Wazuh API/dashboard credentials for the loop runner
+lab/.wazuh-api.env
