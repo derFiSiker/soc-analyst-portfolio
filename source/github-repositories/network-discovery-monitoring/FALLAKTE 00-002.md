@@ -7,13 +7,13 @@
 | **Aktenzeichen** | FALLAKTE 00-002 |
 | **Falltyp** | Purple Team / SOC Detection Engineering |
 | **Umgebung** | LAB-00 (`192.168.42.0/24` / Domäne `purpleteamlab.test`) |
-| **Stand / Status** | 21.12.2026 - Baseline ND-001 bis ND-004 erneut durchgeführt und per Wazuh-API verifiziert; PL-001-Auswertung abgeschlossen, **Blocker: DC-01 ohne Sysmon-Telemetrie (L3 offen)** |
+| **Stand / Status** | 21.12.2026 - Baseline ND-001 bis ND-004 erneut durchgeführt und per Wazuh-API verifiziert; PL-001-Auswertung abgeschlossen. Sysmon auf DC-01 und Alice-PC nach dem Lauf nachinstalliert; zentraler Telemetrie-Nachweis und L3-Re-Run stehen aus. |
 | **Quellsystem** | Kali Linux (`192.168.42.100`, Interface `eth0`, Nmap `7.991`, `dig 9.20.31`) |
 | **Zielsysteme** | DC-01 (`192.168.42.40`), Alice-PC (`192.168.42.31`), Bob-PC (`192.168.42.30`) |
-| **SIEM / Telemetrie** | Wazuh Manager (`192.168.42.20`, v4.14.7), Windows Event Logs, Sysmon (nur Bob-PC am 21.12.2026; DC-01 und Alice-PC ohne Sysmon-Events), Suricata auf `ubuntu-wazuh` |
+| **SIEM / Telemetrie** | Wazuh Manager (`192.168.42.20`, v4.14.7), Windows Event Logs, Sysmon (im 2. Lauf nur Bob-PC; DC-01 und Alice-PC nachinstalliert, zentrale Bestätigung ausstehend), Suricata auf `ubuntu-wazuh` |
 
-> **Wichtigster Blocker für den Abschluss von PL-001 — DC-01 ohne Sysmon-Telemetrie:**
-> Am 21.12.2026 lag im Wazuh-Archiv für DC-01 (`Agent 011`) und Alice-PC (`Agent 009`) kein Kanal `Microsoft-Windows-Sysmon/Operational` vor; Sysmon-Events kamen ausschließlich von Bob-PC (`847` Events, `E-021`). Die frühere Golden Baseline beschreibt eine lokale Sysmon-Installation auf den Windows-Systemen, zentral wirksam war sie im 2. Lauf aber nur auf Bob-PC. Dadurch ist die erwartete Sysmon-`EID-3`-basierte Wazuh-Regel `92110` in `PL-001-L3` **nicht reproduzierbar** (`0` Treffer, `miss` statt `hit`, Exit 3). Vor jedem Push als „Detection-Erfolg“ und vor dem nächsten L3-Lauf muss auf DC-01 geprüft und wiederhergestellt werden: Sysmon-Dienst/Installation, Ereigniskanal `Microsoft-Windows-Sysmon/Operational` und die `eventchannel`-Erfassung im Wazuh-Agent. Runbook: `lab/fallakten/00-002/setup/05-dc-restore-sysmon-telemetry.md`. Die einzige neue Sichtbarkeit im Lauf war die Default-Suricata-Regel `86601` mit 5 L3-Service-Probe-Alerts (`E-025`); sie ersetzt keinen Endpoint-Nachweis.
+> **Telemetrie-Gap des 2. Laufs — Sysmon auf DC-01 und Alice-PC nachinstalliert:**
+> Am 21.12.2026 lag im Wazuh-Archiv für DC-01 (`Agent 011`) und Alice-PC (`Agent 009`) kein Kanal `Microsoft-Windows-Sysmon/Operational` vor; Sysmon-Events kamen ausschließlich von Bob-PC (`847` Events, `E-021`). Die frühere Golden Baseline beschreibt eine lokale Sysmon-Installation auf den Windows-Systemen, zentral wirksam war sie im 2. Lauf aber nur auf Bob-PC. Dadurch ist die erwartete Sysmon-`EID-3`-basierte Wazuh-Regel `92110` in `PL-001-L3` **nicht reproduziert** (`0` Treffer, `miss` statt `hit`, Exit 3). Nach dem Lauf wurde Sysmon auf DC-01 und Alice-PC nachinstalliert; der zentrale Nachweis im Wazuh-Archiv und der L3-Re-Run stehen noch aus. Vor jedem Push als „Detection-Erfolg“ müssen Sysmon-Dienst/Installation, Ereigniskanal `Microsoft-Windows-Sysmon/Operational` und die `eventchannel`-Erfassung im Wazuh-Agent bestätigt und als Evidenz gesichert werden. Runbook: `lab/fallakten/00-002/setup/05-dc-restore-sysmon-telemetry.md`. Die einzige neue Sichtbarkeit im Lauf war die Default-Suricata-Regel `86601` mit 5 L3-Service-Probe-Alerts (`E-025`); sie ersetzt keinen Endpoint-Nachweis.
 
 ---
 
@@ -233,7 +233,7 @@ Der dokumentierte Stand aus ND-001 bis ND-004 ist die **Baseline**. PL-001 macht
 
 **Nächste Schritte:**
 
-1. Sysmon-Erfassung und Agent-Konfiguration auf DC-01 und Alice-PC prüfen und wiederherstellen; die Tagesabdeckung erneut als Evidenz sichern.
+1. Nach der Sysmon-Nachinstallation auf DC-01 und Alice-PC die zentrale Ankunft im Wazuh-Archiv und die Agent-Konfiguration nachweisen; die Tagesabdeckung als Evidenz (`E-026`) sichern.
 2. PL-001-L3 mit erwartetem `92110`-Hit und anschließendem Negativ-/False-Positive-Test wiederholen.
 3. Firewall-Droplogging (`setup/01`), DNS-Logging (`setup/02`) und die PL-001-Regeln (`100110`/`100111`, `100120`/`100121`, `100130`–`100132`, Suricata `1000002`–`1000004`) gegen echte Telemetrie testen und im Loop-Log dokumentieren.
 4. Rohnachweise in `lab/fallakten/00-002/runs/20261221T100751Z/` belassen (gitignored); kuratierte Auszüge liegen unter `docs/fallakten/evidence/00-002/`.

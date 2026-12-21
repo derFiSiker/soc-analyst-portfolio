@@ -1,0 +1,19 @@
+# Nmap 7.991 scan initiated Mon Dec 21 11:07:51 2026 as: /usr/lib/nmap/nmap -sn -n -oA ~/lab/fallakten/00-002/runs/20261221T100751Z/ND-001_Host_Discovery 192.168.42.0/24
+Nmap scan report for 192.168.42.10
+Host is up (0.00018s latency).
+MAC Address: [redacted] (Wistron InfoComm(Kunshan)Co.)
+Nmap scan report for 192.168.42.20
+Host is up (0.00044s latency).
+MAC Address: [redacted] (VMware)
+Nmap scan report for 192.168.42.30
+Host is up (0.0012s latency).
+MAC Address: [redacted] (VMware)
+Nmap scan report for 192.168.42.31
+Host is up (0.0011s latency).
+MAC Address: [redacted] (VMware)
+Nmap scan report for 192.168.42.40
+Host is up (0.0012s latency).
+MAC Address: [redacted] (VMware)
+Nmap scan report for 192.168.42.100
+Host is up.
+# Nmap done at Mon Dec 21 11:07:53 2026 -- 256 IP addresses (6 hosts up) scanned in 1.95 seconds

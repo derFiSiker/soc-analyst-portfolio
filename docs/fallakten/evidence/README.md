@@ -1,9 +1,12 @@
 # Evidenz-Ablage je Fallakte
 
 Ablage für die Originalbelege zu den Evidenzregister-Einträgen (Abschnitt 6) der
-Fallakten in `docs/fallakten/`. Die Website zeigt für jeden Eintrag zunächst
-einen Platzhalter („Artefakt ausstehend — wird ergänzt“); die echten Dateien
-werden erst nach Prüfung veröffentlicht.
+Fallakten in `docs/fallakten/`. Für 00-002 werden die kuratierten Auszüge
+E-014 bis E-025 über `source/scripts/publish-case-evidence.mjs` als bereinigte
+Artefakt-Kopien veröffentlicht (MAC-Adressen redigiert, lokale Home-Pfade
+gekürzt). E-001 bis E-013 sind historische Vorgängerbelege ohne erhaltene
+Rohdaten und bleiben als solche markierte Platzhalter; Screenshots folgen, sobald
+geprüfte Aufnahmen vorliegen.
 
 ## Abgrenzung der Ablagen
 
@@ -54,15 +57,26 @@ Dateien nach Evidenz-ID benennen, z. B.:
 
 ## Veröffentlichen (Platzhalter ersetzen)
 
-1. Bereinigte, geprüfte Kopie nach
-   `source/client/public/evidence/fallakten/<00-00x>/` kopieren
-   (Darstellungsformat WebP/JPEG für Bilder; keine Rohlogs, PCAPs mit
-   sensiblen Inhalten, Zugangsdaten oder privaten Hostpfade —
-   Freigabe-Check in der Root-Datei `evidence/README.md` beachten).
-2. In `source/client/src/pages/CaseFilePage.tsx` den Platzhalter-
-   `<div className="casefile-evidence-placeholder">` des Eintrags durch
-   `<img src="/evidence/fallakten/<00-00x>/<dateiname>">` ersetzen
-   (an der Stelle ist ein Kommentar hinterlegt).
+### Kuratierte Text-/JSON-/Nmap-Artefakte (automatisch)
+
+1. Bereinigte, geprüfte Kopie unter
+   `docs/fallakten/evidence/<00-00x>/<Phase>/E-<ID>-…` ablegen
+   (Freigabe-Check in der Root-Datei `evidence/README.md` beachten).
+2. Dateiname und optionalen Titel in `source/scripts/publish-case-evidence.mjs`
+   ergänzen, falls ein neuer Eintrag hinzukommt.
+3. `pnpm build:ionos` bzw. `pnpm build` ausführen. Das Skript erzeugt
+   `source/client/public/evidence/fallakten/<00-00x>/…` und
+   `source/client/src/content/caseEvidence.generated.json`; die Fallakten-Seite
+   zeigt Vorschau und Download-Link automatisch. Einträge ohne Datei bleiben als
+   Platzhalter sichtbar.
+
+### Screenshots (manuell)
+
+1. Optimierte WebP-/JPEG-Vorschau nach
+   `source/client/public/evidence/fallakten/<00-00x>/` kopieren.
+2. Metadaten und Darstellung in
+   `source/client/src/pages/CaseFilePage.tsx` bzw. der jeweiligen
+   Evidenz-Komponente ergänzen.
 3. `pnpm build:ionos` ausführen und die Detailseite prüfen.
 
 Originale bleiben hier als interne Ablage; veröffentlicht wird nur die

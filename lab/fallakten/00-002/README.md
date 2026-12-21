@@ -4,18 +4,19 @@ Werkzeuge für den Loop **Attack → Detect → Lücke → Regel → Re-Run → 
 zur Fallakte 00-002. Die inhaltliche Doku bleibt in
 `docs/fallakten/Fallakte 00-002.md`; hier liegen Skripte, Setup und Loop-Log.
 
-**Kritischer Blocker:** DC-01 (`Agent 011`) und Alice-PC (`Agent 009`) lieferten
-am 21.12.2026 keine Sysmon-Events; im Wazuh-Archiv fehlt bei beiden der Kanal
-`Microsoft-Windows-Sysmon/Operational` (nur Bob-PC: `847` Events, `E-021`).
-Ob Sysmon auf DC-01 nicht installiert, gestoppt oder im Agent nicht erfasst
-ist, muss vor Ort geprüft werden:
+**Offener Telemetrie-Nachweis:** Im 2. Lauf am 21.12.2026 lieferten DC-01
+(`Agent 011`) und Alice-PC (`Agent 009`) keine Sysmon-Events; im Wazuh-Archiv
+fehlt bei beiden der Kanal `Microsoft-Windows-Sysmon/Operational` (nur Bob-PC:
+`847` Events, `E-021`). Sysmon wurde danach auf DC-01 und Alice-PC
+nachinstalliert; der zentrale Nachweis im Manager/Archiv und die Prüfung der
+Agent-`eventchannel`-Konfiguration stehen noch aus:
 [`setup/05-dc-restore-sysmon-telemetry.md`](setup/05-dc-restore-sysmon-telemetry.md).
-Solange das offen ist, ist `PL-001-L3` nicht reproduzierbar.
+Solange der Nachweis fehlt, ist `PL-001-L3` nicht als Hit belegt.
 
 **Portfolio-Stand:** Die ND-001–ND-004-Baseline wurde am 21.12.2026 erneut
 durchgeführt und per Wazuh-API verifiziert (Run `20261221T100751Z`). PL-001 ist
 als Baseline-Loop mit verifizierter API-Auswertung belegt: L1/L2/L4 sind
-erwartungsgemäße `miss`-Ergebnisse; L3 weicht wegen der fehlenden
+erwartungsgemäße `miss`-Ergebnisse; L3 wich wegen der fehlenden
 DC-01-Sysmon-Telemetrie von `hit` ab (Exit 3). Die einzige neue Sichtbarkeit
 war die Default-Suricata-Regel `86601` mit 5 L3-Service-Probe-Alerts auf
 `ubuntu-wazuh`. Die neuen PL-001-Regeln bleiben `DRAFT`, bis ein Hit- und ein
@@ -48,8 +49,9 @@ DRY_RUN=1 bash attack/nd-002-port-discovery.sh
 # 1) Baseline: ND-001 bis ND-004 in einem gemeinsamen Run
 ./run-all.sh
 
-# 2) Auf DC-01/Alice-PC zuerst Sysmon-Telemetrie prüfen und wiederherstellen
-#    (Blocker für L3/92110): siehe setup/05-dc-restore-sysmon-telemetry.md
+# 2) Nach Sysmon-Nachinstallation auf DC-01/Alice-PC zentrale Telemetrie
+#    nachweisen (offener Nachweis für L3/92110):
+#    siehe setup/05-dc-restore-sysmon-telemetry.md
 #
 # 3) Wazuh-Zugang für die Verifikation hinterlegen (einmalig)
 cp lab/.wazuh-api.env.example lab/.wazuh-api.env
@@ -81,11 +83,12 @@ Wazuh-Indexer über das Dashboard-Proxying ab (`/api/console/proxy`, Zugänge in
 Ergebnis wird unten an `loop-log.md` angehängt. Kontext- und Sensor-Alerts sind
 informativ und entscheiden bei Loops ohne Regel-ID nicht über das Ergebnis.
 
-> **Bekannte L3-Abweichung / Blocker:** `run-all.sh` erwartet für L3 weiterhin
-> einen `92110`-Treffer. Solange DC-01 keine Sysmon-Telemetrie an Wazuh liefert
-> (am 21.12.2026 kein Kanal `Microsoft-Windows-Sysmon/Operational`), bleibt der
-> L3-Lauf `miss` und `verify-run.sh` endet mit Exit 3. Das ist der dokumentierte
-> Umgebungs-Gap und kein stillschweigend angepasster Erfolg. Wiederherstellung:
+> **Bekannte L3-Abweichung / offener Nachweis:** `run-all.sh` erwartet für L3
+> weiterhin einen `92110`-Treffer. Solange DC-01 keine Sysmon-Telemetrie an
+> Wazuh liefert (am 21.12.2026 kein Kanal `Microsoft-Windows-Sysmon/Operational`;
+> Sysmon danach nachinstalliert), bleibt der L3-Lauf `miss` und
+> `verify-run.sh` endet mit Exit 3. Das ist der dokumentierte Umgebungs-Gap und
+> kein stillschweigend angepasster Erfolg. Nachweis:
 > `setup/05-dc-restore-sysmon-telemetry.md`.
 
 > **Hinweis:** Das Manager-API (`:55000`) liefert keine Alerts. Alerts liegen
@@ -128,7 +131,7 @@ kommen nach `docs/fallakten/evidence/00-002/`.
 | `setup/02-dc-enable-dns-logging.ps1` | DNS-Diagnoseprotokoll auf DC-01 |
 | `setup/03-wazuh-agent-localfiles.xml` | localfile-Blöcke für Wazuh-Agent (inkl. Sysmon-eventchannel) |
 | `setup/04-suricata-sensor.md` | Sensor-Runbook |
-| `setup/05-dc-restore-sysmon-telemetry.md` | **Blocker:** Sysmon-Telemetrie auf DC-01/Alice-PC prüfen und wiederherstellen |
+| `setup/05-dc-restore-sysmon-telemetry.md` | Sysmon-Telemetrie auf DC-01/Alice-PC nachweisen und L3-Re-Run vorbereiten |
 
 ## Werkzeuge
 

@@ -5,13 +5,13 @@
 | **Case number** | CASE FILE 00-002 |
 | **Case type** | Purple Team / SOC Detection Engineering |
 | **Environment** | LAB-00 (`192.168.42.0/24` / domain `purpleteamlab.test`) |
-| **Status** | 21.12.2026 - baseline ND-001 to ND-004 re-run and verified via Wazuh API; PL-001 evaluation complete, **blocker: DC-01 without Sysmon telemetry (L3 open)** |
+| **Status** | 21.12.2026 - baseline ND-001 to ND-004 re-run and verified via Wazuh API; PL-001 evaluation complete. Sysmon installed on DC-01 and Alice-PC after the run; central telemetry confirmation and L3 re-run pending. |
 | **Source system** | Kali Linux (`192.168.42.100`, interface `eth0`, Nmap `7.991`, `dig 9.20.31`) |
 | **Target systems** | DC-01 (`192.168.42.40`), Alice-PC (`192.168.42.31`), Bob-PC (`192.168.42.30`) |
-| **SIEM / telemetry** | Wazuh Manager (`192.168.42.20`, v4.14.7), Windows Event Logs, Sysmon (Bob-PC only on 21.12.2026; DC-01 and Alice-PC without Sysmon events), Suricata on `ubuntu-wazuh` |
+| **SIEM / telemetry** | Wazuh Manager (`192.168.42.20`, v4.14.7), Windows Event Logs, Sysmon (Bob-PC only in the 2nd run; DC-01 and Alice-PC installed afterwards, central confirmation pending), Suricata on `ubuntu-wazuh` |
 
-> **Primary blocker for closing PL-001 — DC-01 without Sysmon telemetry:**
-> On 21.12.2026 the Wazuh archive contained no `Microsoft-Windows-Sysmon/Operational` channel for DC-01 (`Agent 011`) or Alice-PC (`Agent 009`); Sysmon events came exclusively from Bob-PC (`847` events, `E-021`). The earlier Golden Baseline describes a local Sysmon installation on the Windows systems, but only Bob-PC delivered it centrally in the second run. Therefore the expected Sysmon `EID 3`-based Wazuh rule `92110` is **not reproducible** in `PL-001-L3` (`0` hits, `miss` instead of `hit`, exit 3). Before presenting this as a detection success or running L3 again, DC-01 must be checked and restored: Sysmon service/installation, the `Microsoft-Windows-Sysmon/Operational` event channel, and `eventchannel` collection in the Wazuh agent. Runbook: `lab/fallakten/00-002/setup/05-dc-restore-sysmon-telemetry.md`. The only new visibility in this run was Suricata default rule `86601` with 5 L3 service-probe alerts (`E-025`); it does not substitute for endpoint proof.
+> **Telemetry gap of the 2nd run — Sysmon installed on DC-01 and Alice-PC:**
+> On 21.12.2026 the Wazuh archive contained no `Microsoft-Windows-Sysmon/Operational` channel for DC-01 (`Agent 011`) or Alice-PC (`Agent 009`); Sysmon events came exclusively from Bob-PC (`847` events, `E-021`). The earlier Golden Baseline describes a local Sysmon installation on the Windows systems, but only Bob-PC delivered it centrally in the second run. Therefore the expected Sysmon `EID 3`-based Wazuh rule `92110` is **not reproduced** in `PL-001-L3` (`0` hits, `miss` instead of `hit`, exit 3). After the run, Sysmon was installed on DC-01 and Alice-PC; central confirmation in the Wazuh archive and the L3 re-run are still pending. Before presenting this as a detection success, the Sysmon service/installation, the `Microsoft-Windows-Sysmon/Operational` event channel, and `eventchannel` collection in the Wazuh agent must be confirmed and captured as evidence. Runbook: `lab/fallakten/00-002/setup/05-dc-restore-sysmon-telemetry.md`. The only new visibility in this run was Suricata default rule `86601` with 5 L3 service-probe alerts (`E-025`); it does not substitute for endpoint proof.
 
 ---
 
@@ -231,7 +231,7 @@ The documented state from ND-001 to ND-004 is the **baseline**. PL-001 turns it 
 
 **Next steps:**
 
-1. Check and restore Sysmon collection and agent configuration on DC-01 and Alice-PC; secure daily coverage as evidence again.
+1. After installing Sysmon on DC-01 and Alice-PC, prove central arrival in the Wazuh archive and the agent configuration; secure daily coverage as evidence (`E-026`).
 2. Repeat PL-001-L3 with expected `92110` hit and a subsequent negative/false-positive test.
 3. Test firewall drop logging (`setup/01`), DNS logging (`setup/02`), and the PL-001 rules (`100110`/`100111`, `100120`/`100121`, `100130`–`100132`, Suricata `1000002`–`1000004`) against real telemetry and document in the loop log.
 4. Keep raw evidence in `lab/fallakten/00-002/runs/20261221T100751Z/` (gitignored); curated extracts are under `docs/fallakten/evidence/00-002/`.

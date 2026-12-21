@@ -74,6 +74,13 @@
 .casefile-evidence-placeholder { display: grid; place-content: center; gap: 8px; min-height: 150px; padding: 20px; border-bottom: 1px dashed rgba(253,225,0,.32); background: repeating-linear-gradient(135deg,rgba(253,225,0,.03) 0 10px,transparent 10px 20px),#08090b; color: #fde100; text-align: center; }
 .casefile-evidence-placeholder strong { color: #aeb4ba; font: 500 9px/1.5 "JetBrains Mono",monospace; letter-spacing: .05em; text-transform: uppercase; }
 .casefile-evidence-placeholder span { color: #d3d5d8; font: 400 12px/1.5 "JetBrains Mono",monospace; overflow-wrap: anywhere; }
+.casefile-evidence-placeholder.is-historical { border-bottom-style: dotted; background: repeating-linear-gradient(135deg,rgba(174,180,186,.03) 0 10px,transparent 10px 20px),#08090b; color: #8e9499; }
+.casefile-document .casefile-evidence-preview { height: 150px; overflow: hidden; padding: 13px 15px; border-bottom: 1px solid #303438; background: linear-gradient(180deg,#0a0c0e,#070809); }
+.casefile-document .casefile-evidence-preview pre { margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; white-space: pre-wrap; }
+.casefile-document .casefile-evidence-preview code { display: block; padding: 0; border: 0; background: transparent; color: #b8c1b8; font: 400 9px/1.65 "JetBrains Mono",monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+.casefile-evidence-link { display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 9px; color: var(--case-yellow); font: 500 9px/1.4 "JetBrains Mono",monospace; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
+.casefile-evidence-link:hover { color: #fff3a0; text-decoration: underline; text-underline-offset: 3px; }
+.casefile-evidence-link:focus-visible { outline: 2px solid var(--case-yellow); outline-offset: 3px; }
 .casefile-evidence-body { padding: 14px 16px 16px; }
 .casefile-evidence-body p { margin: 0 0 8px; color: #c6c9cd; font: 400 12px/1.6 "Space Grotesk",sans-serif; }
 .casefile-evidence-id { color: var(--case-yellow) !important; font: 500 10px/1.5 "JetBrains Mono",monospace !important; letter-spacing: .04em; }

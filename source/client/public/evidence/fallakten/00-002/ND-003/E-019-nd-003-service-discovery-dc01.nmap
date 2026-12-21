@@ -1,0 +1,22 @@
+# Nmap 7.991 scan initiated Mon Dec 21 11:08:04 2026 as: /usr/lib/nmap/nmap -sV -n --reason -p 53,88,135,139,389,445,464,593,636,3268,3269,5985 -oA ~/lab/fallakten/00-002/runs/20261221T100751Z/ND-003_Service_Discovery_DC01 192.168.42.40
+Nmap scan report for 192.168.42.40
+Host is up, received arp-response (0.011s latency).
+
+PORT     STATE SERVICE       REASON          VERSION
+53/tcp   open  domain        syn-ack ttl 128 Simple DNS Plus
+88/tcp   open  kerberos-sec  syn-ack ttl 128 Microsoft Windows Kerberos (server time: 2026-12-21 10:08:10Z)
+135/tcp  open  msrpc         syn-ack ttl 128 Microsoft Windows RPC
+139/tcp  open  netbios-ssn   syn-ack ttl 128 Microsoft Windows netbios-ssn
+389/tcp  open  ldap          syn-ack ttl 128 Microsoft Windows Active Directory LDAP (Domain: purpleteamlab.test, Site: Default-First-Site-Name)
+445/tcp  open  microsoft-ds? syn-ack ttl 128
+464/tcp  open  kpasswd5?     syn-ack ttl 128
+593/tcp  open  ncacn_http    syn-ack ttl 128 Microsoft Windows RPC over HTTP 1.0
+636/tcp  open  tcpwrapped    syn-ack ttl 128
+3268/tcp open  ldap          syn-ack ttl 128 Microsoft Windows Active Directory LDAP (Domain: purpleteamlab.test, Site: Default-First-Site-Name)
+3269/tcp open  tcpwrapped    syn-ack ttl 128
+5985/tcp open  http          syn-ack ttl 128 Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP)
+MAC Address: [redacted] (VMware)
+Service Info: Host: DC01; OS: Windows; CPE: cpe:/o:microsoft:windows
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Mon Dec 21 11:08:11 2026 -- 1 IP address (1 host up) scanned in 6.73 seconds

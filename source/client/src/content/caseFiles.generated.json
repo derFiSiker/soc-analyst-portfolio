@@ -27,8 +27,8 @@
     "id": "network-discovery",
     "number": "00-002",
     "title": "Network Discovery & Detection",
-    "status": "Baseline + PL-001-Auswertung verifiziert / BLOCKER: DC-01 ohne Sysmon-Telemetrie (L3 offen)",
-    "statusEn": "Baseline and PL-001 evaluation verified / BLOCKER: DC-01 without Sysmon telemetry (L3 open)",
+    "status": "Baseline + PL-001-Auswertung verifiziert / Sysmon auf DC-01 und Alice-PC nachinstalliert, zentraler Nachweis und L3-Re-Run ausstehend",
+    "statusEn": "Baseline and PL-001 evaluation verified / Sysmon installed on DC-01 and Alice-PC, central confirmation and L3 re-run pending",
     "statusKey": "in-arbeit",
     "date": "21.12.2026",
     "tags": [

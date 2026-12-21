@@ -1,0 +1,76 @@
+{
+  "kind": "pl001_verification_summary",
+  "run_id": "20261221T100751Z",
+  "verified_on": "2026-12-21",
+  "backend": "dashboard proxy (/api/console/proxy)",
+  "target_agent_names": [
+    "Alice-PC",
+    "BOB-PC",
+    "DC01"
+  ],
+  "sensor_agent": "ubuntu-wazuh",
+  "sensor_location": "/var/log/suricata/eve.json",
+  "initial_verification_invalid": "Die erste Abfrage um 10:12:50-10:12:51Z filterte auf veraltete Agent-IDs 007,008,009 und ist im Loop-Log korrigiert; gueltig ist die namensbasierte Abfrage um 10:16:25-10:16:27Z.",
+  "loops": [
+    {
+      "loop": "PL-001-L1",
+      "run_id": "20261221T100751Z",
+      "start_utc": "2026-12-21T10:07:51Z",
+      "end_utc": "2026-12-21T10:08:08Z",
+      "rule_id": "",
+      "expect": "miss",
+      "result": "miss",
+      "total": 0,
+      "context_total": 0,
+      "sensor_total": 0,
+      "backend": "dashboard",
+      "matched": true
+    },
+    {
+      "loop": "PL-001-L2",
+      "run_id": "20261221T100751Z",
+      "start_utc": "2026-12-21T10:07:53Z",
+      "end_utc": "2026-12-21T10:08:19Z",
+      "rule_id": "100111",
+      "expect": "miss",
+      "result": "miss",
+      "total": 0,
+      "context_total": 1,
+      "sensor_total": 5,
+      "backend": "dashboard",
+      "matched": true
+    },
+    {
+      "loop": "PL-001-L3",
+      "run_id": "20261221T100751Z",
+      "start_utc": "2026-12-21T10:08:04Z",
+      "end_utc": "2026-12-21T10:08:26Z",
+      "rule_id": "92110",
+      "expect": "hit",
+      "result": "miss",
+      "total": 0,
+      "context_total": 3,
+      "sensor_total": 5,
+      "backend": "dashboard",
+      "matched": false
+    },
+    {
+      "loop": "PL-001-L4",
+      "run_id": "20261221T100751Z",
+      "start_utc": "2026-12-21T10:08:11Z",
+      "end_utc": "2026-12-21T10:08:26Z",
+      "rule_id": "",
+      "expect": "miss",
+      "result": "miss",
+      "total": 0,
+      "context_total": 3,
+      "sensor_total": 5,
+      "backend": "dashboard",
+      "matched": true
+    }
+  ],
+  "mismatches": [
+    "PL-001-L3"
+  ],
+  "note": "Nur Loop L3 hat eine erwartete Regel-ID (92110); L1/L4 haben noch keine zugeordnete Regel und werden als Baseline-miss mit getrenntem Kontext/Sensor-Zaehler gefuehrt."
+}

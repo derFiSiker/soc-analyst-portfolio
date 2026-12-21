@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { portfolioContent, type Language } from "@/content/portfolioContent";
 import { getCaseFile, getCaseMarkdown, isCaseFileId, stripFrontMatter, type CaseFileEntry } from "@/content/caseFiles";
+import caseEvidenceManifest from "@/content/caseEvidence.generated.json";
 import "./caseFilePage.css";
 import SceneMount from "@/scene/SceneMount";
 
@@ -19,6 +20,18 @@ function nodeText(node: ReactNode): string {
 }
 
 type EvidenceRow = { id: string; title: string; source: string; statement: string };
+type CaseEvidenceArtifact = {
+  id: string;
+  title: string;
+  phase: string;
+  kind: string;
+  file: string;
+  url: string;
+  bytes: number;
+  preview: string[];
+  macRedacted: boolean;
+  pathsShortened: boolean;
+};
 
 function parseEvidenceRegister(markdown: string): EvidenceRow[] {
   const section = markdown.split(/^## 6\. (?:Evidenzregister|Evidence register)/m)[1] ?? "";
@@ -58,9 +71,10 @@ function CaseFileDocument({ caseFile }: { caseFile: CaseFileEntry }) {
     return stored === "en" || stored === "de" ? stored : "de";
   });
   const copy = language === "de"
-    ? { back: "Portfolio-Übersicht", toc: "Aktennavigation", overview: "Zur Projektübersicht", language: "Sprache auswählen", dossier: "Technische Fallakte", caseLabel: "Fallakte", repository: "Repository öffnen", timelineLabel: "Zeitlinie / Phasen", evidenceHeading: "Evidenzregister — Artefakte", evidencePending: "Artefakt ausstehend — wird ergänzt", evidenceNote: "Die Platzhalter markieren die im Evidenzregister (§6) geführten Belege. Originaldateien (Screenshots, Log-Exporte, PCAPs) werden nach Prüfung hier eingebettet.", loopTitle: "Purple Loop / Detection Engineering", loopSteps: ["Attack", "Detect", "Lücke finden", "Regel schreiben", "Re-Run", "Beweis sichern"], loopStatus: "Baseline dokumentiert. Der erste PL-001-Lauf und sein verifizierter Re-Run stehen noch aus.", statusLabel: "Arbeitsstand" }
-    : { back: "Portfolio overview", toc: "Case navigation", overview: "Back to projects", language: "Select language", dossier: "Technical case file", caseLabel: "Case file", repository: "Open repository", timelineLabel: "Timeline / phases", evidenceHeading: "Evidence register — artefacts", evidencePending: "Artefact pending — to be added", evidenceNote: "These placeholders mark the items listed in the evidence register (§6). Original files (screenshots, log exports, PCAPs) will be embedded here after review.", loopTitle: "Purple Loop / Detection Engineering", loopSteps: ["Attack", "Detect", "Find the gap", "Write the rule", "Re-run", "Prove the detection"], loopStatus: "Baseline documented. The first PL-001 run and its verified re-run are still pending.", statusLabel: "Current status" };
+    ? { back: "Portfolio-Übersicht", toc: "Aktennavigation", overview: "Zur Projektübersicht", language: "Sprache auswählen", dossier: "Technische Fallakte", caseLabel: "Fallakte", repository: "Repository öffnen", timelineLabel: "Zeitlinie / Phasen", evidenceHeading: "Evidenzregister — Artefakte", evidencePending: "Artefakt ausstehend — wird ergänzt", evidenceHistorical: "Historischer Vorgängerbeleg — kein Rohartefakt mehr vorhanden", evidenceNote: "Die Einträge E-014 bis E-025 sind als bereinigte Artefakt-Kopien hinterlegt (MAC-Adressen redigiert, lokale Pfade gekürzt) und direkt abrufbar. E-001 bis E-013 sind historische Vorgängerbelege ohne erhaltene Rohdaten. Screenshots werden ergänzt, sobald geprüfte Aufnahmen vorliegen.", evidenceOpen: "Artefakt öffnen", evidenceRedacted: "MAC-Adressen redigiert", evidenceShortened: "lokale Pfade gekürzt", loopTitle: "Purple Loop / Detection Engineering", loopSteps: ["Attack", "Detect", "Lücke finden", "Regel schreiben", "Re-Run", "Beweis sichern"], loopStatus: "Baseline und PL-001-Auswertung des 2. Laufs sind verifiziert. Nach der Sysmon-Nachinstallation auf DC-01 und Alice-PC stehen der Telemetrie-Nachweis und der L3-Re-Run (92110 erwartet) noch aus; alle PL-001-Regeln bleiben DRAFT.", statusLabel: "Arbeitsstand" }
+    : { back: "Portfolio overview", toc: "Case navigation", overview: "Back to projects", language: "Select language", dossier: "Technical case file", caseLabel: "Case file", repository: "Open repository", timelineLabel: "Timeline / phases", evidenceHeading: "Evidence register — artefacts", evidencePending: "Artefact pending — to be added", evidenceHistorical: "Historical predecessor evidence — no raw artefact remains", evidenceNote: "Items E-014 to E-025 are published as sanitized artifact copies (MAC addresses redacted, local paths shortened) and can be opened directly. E-001 to E-013 are historical predecessor evidence without surviving raw data. Screenshots will be added once reviewed captures exist.", evidenceOpen: "Open artifact", evidenceRedacted: "MAC addresses redacted", evidenceShortened: "local paths shortened", loopTitle: "Purple Loop / Detection Engineering", loopSteps: ["Attack", "Detect", "Find the gap", "Write the rule", "Re-run", "Prove the detection"], loopStatus: "The baseline and PL-001 evaluation of the second run are verified. After Sysmon was installed on DC-01 and Alice-PC, telemetry confirmation and the L3 re-run (expecting 92110) are still pending; all PL-001 rules remain DRAFT.", statusLabel: "Current status" };
   const sourceMarkdown = getCaseMarkdown(caseFile, language);
+  const evidenceArtifacts = new Map((caseEvidenceManifest as CaseEvidenceArtifact[]).map((artifact) => [artifact.id, artifact]));
   const translationMissing = language === "en" && sourceMarkdown === undefined;
   const markdown = stripFrontMatter(sourceMarkdown ?? getCaseMarkdown(caseFile, "de") ?? "");
   const markdownTitle = markdown.match(/^#\s+(.+)$/m)?.[1] ?? caseFile.title;
@@ -74,10 +88,24 @@ function CaseFileDocument({ caseFile }: { caseFile: CaseFileEntry }) {
   const evidenceItems = parseEvidenceRegister(markdown);
   const portfolioCase = portfolioContent[language].caseStudies.find((entry) => entry.id === caseFile.id);
   const repositoryHref = caseFile.repo ? `https://github.com/derFiSiker/${caseFile.repo}` : null;
+  const caseHref = `/case-studies/${caseFile.id}/`;
   const switchLanguage = (next: Language) => {
     setLanguage(next);
     window.localStorage.setItem("marco-soc-language", next);
   };
+
+  useEffect(() => {
+    const scrollToHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (!id) return;
+      // The case file is a lazy-loaded route: on direct deep links the target
+      // heading does not exist yet when the browser first handles the hash.
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
+    };
+    scrollToHash();
+    window.addEventListener("hashchange", scrollToHash);
+    return () => window.removeEventListener("hashchange", scrollToHash);
+  }, [caseFile.id, language]);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -128,7 +156,7 @@ function CaseFileDocument({ caseFile }: { caseFile: CaseFileEntry }) {
       <div className="casefile-layout">
         <nav className="casefile-toc" aria-label={copy.toc}>
           <span className="casefile-toc-label">{copy.toc}</span>
-          <ol>{sections.map((section) => <li key={section}><a href={`#${headingId(section)}`}>{section}</a></li>)}</ol>
+          <ol>{sections.map((section) => <li key={section}><a href={`${caseHref}#${headingId(section)}`}>{section}</a></li>)}</ol>
           <a className="casefile-toc-back" href="/#projects">{copy.overview}<ArrowUpRight size={13} /></a>
         </nav>
         <main className="casefile-document" lang={translationMissing ? "de" : language}>
@@ -136,7 +164,7 @@ function CaseFileDocument({ caseFile }: { caseFile: CaseFileEntry }) {
           {phases.length > 0 && (
             <nav className="casefile-timeline" aria-label={copy.timelineLabel}>
               <span className="casefile-timeline-label">{copy.timelineLabel}</span>
-              <ol>{phases.map((phase) => <li key={phase.code}><a href={`#${phase.id}`}><b>{phase.code}</b><span>{phase.title}</span></a></li>)}</ol>
+              <ol>{phases.map((phase) => <li key={phase.code}><a href={`${caseHref}#${phase.id}`}><b>{phase.code}</b><span>{phase.title}</span></a></li>)}</ol>
             </nav>
           )}
           {caseFile.id === "network-discovery" && (
@@ -159,20 +187,38 @@ function CaseFileDocument({ caseFile }: { caseFile: CaseFileEntry }) {
               <div className="casefile-evidence-grid">
                 {evidenceItems.map((item) => {
                   const Icon = evidenceIcon(item);
+                  const artifact = evidenceArtifacts.get(item.id);
+                  const historical = /Historischer Vorgängerbeleg|Historical predecessor evidence/iu.test(item.statement);
+                  const sanitizedLabels = artifact
+                    ? [
+                        artifact.macRedacted && copy.evidenceRedacted,
+                        artifact.pathsShortened && copy.evidenceShortened,
+                      ].filter(Boolean).join(" · ")
+                    : "";
                   return (
                     <article className="casefile-evidence-card" key={item.id}>
-                      {/* Publish step: replace the placeholder div below with
-                          <img src={`/evidence/fallakten/${caseFile.number}/${item.id.toLowerCase()}-<type>.<ext>`} alt="…" />
-                          after copying the reviewed file to source/client/public/evidence/. */}
-                      <div className="casefile-evidence-placeholder" role="img" aria-label={`${item.id}: ${copy.evidencePending}`}>
-                        <Icon size={22} aria-hidden="true" />
-                        <strong>{copy.evidencePending}</strong>
-                        <span>{item.title}</span>
-                      </div>
+                      {artifact ? (
+                        <div className="casefile-evidence-preview" aria-label={`${item.id}: ${artifact.title}`}>
+                          <pre><code>{artifact.preview.join("\n")}</code></pre>
+                        </div>
+                      ) : (
+                        <div className={`casefile-evidence-placeholder${historical ? " is-historical" : ""}`} role="img" aria-label={`${item.id}: ${historical ? copy.evidenceHistorical : copy.evidencePending}`}>
+                          <Icon size={22} aria-hidden="true" />
+                          <strong>{historical ? copy.evidenceHistorical : copy.evidencePending}</strong>
+                          <span>{item.title}</span>
+                        </div>
+                      )}
                       <div className="casefile-evidence-body">
                         <p className="casefile-evidence-id">{item.id} · {item.source}</p>
                         <p>{item.statement}</p>
-                        <p className="casefile-evidence-path">docs/fallakten/evidence/{caseFile.number}/</p>
+                        {artifact ? (
+                          <>
+                            <a className="casefile-evidence-link" href={artifact.url} target="_blank" rel="noreferrer">{copy.evidenceOpen} <ArrowUpRight size={13} /></a>
+                            <p className="casefile-evidence-path">{artifact.file} · {artifact.bytes} Bytes{sanitizedLabels ? ` · ${sanitizedLabels}` : ""}</p>
+                          </>
+                        ) : (
+                          <p className="casefile-evidence-path">docs/fallakten/evidence/{caseFile.number}/</p>
+                        )}
                       </div>
                     </article>
                   );

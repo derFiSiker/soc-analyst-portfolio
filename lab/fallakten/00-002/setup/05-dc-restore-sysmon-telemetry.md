@@ -1,10 +1,12 @@
 # DC-01 und Alice-PC: Sysmon-Telemetrie wiederherstellen
 
-Status: **OFFEN — Blocker für PL-001-L3.** Im 2. Lauf am 21.12.2026 lagen im
-Wazuh-Archiv nur von Bob-PC Sysmon-Events vor (`E-021`: Bob-PC `847` Events im
-Kanal `Microsoft-Windows-Sysmon/Operational`; DC-01 und Alice-PC kein
-Sysmon-Kanal). Deshalb konnte die erwartete Regel `92110` auf DC-01 nicht
-auslösen. Die Fallakte dokumentiert das als Umgebungs-Gap, nicht als
+Status: **OFFEN — zentraler Telemetrie-Nachweis für L3.** Im 2. Lauf am
+21.12.2026 lagen im Wazuh-Archiv nur von Bob-PC Sysmon-Events vor (`E-021`:
+Bob-PC `847` Events im Kanal `Microsoft-Windows-Sysmon/Operational`; DC-01 und
+Alice-PC kein Sysmon-Kanal). Deshalb konnte die erwartete Regel `92110` auf
+DC-01 nicht auslösen. Sysmon wurde danach auf DC-01 und Alice-PC
+nachinstalliert; die zentrale Ankunft im Wazuh-Archiv und der L3-Re-Run stehen
+noch aus. Die Fallakte dokumentiert den 2. Lauf als Umgebungs-Gap, nicht als
 Detection-Erfolg.
 
 ## Ziel
