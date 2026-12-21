@@ -4,7 +4,18 @@
   Einfügen in C:\Program Files (x86)\ossec-agent\ossec.conf innerhalb von <ossec_config>.
   Danach Dienst neu starten: Restart-Service WazuhSvc
   Status: DRAFT — im Loop verifizieren (Pfad, Format, aktuelle Agent-ID 011).
+
+  BLOCKER 21.12.2026 (E-021): Auf DC-01 lagen keine Sysmon-Events in Wazuh vor.
+  Vor diesem Setup zuerst Sysmon-Installation/Dienst und die eventchannel-
+  Erfassung von "Microsoft-Windows-Sysmon/Operational" prüfen:
+  setup/05-dc-restore-sysmon-telemetry.md. Die Vorlage unten ergänzt diesen
+  Kanal, sobald Sysmon auf dem Host aktiv ist; mit Bob-PC vergleichen.
 -->
+<localfile>
+  <location>Microsoft-Windows-Sysmon/Operational</location>
+  <log_format>eventchannel</log_format>
+</localfile>
+
 <localfile>
   <log_format>syslog</log_format>
   <location>C:\Windows\System32\LogFiles\Firewall\pfirewall.log</location>

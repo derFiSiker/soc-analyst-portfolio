@@ -102,3 +102,8 @@ Jeder Eintrag wird von `run-loop.sh` geschrieben.
 - Zeitfenster UTC: `2026-12-21T10:08:11Z` – `2026-12-21T10:08:26Z`
 - Prüfung: `api` (dashboard) · Ergebnis: **`miss`** (erwartet `miss`, Regel-Treffer 0, Ziel-Kontext 3, Sensor-Kontext 5)
 - Kontext: `lab/fallakten/00-002/runs/20261221T100751Z/PL-001-L4/verify-context.json`, Sensor: `.../verify-sensor.json`
+
+### Blockerhinweis · 2026-12-21
+- Tagesauswertung (`E-021`, `wazuh-archives-*`): DC-01 und Alice-PC lieferten am 21.12.2026 keine Sysmon-Events; Kanal `Microsoft-Windows-Sysmon/Operational` nur bei Bob-PC (`847` Events).
+- Damit ist die erwartete L3-Regel `92110` im 2. Lauf nicht reproduzierbar (`miss` statt `hit`, Exit 3); das ist ein offener Umgebungs-Blocker, kein Detection-Erfolg.
+- Vor einem erneuten L3-Lauf Sysmon-Installation/Dienst und Wazuh-`eventchannel` auf DC-01/Alice-PC prüfen und wiederherstellen: `setup/05-dc-restore-sysmon-telemetry.md`.

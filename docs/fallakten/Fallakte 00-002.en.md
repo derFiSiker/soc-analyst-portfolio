@@ -5,10 +5,13 @@
 | **Case number** | CASE FILE 00-002 |
 | **Case type** | Purple Team / SOC Detection Engineering |
 | **Environment** | LAB-00 (`192.168.42.0/24` / domain `purpleteamlab.test`) |
-| **Status** | 21.12.2026 - baseline ND-001 to ND-004 re-run and verified via Wazuh API; PL-001 loop run documented with L3 deviation |
+| **Status** | 21.12.2026 - baseline ND-001 to ND-004 re-run and verified via Wazuh API; PL-001 evaluation complete, **blocker: DC-01 without Sysmon telemetry (L3 open)** |
 | **Source system** | Kali Linux (`192.168.42.100`, interface `eth0`, Nmap `7.991`, `dig 9.20.31`) |
 | **Target systems** | DC-01 (`192.168.42.40`), Alice-PC (`192.168.42.31`), Bob-PC (`192.168.42.30`) |
-| **SIEM / telemetry** | Wazuh Manager (`192.168.42.20`, v4.14.7), Windows Event Logs, Sysmon (Bob-PC only on 21.12.2026), Suricata on `ubuntu-wazuh` |
+| **SIEM / telemetry** | Wazuh Manager (`192.168.42.20`, v4.14.7), Windows Event Logs, Sysmon (Bob-PC only on 21.12.2026; DC-01 and Alice-PC without Sysmon events), Suricata on `ubuntu-wazuh` |
+
+> **Primary blocker for closing PL-001 — DC-01 without Sysmon telemetry:**
+> On 21.12.2026 the Wazuh archive contained no `Microsoft-Windows-Sysmon/Operational` channel for DC-01 (`Agent 011`) or Alice-PC (`Agent 009`); Sysmon events came exclusively from Bob-PC (`847` events, `E-021`). The earlier Golden Baseline describes a local Sysmon installation on the Windows systems, but only Bob-PC delivered it centrally in the second run. Therefore the expected Sysmon `EID 3`-based Wazuh rule `92110` is **not reproducible** in `PL-001-L3` (`0` hits, `miss` instead of `hit`, exit 3). Before presenting this as a detection success or running L3 again, DC-01 must be checked and restored: Sysmon service/installation, the `Microsoft-Windows-Sysmon/Operational` event channel, and `eventchannel` collection in the Wazuh agent. Runbook: `lab/fallakten/00-002/setup/05-dc-restore-sysmon-telemetry.md`. The only new visibility in this run was Suricata default rule `86601` with 5 L3 service-probe alerts (`E-025`); it does not substitute for endpoint proof.
 
 ---
 

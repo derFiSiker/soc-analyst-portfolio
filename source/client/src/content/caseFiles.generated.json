@@ -27,8 +27,8 @@
     "id": "network-discovery",
     "number": "00-002",
     "title": "Network Discovery & Detection",
-    "status": "Baseline + PL-001-Lauf verifiziert / L3-Telemetriegap dokumentiert",
-    "statusEn": "Baseline and PL-001 run verified / L3 telemetry gap documented",
+    "status": "Baseline + PL-001-Auswertung verifiziert / BLOCKER: DC-01 ohne Sysmon-Telemetrie (L3 offen)",
+    "statusEn": "Baseline and PL-001 evaluation verified / BLOCKER: DC-01 without Sysmon telemetry (L3 open)",
     "statusKey": "in-arbeit",
     "date": "21.12.2026",
     "tags": [

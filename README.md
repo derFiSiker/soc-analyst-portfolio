@@ -30,19 +30,19 @@ nachvollziehbaren, dateibasierten Detection- und Fallakten-Pipeline.
 | Kali Linux | Angreifer / Scan-Quelle, Wazuh Agent `006` | `192.168.42.100` |
 | Wazuh Manager / Sensor | SIEM, Dashboard, Indexer, Suricata (`ubuntu-wazuh`), Agent `000` | `192.168.42.20` |
 | Bob-PC | Windows-Client, Agent `010`, Sysmon-Telemetrie vorhanden | `192.168.42.30` |
-| Alice-PC | Windows-Client, Agent `009` | `192.168.42.31` |
-| DC-01 | Domain Controller, Agent `011` | `192.168.42.40` |
+| Alice-PC | Windows-Client, Agent `009`; keine Sysmon-Events am 21.12.2026 | `192.168.42.31` |
+| DC-01 | Domain Controller, Agent `011`; **keine Sysmon-Events am 21.12.2026 (Blocker)** | `192.168.42.40` |
 
 Domäne: `purpleteamlab.test`. Details: [`docs/labor-00/LABOR-00-GOLDEN-BASELINE.md`](docs/labor-00/LABOR-00-GOLDEN-BASELINE.md).
 
-> Stand 21.12.2026: Am zweiten Messlauf lag Sysmon-Telemetrie nur von Bob-PC vor; DC-01 und Alice-PC lieferten keine Sysmon-Events. Die Agent-IDs wurden nach dem Re-Enrollment aktualisiert; die Loop-Verifikation filtert deshalb auf stabile Agent-Namen.
+> **Blocker (Stand 21.12.2026):** Am zweiten Messlauf lag Sysmon-Telemetrie nur von Bob-PC vor; DC-01 und Alice-PC lieferten keine Sysmon-Events (kein Kanal `Microsoft-Windows-Sysmon/Operational` im Wazuh-Archiv). Dadurch ist die erwartete L3-Regel `92110` nicht reproduzierbar. Wiederherstellung: [`lab/fallakten/00-002/setup/05-dc-restore-sysmon-telemetry.md`](lab/fallakten/00-002/setup/05-dc-restore-sysmon-telemetry.md). Die Agent-IDs wurden nach dem Re-Enrollment aktualisiert; die Loop-Verifikation filtert deshalb auf stabile Agent-Namen.
 
 ## Fallakten
 
 | Fallakte | Thema | Status |
 |---|---|---|
 | `00-001` | LAB-00 Foundation | Infrastruktur eingerichtet / Baseline offen |
-| `00-002` | Network Discovery & Detection | Baseline + PL-001-Lauf verifiziert / L3-Telemetriegap dokumentiert |
+| `00-002` | Network Discovery & Detection | Baseline + PL-001-Auswertung verifiziert / **Blocker: DC-01 ohne Sysmon-Telemetrie (L3 offen)** |
 
 Die Fallakten `00-003` bis `00-006` sind geplant. Die Website zeigt sie als
 Platzhalter.

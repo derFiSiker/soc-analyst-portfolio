@@ -2,8 +2,8 @@
 id: network-discovery
 number: "00-002"
 title: "Network Discovery & Detection"
-status: "Baseline + PL-001-Lauf verifiziert / L3-Telemetriegap dokumentiert"
-statusEn: "Baseline and PL-001 run verified / L3 telemetry gap documented"
+status: "Baseline + PL-001-Auswertung verifiziert / BLOCKER: DC-01 ohne Sysmon-Telemetrie (L3 offen)"
+statusEn: "Baseline and PL-001 evaluation verified / BLOCKER: DC-01 without Sysmon telemetry (L3 open)"
 statusKey: in-arbeit
 date: "21.12.2026"
 tags: [Kali Linux, Wazuh, Wireshark, Network Monitoring]
@@ -23,10 +23,13 @@ summaryEn: "Model network discovery, port scans, and service enumeration as obse
 | **Aktenzeichen** | FALLAKTE 00-002 |
 | **Falltyp** | Purple Team / SOC Detection Engineering |
 | **Umgebung** | LAB-00 (`192.168.42.0/24` / Domäne `purpleteamlab.test`) |
-| **Stand / Status** | 21.12.2026 - Baseline ND-001 bis ND-004 erneut durchgeführt und per Wazuh-API verifiziert; PL-001-Loop-Lauf mit L3-Abweichung dokumentiert |
+| **Stand / Status** | 21.12.2026 - Baseline ND-001 bis ND-004 erneut durchgeführt und per Wazuh-API verifiziert; PL-001-Auswertung abgeschlossen, **Blocker: DC-01 ohne Sysmon-Telemetrie (L3 offen)** |
 | **Quellsystem** | Kali Linux (`192.168.42.100`, Interface `eth0`, Nmap `7.991`, `dig 9.20.31`) |
 | **Zielsysteme** | DC-01 (`192.168.42.40`), Alice-PC (`192.168.42.31`), Bob-PC (`192.168.42.30`) |
-| **SIEM / Telemetrie** | Wazuh Manager (`192.168.42.20`, v4.14.7), Windows Event Logs, Sysmon (nur Bob-PC am 21.12.2026), Suricata auf `ubuntu-wazuh` |
+| **SIEM / Telemetrie** | Wazuh Manager (`192.168.42.20`, v4.14.7), Windows Event Logs, Sysmon (nur Bob-PC am 21.12.2026; DC-01 und Alice-PC ohne Sysmon-Events), Suricata auf `ubuntu-wazuh` |
+
+> **Wichtigster Blocker für den Abschluss von PL-001 — DC-01 ohne Sysmon-Telemetrie:**
+> Am 21.12.2026 lag im Wazuh-Archiv für DC-01 (`Agent 011`) und Alice-PC (`Agent 009`) kein Kanal `Microsoft-Windows-Sysmon/Operational` vor; Sysmon-Events kamen ausschließlich von Bob-PC (`847` Events, `E-021`). Die frühere Golden Baseline beschreibt eine lokale Sysmon-Installation auf den Windows-Systemen, zentral wirksam war sie im 2. Lauf aber nur auf Bob-PC. Dadurch ist die erwartete Sysmon-`EID-3`-basierte Wazuh-Regel `92110` in `PL-001-L3` **nicht reproduzierbar** (`0` Treffer, `miss` statt `hit`, Exit 3). Vor jedem Push als „Detection-Erfolg“ und vor dem nächsten L3-Lauf muss auf DC-01 geprüft und wiederhergestellt werden: Sysmon-Dienst/Installation, Ereigniskanal `Microsoft-Windows-Sysmon/Operational` und die `eventchannel`-Erfassung im Wazuh-Agent. Runbook: `lab/fallakten/00-002/setup/05-dc-restore-sysmon-telemetry.md`. Die einzige neue Sichtbarkeit im Lauf war die Default-Suricata-Regel `86601` mit 5 L3-Service-Probe-Alerts (`E-025`); sie ersetzt keinen Endpoint-Nachweis.
 
 ---
 
