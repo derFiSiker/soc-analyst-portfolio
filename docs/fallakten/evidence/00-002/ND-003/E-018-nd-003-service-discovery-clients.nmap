@@ -1,0 +1,17 @@
+# Nmap 7.991 scan initiated Mon Dec 21 11:08:04 2026 as: /usr/lib/nmap/nmap -sV -n --reason -p 135 -oA /home/kali/soc-analyst-portfolio/lab/fallakten/00-002/runs/20261221T100751Z/ND-003_Service_Discovery_Clients 192.168.42.30 192.168.42.31
+Nmap scan report for 192.168.42.30
+Host is up, received arp-response (0.0012s latency).
+
+PORT    STATE    SERVICE REASON      VERSION
+135/tcp filtered msrpc   no-response
+MAC Address: 00:0C:29:AD:6B:4E (VMware)
+
+Nmap scan report for 192.168.42.31
+Host is up, received arp-response (0.0014s latency).
+
+PORT    STATE    SERVICE REASON      VERSION
+135/tcp filtered msrpc   no-response
+MAC Address: 00:0C:29:20:04:14 (VMware)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Mon Dec 21 11:08:04 2026 -- 2 IP addresses (2 hosts up) scanned in 0.73 seconds

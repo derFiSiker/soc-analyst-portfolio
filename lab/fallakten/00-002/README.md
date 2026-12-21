@@ -4,9 +4,13 @@ Werkzeuge für den Loop **Attack → Detect → Lücke → Regel → Re-Run → 
 zur Fallakte 00-002. Die inhaltliche Doku bleibt in
 `docs/fallakten/Fallakte 00-002.md`; hier liegen Skripte, Setup und Loop-Log.
 
-**Portfolio-Stand:** Die ND-001–ND-004-Baseline ist dokumentiert. PL-001 ist
-für die erste iterative Detection-Prüfung vorbereitet; bis ein Lauf samt
-Re-Run im `loop-log.md` belegt ist, gelten die neuen Regeln als unvalidiert.
+**Portfolio-Stand:** Die ND-001–ND-004-Baseline wurde am 21.12.2026 erneut
+durchgeführt und per Wazuh-API verifiziert (Run `20261221T100751Z`). PL-001 ist
+als Baseline-Loop belegt: L1/L2/L4 sind erwartungsgemäße `miss`-Ergebnisse; L3
+weicht von `hit` ab, weil DC-01 am 21.12.2026 keine Sysmon-Events lieferte.
+Die einzige neue Sichtbarkeit war die Default-Suricata-Regel `86601` mit 5
+L3-Service-Probe-Alerts auf `ubuntu-wazuh`. Die neuen PL-001-Regeln bleiben
+`DRAFT`, bis ein Hit- und ein Negativ-/FP-Run belegt sind.
 
 ## Voraussetzungen
 
@@ -56,10 +60,19 @@ runs/<RUN_ID>/
 
 `verify-run.sh` liest die Zeitfenster aus `result.json`, fragt den
 Wazuh-Indexer über das Dashboard-Proxying ab (`/api/console/proxy`, Zugänge in
-`lab/.wazuh-api.env`) und prüft standardmäßig nur die Ziel-Agents `007,008,009`
-(`TARGET_AGENT_IDS` überschreibbar). Pro Loop entstehen `verify.json`,
-`verify-context.json` und `verify-summary.json`; das Ergebnis wird unten an
-`loop-log.md` angehängt.
+`lab/.wazuh-api.env`) und filtert standardmäßig auf die stabilen Agent-Namen
+`Alice-PC,BOB-PC,DC01` (`TARGET_AGENT_NAMES` bzw. optional `TARGET_AGENT_IDS`
+überschreibbar). Zusätzlich fragt es den Sensor `ubuntu-wazuh` an
+`/var/log/suricata/eve.json` getrennt ab (`SENSOR_AGENT_NAMES`,
+`SENSOR_LOCATION`). Pro Loop entstehen `verify.json` (nur bei Regel-ID),
+`verify-context.json`, `verify-sensor.json` und `verify-summary.json`; das
+Ergebnis wird unten an `loop-log.md` angehängt. Kontext- und Sensor-Alerts sind
+informativ und entscheiden bei Loops ohne Regel-ID nicht über das Ergebnis.
+
+> **Bekannte L3-Abweichung:** `run-all.sh` erwartet für L3 weiterhin einen
+> `92110`-Treffer. Solange DC-01 keine Sysmon-Telemetrie an Wazuh liefert,
+> bleibt der L3-Lauf `miss` und `verify-run.sh` endet mit Exit 3. Das ist der
+> dokumentierte Umgebungs-Gap und kein stillschweigend angepasster Erfolg.
 
 > **Hinweis:** Das Manager-API (`:55000`) liefert keine Alerts. Alerts liegen
 > im Indexer (`wazuh-alerts-*`); deshalb der Dashboard-Proxy (oder direkt

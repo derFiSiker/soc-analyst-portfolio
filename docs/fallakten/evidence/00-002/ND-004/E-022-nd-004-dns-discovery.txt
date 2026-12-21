@@ -1,0 +1,78 @@
+[10:08:11Z] ND-004 SOA purpleteamlab.test
+
+; <<>> DiG 9.20.31-1-Debian <<>> @192.168.42.40 purpleteamlab.test SOA +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 61314
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 3
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 4000
+;; QUESTION SECTION:
+;purpleteamlab.test.		IN	SOA
+
+;; ANSWER SECTION:
+purpleteamlab.test.	3600	IN	SOA	dc01.purpleteamlab.test. hostmaster.purpleteamlab.test. 89 900 600 86400 3600
+
+;; ADDITIONAL SECTION:
+dc01.purpleteamlab.test. 1200	IN	A	192.168.42.40
+dc01.purpleteamlab.test. 1200	IN	A	192.168.134.134
+
+;; Query time: 3 msec
+;; SERVER: 192.168.42.40#53(192.168.42.40) (UDP)
+;; WHEN: Mon Dec 21 11:08:11 CET 2026
+;; MSG SIZE  rcvd: 131
+
+[10:08:11Z] ND-004 LDAP-SRV
+
+; <<>> DiG 9.20.31-1-Debian <<>> @192.168.42.40 _ldap._tcp.dc._msdcs.purpleteamlab.test SRV +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 3510
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 3
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 4000
+;; QUESTION SECTION:
+;_ldap._tcp.dc._msdcs.purpleteamlab.test. IN SRV
+
+;; ANSWER SECTION:
+_ldap._tcp.dc._msdcs.purpleteamlab.test. 600 IN	SRV 0 100 389 dc01.purpleteamlab.test.
+
+;; ADDITIONAL SECTION:
+dc01.purpleteamlab.test. 1200	IN	A	192.168.42.40
+dc01.purpleteamlab.test. 1200	IN	A	192.168.134.134
+
+;; Query time: 3 msec
+;; SERVER: 192.168.42.40#53(192.168.42.40) (UDP)
+;; WHEN: Mon Dec 21 11:08:11 CET 2026
+;; MSG SIZE  rcvd: 143
+
+[10:08:11Z] ND-004 Kerberos-SRV
+
+; <<>> DiG 9.20.31-1-Debian <<>> @192.168.42.40 _kerberos._tcp.purpleteamlab.test SRV +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 55675
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 3
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 4000
+;; QUESTION SECTION:
+;_kerberos._tcp.purpleteamlab.test. IN	SRV
+
+;; ANSWER SECTION:
+_kerberos._tcp.purpleteamlab.test. 600 IN SRV	0 100 88 dc01.purpleteamlab.test.
+
+;; ADDITIONAL SECTION:
+dc01.purpleteamlab.test. 1200	IN	A	192.168.42.40
+dc01.purpleteamlab.test. 1200	IN	A	192.168.134.134
+
+;; Query time: 7 msec
+;; SERVER: 192.168.42.40#53(192.168.42.40) (UDP)
+;; WHEN: Mon Dec 21 11:08:11 CET 2026
+;; MSG SIZE  rcvd: 137
+

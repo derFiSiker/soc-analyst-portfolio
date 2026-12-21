@@ -1,19 +1,26 @@
-# PL-001 — Suricata-Sensor aufbauen (Voraussetzung L1/L2/L3/L4)
+# PL-001 — Suricata-Sensor betreiben (Voraussetzung L1/L2/L3/L4)
 
-Status: **Runbook, noch nicht durchgeführt.** Ein Sensor existiert in LAB-00
-bisher nicht.
+Status: **Variante A ist im 2. Messlauf am 21.12.2026 belegt.** Der Sensor lief
+auf dem Wazuh-Host `ubuntu-wazuh` (`192.168.42.20`, Agent `000`) und schrieb
+nach `/var/log/suricata/eve.json`. Die Wazuh-Default-Regel `86601` erfasste
+5 Alerts zu den L3-Service-Probes (4× Nmap-User-Agent auf `5985/tcp`, 1×
+Applayer-Mismatch auf `135/tcp`; Evidenz E-025). Die PL-001-Custom-Regeln
+(`1000001`–`1000004` in `detection/suricata/pl-001-recon.rules`) sind noch
+`DRAFT` und wurden im 2. Lauf nicht als Treffer beobachtet.
 
 ## Ziel
 
 Ein Suricata-Sensor im Segment `192.168.42.0/24` sieht den Traffic zwischen
 Kali (`192.168.42.100`) und den Zielen und schreibt Alerts nach `eve.json`.
+Die Wazuh-Integration auf `ubuntu-wazuh` macht diese Alerts über die
+Default-Regel `86601` im Indexer (`wazuh-alerts-*`) sichtbar.
 
 ## Varianten
 
 | Variante | Aufwand | Sicht |
 |---|---|---|
-| **A: Suricata auf dem Wazuh-Host (`192.168.42.20`)** | gering | nur, wenn die VM-NIC im Promiscuous-Modus alle Frames des VMnet sieht |
-| **B: Eigene Debian/Ubuntu-VM als Sensor** | mittel | wie A, sauberer getrennt, empfohlen für Portfolionachweis |
+| **A: Suricata auf dem Wazuh-Host (`192.168.42.20`)** | gering | im 2. Lauf belegt: VM-NIC sah die Frames des VMnet und lieferte L3-Alerts |
+| **B: Eigene Debian/Ubuntu-VM als Sensor** | mittel | wie A, sauberer getrennt, weiterhin empfehlenswert für einen getrennten Portfolionachweis |
 
 ## Schritte (Variante B)
 
@@ -42,8 +49,21 @@ Kali (`192.168.42.100`) und den Zielen und schreibt Alerts nach `eve.json`.
    sudo systemctl enable --now suricata
    sudo tail -f /var/log/suricata/eve.json | jq 'select(.event_type=="alert")'
    ```
-7. Verifikation: `bash attack/nd-002-port-discovery.sh` ausführen und prüfen,
-   ob `sid 1000002` in `eve.json` erscheint.
+7. Verifikation: `bash attack/nd-003-service-discovery.sh` ausführen und im
+   Wazuh-Index bzw. in `eve.json` prüfen, welche Alerts entstehen. Im 2. Lauf
+   wurden 5 Alerts der Default-Regel `86601` beobachtet; die Custom-SIDs
+   `1000002`–`1000004` blieben `DRAFT` und ohne Treffer.
+
+## Wazuh-Anbindung
+
+- Auf `ubuntu-wazuh` liest der Wazuh-Agent `/var/log/suricata/eve.json` als
+  Logquelle.
+- Wazuh-Default-Regel `86601` (`Suricata: Alert`) wird mit `rule_id` und
+  `signature`/`signature_id` im Alert sichtbar; im 2. Lauf mit ca. 2 s
+  Indexierungsverzögerung.
+- Bei überlappenden 15-s-Abfragefenstern des Loops erscheinen L3-Sensor-Alerts
+  auch in den Fenstern von L2 und L4. Sie sind inhaltlich L3 zuzuordnen und
+  dürfen nicht als L2-/L4-Treffer gewertet werden.
 
 ## Alternative ohne Promiscuous (Fallback)
 
@@ -53,9 +73,9 @@ Wenn der Sensor keinen fremden Traffic sieht:
 - **L1/L4** bleiben ohne Sensor offen und werden in der Fallakte als offen
   dokumentiert — kein erfundener Nachweis.
 
-## Offene Punkte
+## Stand der Punkte
 
-- [ ] Sensor-VM anlegen und IP vergeben
-- [ ] Promiscuous-Sicht mit `tcpdump` belegen (Evidenz)
-- [ ] `suricata -T` mit `pl-001-recon.rules` erfolgreich
-- [ ] Alert aus L2 in `eve.json` nachweisen
+- [x] Sensor auf `ubuntu-wazuh` (`192.168.42.20`) im 2. Lauf aktiv; L3-Alerts in `eve.json` und im Wazuh-Index belegt (E-025)
+- [x] Default-Regel `86601` mit 5 L3-Alerts nachgewiesen
+- [ ] `suricata -T` mit `pl-001-recon.rules` und Custom-SIDs `1000002`–`1000004` belegen
+- [ ] Negativtest der Custom-Regeln im Loop-Log dokumentieren

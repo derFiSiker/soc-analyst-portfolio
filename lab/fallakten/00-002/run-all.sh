@@ -46,6 +46,8 @@ run_step() {
 
 run_step L1 attack/nd-001-host-discovery.sh "" miss "2. Lauf Baseline: ARP-Sweep"
 run_step L2 attack/nd-002-port-discovery.sh "100111" miss "2. Lauf Baseline: SYN-Scan"
+# L3 erwartet weiterhin 92110 (hit). Solange DC-01 keine Sysmon-Events an Wazuh
+# liefert, ist miss + Exit 3 der dokumentierte Umgebungs-Gap (kein stiller Pass).
 run_step L3 attack/nd-003-service-discovery.sh "92110" hit "2. Lauf Baseline: Service-Probe (92110 erwartet)"
 run_step L4 attack/nd-004-dns-discovery.sh "" miss "2. Lauf Baseline: DNS/AD-Enumeration"
 

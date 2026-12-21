@@ -39,3 +39,7 @@ source/ionos-static/
 
 # Local Wazuh API/dashboard credentials for the loop runner
 lab/.wazuh-api.env
+
+# Python bytecode
+__pycache__/
+*.pyc

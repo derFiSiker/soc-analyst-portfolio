@@ -37,11 +37,23 @@ for bin in jq python3; do
   command -v "$bin" >/dev/null 2>&1 || { echo "$bin fehlt." >&2; exit 2; }
 done
 
-# Target hosts only: 007 Alice-PC, 008 DC-01, 009 Bob-PC. Agent 006 (Kali) is
-# the attacker and its sudo/journal events are not target-side detections.
-TARGET_AGENT_IDS="${TARGET_AGENT_IDS:-007,008,009}"
+# Target hosts are selected by stable agent name, not by numeric ID: agent IDs
+# change when an endpoint re-enrols. Kali (attacker) and the Wazuh manager are
+# excluded from the endpoint context.
+TARGET_AGENT_NAMES="${TARGET_AGENT_NAMES:-Alice-PC,BOB-PC,DC01}"
+TARGET_AGENT_IDS="${TARGET_AGENT_IDS:-}"
+SENSOR_AGENT_NAMES="${SENSOR_AGENT_NAMES:-ubuntu-wazuh}"
+SENSOR_LOCATION="${SENSOR_LOCATION:-/var/log/suricata/eve.json}"
 
-log "Verifikation Run $RUN_ID · Ziel-Agents $TARGET_AGENT_IDS"
+if [ -n "$TARGET_AGENT_IDS" ]; then
+  agent_filter=(--agent-id "$TARGET_AGENT_IDS")
+  agent_label="IDs $TARGET_AGENT_IDS"
+else
+  agent_filter=(--agent-name "$TARGET_AGENT_NAMES")
+  agent_label="Namen $TARGET_AGENT_NAMES"
+fi
+
+log "Verifikation Run $RUN_ID · Ziel-Agents $agent_label · Sensor $SENSOR_AGENT_NAMES"
 
 checked=0
 mismatches=0
@@ -59,31 +71,48 @@ for loop_dir in "$RUN_DIR"/PL-001-L*; do
 
   log "$loop_id · Fenster $start – $end · Regel ${rule_id:-<keine>}"
 
-  args=(--start "$start" --end "$end" --agent-id "$TARGET_AGENT_IDS" --out "$loop_dir/verify.json")
-  [ -n "$rule_id" ] && args+=(--rule-id "$rule_id")
-
-  if ! python3 "$REPO_ROOT/lab/tools/wazuh_alerts.py" "${args[@]}" >/dev/null; then
-    log "$loop_id · Abfrage fehlgeschlagen"
-    exit 2
-  fi
-
-  # Context query without a rule filter: shows any target-side alert in the
-  # window, so a miss is not just an artefact of a wrong/absent rule ID.
+  # Rule-specific detection query (only when the loop maps to a rule ID).
   if [ -n "$rule_id" ]; then
     if ! python3 "$REPO_ROOT/lab/tools/wazuh_alerts.py" \
-      --start "$start" --end "$end" --agent-id "$TARGET_AGENT_IDS" \
-      --out "$loop_dir/verify-context.json" >/dev/null; then
-      log "$loop_id · Kontext-Abfrage fehlgeschlagen"
+      --start "$start" --end "$end" "${agent_filter[@]}" \
+      --rule-id "$rule_id" --out "$loop_dir/verify.json" >/dev/null; then
+      log "$loop_id · Regel-Abfrage fehlgeschlagen"
       exit 2
     fi
   else
-    cp "$loop_dir/verify.json" "$loop_dir/verify-context.json"
+    rm -f "$loop_dir/verify.json"
   fi
 
-  total="$(jq -r '.total' "$loop_dir/verify.json")"
+  # Context query without a rule filter: shows any endpoint alert in the
+  # window, so a miss is not just an artefact of a wrong rule ID. The sensor
+  # query captures Suricata alerts from the Wazuh host (default rules such as
+  # 86601 or later PL-001 SIDs). Context and sensor alerts are informational
+  # and never decide the verdict for a rule-less loop.
+  if ! python3 "$REPO_ROOT/lab/tools/wazuh_alerts.py" \
+    --start "$start" --end "$end" "${agent_filter[@]}" \
+    --out "$loop_dir/verify-context.json" >/dev/null; then
+    log "$loop_id · Kontext-Abfrage fehlgeschlagen"
+    exit 2
+  fi
+  if ! python3 "$REPO_ROOT/lab/tools/wazuh_alerts.py" \
+    --start "$start" --end "$end" --agent-name "$SENSOR_AGENT_NAMES" \
+    --location "$SENSOR_LOCATION" --out "$loop_dir/verify-sensor.json" >/dev/null; then
+    log "$loop_id · Sensor-Abfrage fehlgeschlagen"
+    exit 2
+  fi
+
   context_total="$(jq -r '.total' "$loop_dir/verify-context.json")"
-  backend="$(jq -r '.backend' "$loop_dir/verify.json")"
-  if [ "$total" -gt 0 ]; then result="hit"; else result="miss"; fi
+  sensor_total="$(jq -r '.total' "$loop_dir/verify-sensor.json")"
+  backend="$(jq -r '.backend' "$loop_dir/verify-context.json")"
+  if [ -n "$rule_id" ]; then
+    total="$(jq -r '.total' "$loop_dir/verify.json")"
+    if [ "$total" -gt 0 ]; then result="hit"; else result="miss"; fi
+  else
+    # No rule ID mapped yet: the baseline records "no automated detection"
+    # and keeps context/sensor alerts separate from the verdict.
+    total=0
+    result="miss"
+  fi
   matched=false
   [ "$result" = "$expect" ] && matched=true
 
@@ -100,12 +129,14 @@ for loop_dir in "$RUN_DIR"/PL-001-L*; do
     --arg result "$result" \
     --argjson total "$total" \
     --argjson context_total "$context_total" \
+    --argjson sensor_total "$sensor_total" \
     --arg backend "$backend" \
     --argjson matched "$matched" \
     '{
       loop: $loop, run_id: $run_id, start_utc: $start_utc, end_utc: $end_utc,
       rule_id: $rule_id, expect: $expect, result: $result, total: $total,
-      context_total: $context_total, backend: $backend, matched: $matched
+      context_total: $context_total, sensor_total: $sensor_total,
+      backend: $backend, matched: $matched
     }' >"$loop_dir/verify-summary.json"
 
   {
@@ -113,12 +144,13 @@ for loop_dir in "$RUN_DIR"/PL-001-L*; do
     echo "### $loop_id · Verifikation · $(date -u +%Y-%m-%dT%H:%M:%SZ)"
     echo "- Run-ID: \`$RUN_ID\`"
     echo "- Zeitfenster UTC: \`$start\` – \`$end\`"
-    echo "- Prüfung: \`api\` ($backend) · Ergebnis: **\`$result\`** (erwartet \`$expect\`, Treffer $total, Ziel-Kontext $context_total)"
+    echo "- Prüfung: \`api\` ($backend) · Ergebnis: **\`$result\`** (erwartet \`$expect\`, Regel-Treffer $total, Ziel-Kontext $context_total, Sensor-Kontext $sensor_total)"
     [ -n "$rule_id" ] && echo "- Regel-ID: \`$rule_id\`"
-    echo "- Rohdaten: \`lab/fallakten/00-002/runs/$RUN_ID/$loop_id/verify.json\`"
+    [ -n "$rule_id" ] && echo "- Rohdaten: \`lab/fallakten/00-002/runs/$RUN_ID/$loop_id/verify.json\`"
+    echo "- Kontext: \`lab/fallakten/00-002/runs/$RUN_ID/$loop_id/verify-context.json\`, Sensor: \`.../verify-sensor.json\`"
   } >>"$CASE_DIR/loop-log.md"
 
-  log "$loop_id · Ergebnis $result (erwartet $expect, Treffer $total, Kontext $context_total) · matched=$matched"
+  log "$loop_id · Ergebnis $result (erwartet $expect, Treffer $total, Endpoint-Kontext $context_total, Sensor-Kontext $sensor_total) · matched=$matched"
 done
 
 [ "$checked" -gt 0 ] || { echo "Keine Loop-Ergebnisse in $RUN_DIR gefunden." >&2; exit 2; }

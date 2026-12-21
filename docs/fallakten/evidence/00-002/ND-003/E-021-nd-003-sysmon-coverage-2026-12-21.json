@@ -1,0 +1,162 @@
+{
+  "kind": "curated_wazuh_archive_extract",
+  "extracted_on": "2026-12-21",
+  "source": "wazuh-archives-*",
+  "full_day_utc": {
+    "start": "2026-12-21T00:00:00Z",
+    "end": "2026-12-21T23:59:59Z"
+  },
+  "target_agents": {
+    "Alice-PC": {
+      "total_archive_events": 2660,
+      "channels": {
+        "Security": 654,
+        "Application": 78,
+        "System": 27
+      },
+      "providers_top": {
+        "Microsoft-Windows-Security-Auditing": 654,
+        "Microsoft-Windows-Security-SPP": 27,
+        "SecurityCenter": 14,
+        "ESENT": 10,
+        "Windows Error Reporting": 10,
+        "Microsoft-Windows-GroupPolicy": 7,
+        "LsaSrv": 5,
+        "Microsoft-Windows-DistributedCOM": 4
+      },
+      "sysmon_channel_present": false
+    },
+    "BOB-PC": {
+      "total_archive_events": 3790,
+      "channels": {
+        "Microsoft-Windows-Sysmon/Operational": 847,
+        "Security": 265,
+        "Application": 18,
+        "System": 13
+      },
+      "providers_top": {
+        "Microsoft-Windows-Sysmon": 847,
+        "Microsoft-Windows-Security-Auditing": 265,
+        "SecurityCenter": 7,
+        "ESENT": 6,
+        "Microsoft-Windows-Kernel-General": 4,
+        "LsaSrv": 3,
+        "Service Control Manager": 3,
+        "Microsoft-Windows-Defrag": 2
+      },
+      "sysmon_channel_present": true
+    },
+    "DC01": {
+      "total_archive_events": 3414,
+      "channels": {
+        "Security": 1117,
+        "System": 119,
+        "Application": 36
+      },
+      "providers_top": {
+        "Microsoft-Windows-Security-Auditing": 1117,
+        "Service Control Manager": 90,
+        "Microsoft-Windows-Security-SPP": 26,
+        "Microsoft-Windows-WindowsUpdateClient": 10,
+        "NETLOGON": 6,
+        "Schannel": 6,
+        "ESENT": 3,
+        "Microsoft-Windows-Winlogon": 3
+      },
+      "sysmon_channel_present": false
+    }
+  },
+  "loop_windows": {
+    "L1": {
+      "query_utc": {
+        "start": "2026-12-21T10:07:51Z",
+        "end": "2026-12-21T10:08:08Z"
+      },
+      "agents": {
+        "Alice-PC": {
+          "total": 0,
+          "channels": {}
+        },
+        "BOB-PC": {
+          "total": 0,
+          "channels": {}
+        },
+        "DC01": {
+          "total": 2,
+          "channels": {
+            "System": 2
+          }
+        }
+      }
+    },
+    "L2": {
+      "query_utc": {
+        "start": "2026-12-21T10:07:53Z",
+        "end": "2026-12-21T10:08:19Z"
+      },
+      "agents": {
+        "Alice-PC": {
+          "total": 0,
+          "channels": {}
+        },
+        "BOB-PC": {
+          "total": 0,
+          "channels": {}
+        },
+        "DC01": {
+          "total": 5,
+          "channels": {
+            "System": 5
+          }
+        }
+      }
+    },
+    "L3": {
+      "query_utc": {
+        "start": "2026-12-21T10:08:04Z",
+        "end": "2026-12-21T10:08:26Z"
+      },
+      "agents": {
+        "Alice-PC": {
+          "total": 0,
+          "channels": {}
+        },
+        "BOB-PC": {
+          "total": 0,
+          "channels": {}
+        },
+        "DC01": {
+          "total": 8,
+          "channels": {
+            "System": 5,
+            "Security": 3
+          }
+        }
+      }
+    },
+    "L4": {
+      "query_utc": {
+        "start": "2026-12-21T10:08:11Z",
+        "end": "2026-12-21T10:08:26Z"
+      },
+      "agents": {
+        "Alice-PC": {
+          "total": 0,
+          "channels": {}
+        },
+        "BOB-PC": {
+          "total": 0,
+          "channels": {}
+        },
+        "DC01": {
+          "total": 6,
+          "channels": {
+            "Security": 3,
+            "System": 3
+          }
+        }
+      }
+    }
+  },
+  "finding": "DC01 und Alice-PC lieferten am 21.12.2026 keine Sysmon-Events; Sysmon-Telemetrie lag nur von BOB-PC vor. Deshalb konnte die erwartete Sysmon-EID-3-basierte Wazuh-Regel 92110 in PL-001-L3 nicht ausloesen."
+}

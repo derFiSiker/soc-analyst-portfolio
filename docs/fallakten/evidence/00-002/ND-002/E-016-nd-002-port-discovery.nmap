@@ -1,0 +1,33 @@
+# Nmap 7.991 scan initiated Mon Dec 21 11:07:53 2026 as: /usr/lib/nmap/nmap -sS -n --reason -oA /home/kali/soc-analyst-portfolio/lab/fallakten/00-002/runs/20261221T100751Z/ND-002_Port_Discovery 192.168.42.30 192.168.42.31 192.168.42.40
+Nmap scan report for 192.168.42.30
+Host is up, received arp-response (0.0013s latency).
+All 1000 scanned ports on 192.168.42.30 are in ignored states.
+Not shown: 1000 filtered tcp ports (no-response)
+MAC Address: 00:0C:29:AD:6B:4E (VMware)
+
+Nmap scan report for 192.168.42.31
+Host is up, received arp-response (0.0015s latency).
+All 1000 scanned ports on 192.168.42.31 are in ignored states.
+Not shown: 1000 filtered tcp ports (no-response)
+MAC Address: 00:0C:29:20:04:14 (VMware)
+
+Nmap scan report for 192.168.42.40
+Host is up, received arp-response (0.0013s latency).
+Not shown: 987 closed tcp ports (reset)
+PORT     STATE SERVICE          REASON
+22/tcp   open  ssh              syn-ack ttl 128
+53/tcp   open  domain           syn-ack ttl 128
+88/tcp   open  kerberos-sec     syn-ack ttl 128
+135/tcp  open  msrpc            syn-ack ttl 128
+139/tcp  open  netbios-ssn      syn-ack ttl 128
+389/tcp  open  ldap             syn-ack ttl 128
+445/tcp  open  microsoft-ds     syn-ack ttl 128
+464/tcp  open  kpasswd5         syn-ack ttl 128
+593/tcp  open  http-rpc-epmap   syn-ack ttl 128
+636/tcp  open  ldapssl          syn-ack ttl 128
+3268/tcp open  globalcatLDAP    syn-ack ttl 128
+3269/tcp open  globalcatLDAPssl syn-ack ttl 128
+5985/tcp open  wsman            syn-ack ttl 128
+MAC Address: 00:0C:29:DC:13:B5 (VMware)
+
+# Nmap done at Mon Dec 21 11:08:04 2026 -- 3 IP addresses (3 hosts up) scanned in 10.72 seconds

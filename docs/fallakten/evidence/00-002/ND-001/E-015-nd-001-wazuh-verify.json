@@ -1,0 +1,47 @@
+{
+  "kind": "curated_wazuh_extract",
+  "run_id": "20261221T100751Z",
+  "loop": "PL-001-L1",
+  "phase": "ND-001",
+  "extracted_on": "2026-12-21",
+  "backend": "dashboard proxy (/api/console/proxy)",
+  "query_utc": {
+    "start": "2026-12-21T10:07:51Z",
+    "end": "2026-12-21T10:08:08Z"
+  },
+  "query_note": "Das Abfragefenster enthaelt den 15-s-Indexierungspuffer nach Attack-Ende; Fenster aufeinanderfolgender Loops ueberlappen sich.",
+  "attack": "nd-001-host-discovery.sh",
+  "attack_start_utc": "2026-12-21T10:07:51Z",
+  "attack_end_utc": "2026-12-21T10:07:53Z",
+  "target_agent_names": [
+    "Alice-PC",
+    "BOB-PC",
+    "DC01"
+  ],
+  "sensor_agent": "ubuntu-wazuh",
+  "sensor_location": "/var/log/suricata/eve.json",
+  "rule_id": "",
+  "expect": "miss",
+  "result": "miss",
+  "matched": true,
+  "target_rule_hits": 0,
+  "target_context_alerts": 0,
+  "target_context_alert_details": [],
+  "sensor_context_alerts": 0,
+  "sensor_context_alert_details": [],
+  "sensor_attribution": "Keine Sensor-Alerts im Abfragefenster.",
+  "verification_run_summary": {
+    "loop": "PL-001-L1",
+    "run_id": "20261221T100751Z",
+    "start_utc": "2026-12-21T10:07:51Z",
+    "end_utc": "2026-12-21T10:08:08Z",
+    "rule_id": "",
+    "expect": "miss",
+    "result": "miss",
+    "total": 0,
+    "context_total": 0,
+    "sensor_total": 0,
+    "backend": "dashboard",
+    "matched": true
+  }
+}
