@@ -1,6 +1,6 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowUpRight, Camera, FileText, Github, Package } from "lucide-react";
-import ReactMarkdown from "react-markdown";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Camera, FileText, Github, Package } from "lucide-react";
+import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { portfolioContent, type Language } from "@/content/portfolioContent";
 import { getCaseFile, getCaseMarkdown, isCaseFileId, stripFrontMatter, type CaseFileEntry } from "@/content/caseFiles";
@@ -50,6 +50,21 @@ function evidenceIcon(item: EvidenceRow) {
   return FileText;
 }
 
+type MarkdownChapter = { title: string; id: string; body: string };
+
+function splitMarkdownChapters(markdown: string): { preamble: string; chapters: MarkdownChapter[] } {
+  const headings = Array.from(markdown.matchAll(/^## .+$/gm));
+  if (headings.length === 0) return { preamble: markdown, chapters: [] };
+  const preamble = markdown.slice(0, headings[0].index ?? 0);
+  const chapters = headings.map((heading, index) => {
+    const start = heading.index ?? 0;
+    const end = index + 1 < headings.length ? headings[index + 1].index : markdown.length;
+    const title = heading[0].replace(/^##\s+/, "").trim();
+    return { title, id: headingId(title), body: markdown.slice(start, end) };
+  });
+  return { preamble, chapters };
+}
+
 export default function CaseFilePage({ caseId }: { caseId: string }) {
   const caseFile = isCaseFileId(caseId) ? getCaseFile(caseId) : undefined;
 
@@ -70,9 +85,12 @@ function CaseFileDocument({ caseFile }: { caseFile: CaseFileEntry }) {
     const stored = window.localStorage.getItem("marco-soc-language");
     return stored === "en" || stored === "de" ? stored : "de";
   });
+  const [activeSection, setActiveSection] = useState("");
+  const [readingProgress, setReadingProgress] = useState(0);
+  const tocListRef = useRef<HTMLOListElement>(null);
   const copy = language === "de"
-    ? { back: "Portfolio-Übersicht", toc: "Aktennavigation", overview: "Zur Projektübersicht", language: "Sprache auswählen", dossier: "Technische Fallakte", caseLabel: "Fallakte", repository: "Repository öffnen", timelineLabel: "Zeitlinie / Phasen", evidenceHeading: "Evidenzregister — Artefakte", evidencePending: "Artefakt ausstehend — wird ergänzt", evidenceHistorical: "Historischer Vorgängerbeleg — kein Rohartefakt mehr vorhanden", evidenceNote: "Die Einträge E-014 bis E-029 sind als bereinigte Artefakt-Kopien hinterlegt (MAC-Adressen redigiert, lokale Pfade gekürzt) und direkt abrufbar. E-001 bis E-013 sind historische Vorgängerbelege ohne erhaltene Rohdaten. Screenshots werden ergänzt, sobald geprüfte Aufnahmen vorliegen.", evidenceOpen: "Artefakt öffnen", evidenceRedacted: "MAC-Adressen redigiert", evidenceShortened: "lokale Pfade gekürzt", loopTitle: "Purple Loop / Detection Engineering", loopSteps: ["Attack", "Detect", "Lücke finden", "Regel schreiben", "Re-Run", "Beweis sichern"], loopStatus: "Baseline und PL-001-Auswertung sind verifiziert. Nach der Sysmon-Nachinstallation auf DC-01 und Alice-PC ist die zentrale Telemetrie belegt (E-026); der L3-Re-Run löste Regel 92110 mit 9 Treffern aus (E-027). FP- und Negativtest sind dokumentiert (E-028, E-029). 92110 ist nicht scan-spezifisch; alle PL-001-Regeln bleiben DRAFT.", statusLabel: "Arbeitsstand" }
-    : { back: "Portfolio overview", toc: "Case navigation", overview: "Back to projects", language: "Select language", dossier: "Technical case file", caseLabel: "Case file", repository: "Open repository", timelineLabel: "Timeline / phases", evidenceHeading: "Evidence register — artefacts", evidencePending: "Artefact pending — to be added", evidenceHistorical: "Historical predecessor evidence — no raw artefact remains", evidenceNote: "Items E-014 to E-029 are published as sanitized artifact copies (MAC addresses redacted, local paths shortened) and can be opened directly. E-001 to E-013 are historical predecessor evidence without surviving raw data. Screenshots will be added once reviewed captures exist.", evidenceOpen: "Open artifact", evidenceRedacted: "MAC addresses redacted", evidenceShortened: "local paths shortened", loopTitle: "Purple Loop / Detection Engineering", loopSteps: ["Attack", "Detect", "Find the gap", "Write the rule", "Re-run", "Prove the detection"], loopStatus: "The baseline and PL-001 evaluation are verified. After reinstalling Sysmon on DC-01 and Alice-PC, central telemetry is confirmed (E-026); the L3 re-run triggered rule 92110 with 9 hits (E-027). FP and negative tests are documented (E-028, E-029). 92110 is not scan-specific; all PL-001 rules remain DRAFT.", statusLabel: "Current status" };
+    ? { back: "Portfolio-Übersicht", toc: "Aktennavigation", overview: "Zur Projektübersicht", language: "Sprache auswählen", dossier: "Technische Fallakte", caseLabel: "Fallakte", repository: "Repository öffnen", timelineLabel: "Zeitlinie / Phasen", evidenceHeading: "Evidenzregister — Artefakte", evidencePending: "Artefakt ausstehend — wird ergänzt", evidenceHistorical: "Historischer Vorgängerbeleg — kein Rohartefakt mehr vorhanden", evidenceNote: "Die Einträge E-014 bis E-029 sind als bereinigte Artefakt-Kopien hinterlegt (MAC-Adressen redigiert, lokale Pfade gekürzt) und direkt abrufbar. E-001 bis E-013 sind historische Vorgängerbelege ohne erhaltene Rohdaten. Screenshots werden ergänzt, sobald geprüfte Aufnahmen vorliegen.", evidenceOpen: "Artefakt öffnen", evidenceRedacted: "MAC-Adressen redigiert", evidenceShortened: "lokale Pfade gekürzt", loopTitle: "Purple Loop / Detection Engineering", loopSteps: ["Attack", "Detect", "Lücke finden", "Regel schreiben", "Re-Run", "Beweis sichern"], loopStatus: "Baseline und PL-001-Auswertung sind verifiziert. Nach der Sysmon-Nachinstallation auf DC-01 und Alice-PC ist die zentrale Telemetrie belegt (E-026); der L3-Re-Run löste Regel 92110 mit 9 Treffern aus (E-027). FP- und Negativtest sind dokumentiert (E-028, E-029). 92110 ist nicht scan-spezifisch; alle PL-001-Regeln bleiben DRAFT.", statusLabel: "Arbeitsstand", pagerLabel: "Kapitelnavigation", prevChapter: "Vorheriges Kapitel", nextChapter: "Nächstes Kapitel", backToTop: "Zum Seitenanfang", progressLabel: "Lesefortschritt" }
+    : { back: "Portfolio overview", toc: "Case navigation", overview: "Back to projects", language: "Select language", dossier: "Technical case file", caseLabel: "Case file", repository: "Open repository", timelineLabel: "Timeline / phases", evidenceHeading: "Evidence register — artefacts", evidencePending: "Artefact pending — to be added", evidenceHistorical: "Historical predecessor evidence — no raw artefact remains", evidenceNote: "Items E-014 to E-029 are published as sanitized artifact copies (MAC addresses redacted, local paths shortened) and can be opened directly. E-001 to E-013 are historical predecessor evidence without surviving raw data. Screenshots will be added once reviewed captures exist.", evidenceOpen: "Open artifact", evidenceRedacted: "MAC addresses redacted", evidenceShortened: "local paths shortened", loopTitle: "Purple Loop / Detection Engineering", loopSteps: ["Attack", "Detect", "Find the gap", "Write the rule", "Re-run", "Prove the detection"], loopStatus: "The baseline and PL-001 evaluation are verified. After reinstalling Sysmon on DC-01 and Alice-PC, central telemetry is confirmed (E-026); the L3 re-run triggered rule 92110 with 9 hits (E-027). FP and negative tests are documented (E-028, E-029). 92110 is not scan-specific; all PL-001 rules remain DRAFT.", statusLabel: "Current status", pagerLabel: "Chapter navigation", prevChapter: "Previous chapter", nextChapter: "Next chapter", backToTop: "Back to top", progressLabel: "Reading progress" };
   const sourceMarkdown = getCaseMarkdown(caseFile, language);
   const evidenceArtifacts = new Map((caseEvidenceManifest as CaseEvidenceArtifact[]).map((artifact) => [artifact.id, artifact]));
   const translationMissing = language === "en" && sourceMarkdown === undefined;
@@ -80,15 +98,27 @@ function CaseFileDocument({ caseFile }: { caseFile: CaseFileEntry }) {
   const markdownTitle = markdown.match(/^#\s+(.+)$/m)?.[1] ?? caseFile.title;
   const title = markdownTitle.replace(/^(?:FALLAKTE|CASE FILE)\s+\d{2}-\d{3}\s*[–—-]?\s*/iu, "");
   const renderMarkdown = markdown.replace(/(^\|[^\r\n]*\|\r?\n)(?:[ \t]*\r?\n)+(?=\|)/gmu, "$1");
-  const sections = Array.from(markdown.matchAll(/^## (\d+\. .+)$/gm), (match) => match[1]);
+  const preambleAndChapters = splitMarkdownChapters(renderMarkdown);
+  const { preamble, chapters } = preambleAndChapters;
   const phases = Array.from(markdown.matchAll(/^### (?:\d+(?:\.\d+)?\s+)?((?:LAB|ND)-\d+)\s+(?:-\s+)?(.+)$/gm), (match) => {
     const title = match[2].replace(/[`*]/g, "").trim();
     return { code: match[1], title, id: headingId(match[0].replace(/^###\s+/, "").replace(/[`*]/g, "").trim()) };
   });
   const evidenceItems = parseEvidenceRegister(markdown);
+  const tocItems = [
+    ...chapters.map((chapter) => ({ id: chapter.id, label: chapter.title })),
+    ...(evidenceItems.length > 0 ? [{ id: "casefile-evidence-title", label: copy.evidenceHeading }] : []),
+  ];
+  const sectionKey = tocItems.map((item) => item.id).join("|");
   const portfolioCase = portfolioContent[language].caseStudies.find((entry) => entry.id === caseFile.id);
   const repositoryHref = caseFile.repo ? `https://github.com/derFiSiker/${caseFile.repo}` : null;
   const caseHref = `/case-studies/${caseFile.id}/`;
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  const markdownComponents: Components = {
+    h1: () => null,
+    h2: ({ children, ...props }) => <h2 id={headingId(nodeText(children))} {...props}>{children}</h2>,
+    h3: ({ children, ...props }) => <h3 id={headingId(nodeText(children))} {...props}>{children}</h3>,
+  };
   const switchLanguage = (next: Language) => {
     setLanguage(next);
     window.localStorage.setItem("marco-soc-language", next);
@@ -108,6 +138,46 @@ function CaseFileDocument({ caseFile }: { caseFile: CaseFileEntry }) {
   }, [caseFile.id, language]);
 
   useEffect(() => {
+    const ids = sectionKey.split("|").filter(Boolean);
+    if (ids.length === 0) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const root = document.documentElement;
+      const maxScroll = Math.max(1, root.scrollHeight - window.innerHeight);
+      setReadingProgress(Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100))));
+      let current = ids[0];
+      for (const id of ids) {
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= 170) current = id;
+      }
+      setActiveSection(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [sectionKey, language]);
+
+  useEffect(() => {
+    const list = tocListRef.current;
+    if (!list || !activeSection || !window.matchMedia("(max-width: 900px)").matches) return;
+    const active = list.querySelector<HTMLElement>(`[data-section="${activeSection}"]`);
+    if (!active) return;
+    const listRect = list.getBoundingClientRect();
+    const activeRect = active.getBoundingClientRect();
+    const target = list.scrollLeft + (activeRect.left - listRect.left) - (list.clientWidth - activeRect.width) / 2;
+    list.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+  }, [activeSection]);
+
+  useEffect(() => {
     document.documentElement.lang = language;
     const pageTitle = `${portfolioCase?.title ?? caseFile.title} | Marco Lütkemüller`;
     const description = portfolioCase?.lead ?? caseFile.description;
@@ -125,6 +195,9 @@ function CaseFileDocument({ caseFile }: { caseFile: CaseFileEntry }) {
 
   return (
     <div className={`casefile-page casefile-${caseFile.variant}`} lang={language}>
+      <div className="casefile-progress" role="progressbar" aria-label={copy.progressLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={readingProgress}>
+        <i style={{ width: `${readingProgress}%` }} />
+      </div>
       <header className="casefile-topbar">
         <a className="casefile-brand" href="/" aria-label={copy.back}>
           <img src="/assets/marco-signal-logo.png" alt="" />
@@ -156,8 +229,23 @@ function CaseFileDocument({ caseFile }: { caseFile: CaseFileEntry }) {
       <div className="casefile-layout">
         <nav className="casefile-toc" aria-label={copy.toc}>
           <span className="casefile-toc-label">{copy.toc}</span>
-          <ol>{sections.map((section) => <li key={section}><a href={`${caseHref}#${headingId(section)}`}>{section}</a></li>)}</ol>
-          <a className="casefile-toc-back" href="/#projects">{copy.overview}<ArrowUpRight size={13} /></a>
+          <div className="casefile-toc-progress" aria-hidden="true"><span>{copy.progressLabel}</span><b>{readingProgress}%</b><i><em style={{ width: `${readingProgress}%` }} /></i></div>
+          <ol className="casefile-toc-list" ref={tocListRef}>
+            {tocItems.map((item) => (
+              <li key={item.id}>
+                <a
+                  data-section={item.id}
+                  className={activeSection === item.id ? "is-active" : undefined}
+                  aria-current={activeSection === item.id ? "location" : undefined}
+                  href={`${caseHref}#${item.id}`}
+                >{item.label}</a>
+              </li>
+            ))}
+          </ol>
+          <div className="casefile-toc-actions">
+            <button type="button" className="casefile-toc-top" onClick={scrollToTop}><ArrowUp size={12} />{copy.backToTop}</button>
+            <a className="casefile-toc-back" href="/#projects">{copy.overview}<ArrowUpRight size={13} /></a>
+          </div>
         </nav>
         <main className="casefile-document" lang={translationMissing ? "de" : language}>
           {translationMissing && <p className="casefile-translation-note" role="note">An English translation is not available yet. The German source document is shown below.</p>}
@@ -175,11 +263,37 @@ function CaseFileDocument({ caseFile }: { caseFile: CaseFileEntry }) {
               <p className="casefile-purple-loop-status">{copy.loopStatus}</p>
             </section>
           )}
-          <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
-            h1: () => null,
-            h2: ({ children, ...props }) => <h2 id={headingId(nodeText(children))} {...props}>{children}</h2>,
-            h3: ({ children, ...props }) => <h3 id={headingId(nodeText(children))} {...props}>{children}</h3>,
-          }}>{renderMarkdown}</ReactMarkdown>
+          <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>{preamble}</ReactMarkdown>
+          {chapters.map((chapter, index) => {
+            const previous = index > 0 ? chapters[index - 1] : null;
+            const nextChapter = index + 1 < chapters.length
+              ? { id: chapters[index + 1].id, title: chapters[index + 1].title }
+              : (evidenceItems.length > 0 ? { id: "casefile-evidence-title", title: copy.evidenceHeading } : null);
+            return (
+              <div className="casefile-chapter" key={chapter.id}>
+                <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>{chapter.body}</ReactMarkdown>
+                <nav className="casefile-pager" aria-label={copy.pagerLabel}>
+                  {previous ? (
+                    <a className="casefile-pager-link is-prev" href={`${caseHref}#${previous.id}`}>
+                      <span><ArrowLeft size={13} />{copy.prevChapter}</span>
+                      <strong>{previous.title}</strong>
+                    </a>
+                  ) : <span className="casefile-pager-spacer" aria-hidden="true" />}
+                  {nextChapter ? (
+                    <a className="casefile-pager-link is-next" href={`${caseHref}#${nextChapter.id}`}>
+                      <span>{copy.nextChapter}<ArrowRight size={13} /></span>
+                      <strong>{nextChapter.title}</strong>
+                    </a>
+                  ) : (
+                    <button type="button" className="casefile-pager-link is-next is-top" onClick={scrollToTop}>
+                      <span>{copy.backToTop}<ArrowUp size={13} /></span>
+                      <strong>{copy.overview}</strong>
+                    </button>
+                  )}
+                </nav>
+              </div>
+            );
+          })}
           {evidenceItems.length > 0 && (
             <section className="casefile-evidence" aria-labelledby="casefile-evidence-title">
               <h2 id="casefile-evidence-title">{copy.evidenceHeading}</h2>
@@ -224,6 +338,18 @@ function CaseFileDocument({ caseFile }: { caseFile: CaseFileEntry }) {
                   );
                 })}
               </div>
+              <nav className="casefile-pager casefile-evidence-pager" aria-label={copy.pagerLabel}>
+                {chapters.length > 0 ? (
+                  <a className="casefile-pager-link is-prev" href={`${caseHref}#${chapters[chapters.length - 1].id}`}>
+                    <span><ArrowLeft size={13} />{copy.prevChapter}</span>
+                    <strong>{chapters[chapters.length - 1].title}</strong>
+                  </a>
+                ) : <span className="casefile-pager-spacer" aria-hidden="true" />}
+                <button type="button" className="casefile-pager-link is-next is-top" onClick={scrollToTop}>
+                  <span>{copy.backToTop}<ArrowUp size={13} /></span>
+                  <strong>{copy.overview}</strong>
+                </button>
+              </nav>
             </section>
           )}
           <footer className="casefile-document-footer"><span>© 2026 Marco Lütkemüller</span><a href="/#projects">{copy.back}<ArrowUpRight size={13} /></a></footer>

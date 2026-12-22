@@ -168,3 +168,56 @@
   .casefile-purple-loop ol { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
+
+/* === Navigation-only pass: reading progress, sticky chapter nav, scroll-spy and chapter pager === */
+.casefile-progress { position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: 3px; pointer-events: none; background: rgba(8,9,11,.6); }
+.casefile-progress i { display: block; height: 100%; background: linear-gradient(90deg,#fde100,#FF2E4D); box-shadow: 0 0 14px rgba(253,225,0,.65); transition: width 120ms linear; }
+.casefile-toc-progress { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 8px; margin: 0 0 14px; color: #8f949a; font: 500 8px/1.3 "JetBrains Mono",monospace; letter-spacing: .08em; text-transform: uppercase; }
+.casefile-toc-progress b { color: var(--case-yellow); font-weight: 500; }
+.casefile-toc-progress i { grid-column: 1 / -1; display: block; height: 3px; overflow: hidden; background: #2a2e32; }
+.casefile-toc-progress em { display: block; height: 100%; background: var(--case-yellow); transition: width 120ms linear; }
+.casefile-toc li a.is-active { border-left-color: var(--case-yellow); background: rgba(253,225,0,.1); color: #fff; }
+.casefile-toc li a:focus-visible, .casefile-toc-top:focus-visible, .casefile-pager-link:focus-visible { outline: 2px solid var(--case-yellow); outline-offset: 2px; }
+.casefile-toc-actions { display: grid; gap: 9px; padding-top: 12px; border-top: 1px solid #29312d; }
+.casefile-toc-back { padding-top: 0; border-top: 0; }
+.casefile-toc-top { display: inline-flex; align-items: center; gap: 7px; padding: 0; border: 0; background: transparent; color: #a0a4a9; font: 500 8px/1.4 "JetBrains Mono",monospace; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; transition: color 160ms ease; }
+.casefile-toc-top:hover { color: var(--case-yellow); }
+
+.casefile-chapter { display: block; }
+.casefile-pager { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 34px 0 6px; padding-top: 16px; border-top: 1px solid #303438; }
+.casefile-evidence-pager { margin-top: 34px; }
+.casefile-pager-link { display: grid; gap: 7px; min-width: 0; padding: 13px 14px; border: 1px solid #34383d; background: rgba(9,10,12,.7); color: #c6c9cd; font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: border-color 160ms ease, background 160ms ease, transform 160ms ease; }
+.casefile-pager-link:hover { border-color: var(--case-yellow); background: rgba(253,225,0,.06); transform: translateY(-2px); }
+.casefile-pager-link span { display: inline-flex; align-items: center; gap: 6px; color: var(--case-yellow); font: 500 8px/1.3 "JetBrains Mono",monospace; letter-spacing: .1em; text-transform: uppercase; }
+.casefile-pager-link strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #eef0f2; font: 500 12px/1.4 "Space Grotesk",sans-serif; letter-spacing: -.01em; }
+.casefile-pager-link.is-next { text-align: right; }
+.casefile-pager-link.is-next span { justify-content: flex-end; }
+.casefile-pager-link.is-prev span { justify-content: flex-start; }
+.casefile-pager-spacer { display: block; }
+
+@media (max-width: 900px) {
+  .casefile-layout { display: block; }
+  .casefile-document { margin-top: 18px; }
+  .casefile-toc { position: sticky; z-index: 19; top: 72px; max-height: none; margin: 0; padding: 10px 12px 9px; border: 1px solid #303438; border-left: 4px solid #FF2E4D; background: rgba(16,18,20,.97); backdrop-filter: blur(12px); box-shadow: 0 12px 28px rgba(0,0,0,.35); }
+  .casefile-toc-label { display: none; }
+  .casefile-toc-progress { margin-bottom: 8px; font-size: 7px; }
+  .casefile-toc-progress i { height: 2px; }
+  .casefile-toc .casefile-toc-list { display: flex; gap: 6px; overflow-x: auto; margin: 0; padding: 0 0 5px; scrollbar-width: thin; scrollbar-color: #726914 transparent; }
+  .casefile-toc .casefile-toc-list li { flex: 0 0 auto; }
+  .casefile-toc .casefile-toc-list li a { border: 1px solid #343e37; white-space: nowrap; transform: none; }
+  .casefile-toc .casefile-toc-list li a.is-active { border-color: var(--case-yellow); background: rgba(253,225,0,.12); }
+  .casefile-toc-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; }
+  .casefile-toc-back { font-size: 8px; }
+  .casefile-document h2, .casefile-document h3 { scroll-margin-top: 150px; }
+}
+@media (max-width: 600px) {
+  .casefile-toc { top: 64px; }
+  .casefile-pager { gap: 8px; margin-top: 26px; }
+  .casefile-pager-link { padding: 10px; }
+  .casefile-pager-link strong { display: -webkit-box; overflow: hidden; white-space: normal; font-size: 11px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .casefile-progress i, .casefile-toc-progress em { transition: none; }
+  .casefile-pager-link { transition: none; }
+  .casefile-pager-link:hover { transform: none; }
+}
