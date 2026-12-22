@@ -1,0 +1,119 @@
+{
+  "kind": "pl001_l3_hit_verification",
+  "run_id": "20261221T153042Z",
+  "attack": "nd-003-service-discovery.sh",
+  "window_utc": {
+    "start": "2026-12-21T15:30:42Z",
+    "end": "2026-12-21T15:31:11Z"
+  },
+  "rule_id": "92110",
+  "expect": "hit",
+  "result": "hit",
+  "rule_hits": 9,
+  "endpoint_context": 12,
+  "sensor_context": 5,
+  "backend": "dashboard",
+  "matched": true,
+  "note": "Erste Verifikation um 15:30:59Z lief vor dem Indexierungspuffer und ergab 0 Treffer (im Loop-Log als solche dokumentiert). Die Wiederholung um 15:34:01Z nach dem Puffer ergab 9 Treffer der Regel 92110 auf DC-01. Die Regel meldet als Quelle 192.168.42.10 (NAT/Management-Sicht), nicht die Kali-Adresse .100; das ist fuer die Attributionsgrenze relevant.",
+  "alerts": [
+    {
+      "timestamp": "2026-12-21T15:30:51.588Z",
+      "agent": "DC01",
+      "rule_id": "92110",
+      "rule_level": 4,
+      "description": "Detected WinRM activity from 192.168.42.10 to 192.168.42.40",
+      "source_ip": "192.168.42.10",
+      "destination_ip": "192.168.42.40",
+      "destination_port": "5985",
+      "image": "System"
+    },
+    {
+      "timestamp": "2026-12-21T15:30:51.590Z",
+      "agent": "DC01",
+      "rule_id": "92110",
+      "rule_level": 4,
+      "description": "Detected WinRM activity from 192.168.42.10 to 192.168.42.40",
+      "source_ip": "192.168.42.10",
+      "destination_ip": "192.168.42.40",
+      "destination_port": "5985",
+      "image": "System"
+    },
+    {
+      "timestamp": "2026-12-21T15:30:58.179Z",
+      "agent": "DC01",
+      "rule_id": "92110",
+      "rule_level": 4,
+      "description": "Detected WinRM activity from 192.168.42.10 to 192.168.42.40",
+      "source_ip": "192.168.42.10",
+      "destination_ip": "192.168.42.40",
+      "destination_port": "5985",
+      "image": "System"
+    },
+    {
+      "timestamp": "2026-12-21T15:30:58.183Z",
+      "agent": "DC01",
+      "rule_id": "92110",
+      "rule_level": 4,
+      "description": "Detected WinRM activity from 192.168.42.10 to 192.168.42.40",
+      "source_ip": "192.168.42.10",
+      "destination_ip": "192.168.42.40",
+      "destination_port": "5985",
+      "image": "System"
+    },
+    {
+      "timestamp": "2026-12-21T15:30:58.193Z",
+      "agent": "DC01",
+      "rule_id": "92110",
+      "rule_level": 4,
+      "description": "Detected WinRM activity from 192.168.42.10 to 192.168.42.40",
+      "source_ip": "192.168.42.10",
+      "destination_ip": "192.168.42.40",
+      "destination_port": "5985",
+      "image": "System"
+    },
+    {
+      "timestamp": "2026-12-21T15:30:58.212Z",
+      "agent": "DC01",
+      "rule_id": "92110",
+      "rule_level": 4,
+      "description": "Detected WinRM activity from 192.168.42.10 to 192.168.42.40",
+      "source_ip": "192.168.42.10",
+      "destination_ip": "192.168.42.40",
+      "destination_port": "5985",
+      "image": "System"
+    },
+    {
+      "timestamp": "2026-12-21T15:30:58.224Z",
+      "agent": "DC01",
+      "rule_id": "92110",
+      "rule_level": 4,
+      "description": "Detected WinRM activity from 192.168.42.10 to 192.168.42.40",
+      "source_ip": "192.168.42.10",
+      "destination_ip": "192.168.42.40",
+      "destination_port": "5985",
+      "image": "System"
+    },
+    {
+      "timestamp": "2026-12-21T15:30:58.239Z",
+      "agent": "DC01",
+      "rule_id": "92110",
+      "rule_level": 4,
+      "description": "Detected WinRM activity from 192.168.42.10 to 192.168.42.40",
+      "source_ip": "192.168.42.10",
+      "destination_ip": "192.168.42.40",
+      "destination_port": "5985",
+      "image": "System"
+    },
+    {
+      "timestamp": "2026-12-21T15:30:58.255Z",
+      "agent": "DC01",
+      "rule_id": "92110",
+      "rule_level": 4,
+      "description": "Detected WinRM activity from 192.168.42.10 to 192.168.42.40",
+      "source_ip": "192.168.42.10",
+      "destination_ip": "192.168.42.40",
+      "destination_port": "5985",
+      "image": "System"
+    }
+  ]
+}

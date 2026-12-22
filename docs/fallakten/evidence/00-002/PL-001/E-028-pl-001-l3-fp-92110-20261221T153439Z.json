@@ -1,0 +1,31 @@
+{
+  "kind": "pl001_l3_false_positive_test",
+  "run_id": "20261221T153439Z",
+  "loop": "PL-001-L3-fp",
+  "attack": "nd-003-fp-winrm.sh",
+  "window_utc": {
+    "start": "2026-12-21T15:34:39Z",
+    "end": "2026-12-21T15:34:54Z"
+  },
+  "rule_id": "92110",
+  "expect": "hit",
+  "result": "hit",
+  "rule_hits": 1,
+  "endpoint_context": 2,
+  "sensor_context": 2,
+  "matched": true,
+  "note": "Ein einzelner, nicht-scan-bezogener WinRM-Client-Request (HTTP GET /wsman, Status 405) loest dieselbe Regel 92110 aus wie der Nmap-Service-Scan. Damit ist die fehlende Trennschaerfe der Regel belegt (F-003): 92110 reagiert auf jede Verbindung zu 5985/tcp, nicht auf Scan-Verhalten. Tuning ueber 100120/100121 erforderlich.",
+  "alerts": [
+    {
+      "timestamp": "2026-12-21T15:34:41.898Z",
+      "agent": "DC01",
+      "rule_id": "92110",
+      "rule_level": 4,
+      "description": "Detected WinRM activity from 192.168.42.10 to 192.168.42.40",
+      "source_ip": "192.168.42.10",
+      "destination_ip": "192.168.42.40",
+      "destination_port": "5985",
+      "image": "System"
+    }
+  ]
+}

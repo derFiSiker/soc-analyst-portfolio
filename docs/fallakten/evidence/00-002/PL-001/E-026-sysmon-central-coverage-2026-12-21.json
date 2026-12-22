@@ -1,0 +1,55 @@
+{
+  "kind": "sysmon_central_coverage",
+  "index": "wazuh-archives-*",
+  "backend": "dashboard proxy (/api/console/proxy)",
+  "query_window_utc": {
+    "start": "2026-12-21T00:00:00Z",
+    "end": "2026-12-21T23:59:59Z"
+  },
+  "filter": "data.win.system.channel = Microsoft-Windows-Sysmon/Operational",
+  "note": "Zentraler Nachweis nach Sysmon-Nachinstallation auf DC-01 und Alice-PC. Am 2. Messlauf (10:07Z) lag fuer beide kein Sysmon-Kanal vor (E-021); nach der Nachinstallation treffen Sysmon-Events im Wazuh-Archiv ein. Alice-PC liefert ab 11:29Z, DC-01 ebenfalls am 21.12.2026. Der L3-Lauf um 15:30Z erzeugte auf DC-01 Sysmon-EID-3-Ereignisse.",
+  "agents": [
+    {
+      "agent": "Alice-PC",
+      "sysmon_events_today": 2262,
+      "first_today": "2026-12-21T11:29:25.646Z",
+      "last_today": "2026-12-21T15:35:56.863Z",
+      "event_ids": {
+        "7": 651,
+        "11": 531,
+        "13": 507,
+        "10": 331,
+        "1": 103,
+        "22": 63,
+        "3": 35,
+        "17": 28,
+        "12": 11,
+        "5": 2
+      }
+    },
+    {
+      "agent": "DC01",
+      "sysmon_events_today": 243,
+      "first_today": "2026-12-21T14:51:02.829Z",
+      "last_today": "2026-12-21T15:35:24.708Z",
+      "event_ids": {
+        "11": 77,
+        "7": 67,
+        "13": 41,
+        "1": 16,
+        "3": 13,
+        "10": 11,
+        "17": 10,
+        "22": 7,
+        "12": 1
+      }
+    }
+  ],
+  "l3_window_utc": {
+    "start": "2026-12-21T15:30:42Z",
+    "end": "2026-12-21T15:31:11Z"
+  },
+  "l3_window_sysmon_events": {
+    "DC01": 9
+  }
+}

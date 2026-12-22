@@ -2,7 +2,7 @@
 
 Ablage für die Originalbelege zu den Evidenzregister-Einträgen (Abschnitt 6) der
 Fallakten in `docs/fallakten/`. Für 00-002 werden die kuratierten Auszüge
-E-014 bis E-025 über `source/scripts/publish-case-evidence.mjs` als bereinigte
+E-014 bis E-029 über `source/scripts/publish-case-evidence.mjs` als bereinigte
 Artefakt-Kopien veröffentlicht (MAC-Adressen redigiert, lokale Home-Pfade
 gekürzt). E-001 bis E-013 sind historische Vorgängerbelege ohne erhaltene
 Rohdaten und bleiben als solche markierte Platzhalter; Screenshots folgen, sobald
@@ -32,7 +32,7 @@ docs/fallakten/evidence/
 │   ├── LAB-001/       # Domänenanbindung Alice-PC
 │   ├── LAB-002/       # Wazuh-Agent
 │   └── LAB-003/       # Sysmon
-└── 00-002/            # Fallakte 00-002 (E-001–E-025; aktuell E-014–E-025)
+└── 00-002/            # Fallakte 00-002 (E-001–E-029; aktuell E-014–E-029)
     ├── ND-001/        # Host Discovery
     ├── ND-002/        # Port Discovery
     ├── ND-003/        # Service Discovery
@@ -42,7 +42,7 @@ docs/fallakten/evidence/
 
 Die Einträge E-001 bis E-013 der Fallakte 00-002 sind historische Vorgängerbelege
 aus der ersten Messreihe; die aktuellen Nachweise des zweiten Laufs vom
-21.12.2026 liegen als E-014 bis E-025 in den Phasenordnern.
+21.12.2026 liegen als E-014 bis E-029 in den Phasenordnern.
 
 ## Namenskonvention
 

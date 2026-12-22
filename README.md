@@ -30,19 +30,19 @@ nachvollziehbaren, dateibasierten Detection- und Fallakten-Pipeline.
 | Kali Linux | Angreifer / Scan-Quelle, Wazuh Agent `006` | `192.168.42.100` |
 | Wazuh Manager / Sensor | SIEM, Dashboard, Indexer, Suricata (`ubuntu-wazuh`), Agent `000` | `192.168.42.20` |
 | Bob-PC | Windows-Client, Agent `010`, Sysmon-Telemetrie vorhanden | `192.168.42.30` |
-| Alice-PC | Windows-Client, Agent `009`; im 2. Lauf ohne Sysmon-Events, danach nachinstalliert | `192.168.42.31` |
-| DC-01 | Domain Controller, Agent `011`; im 2. Lauf ohne Sysmon-Events, danach nachinstalliert | `192.168.42.40` |
+| Alice-PC | Windows-Client, Agent `009`; Sysmon nachinstalliert, zentral belegt (`E-026`) | `192.168.42.31` |
+| DC-01 | Domain Controller, Agent `011`; Sysmon nachinstalliert, zentral belegt (`E-026`) | `192.168.42.40` |
 
 Domäne: `purpleteamlab.test`. Details: [`docs/labor-00/LABOR-00-GOLDEN-BASELINE.md`](docs/labor-00/LABOR-00-GOLDEN-BASELINE.md).
 
-> **Offener Telemetrie-Nachweis (Stand 21.12.2026):** Am zweiten Messlauf lag Sysmon-Telemetrie nur von Bob-PC vor; DC-01 und Alice-PC lieferten keine Sysmon-Events (kein Kanal `Microsoft-Windows-Sysmon/Operational` im Wazuh-Archiv). Dadurch war die erwartete L3-Regel `92110` im 2. Lauf nicht reproduzierbar. Sysmon wurde danach auf DC-01 und Alice-PC nachinstalliert; der zentrale Nachweis im Wazuh-Archiv und der L3-Re-Run stehen noch aus. Runbook: [`lab/fallakten/00-002/setup/05-dc-restore-sysmon-telemetry.md`](lab/fallakten/00-002/setup/05-dc-restore-sysmon-telemetry.md). Die Agent-IDs wurden nach dem Re-Enrollment aktualisiert; die Loop-Verifikation filtert auf stabile Agent-Namen.
+> **Telemetrie nachgewiesen, L3-Re-Run belegt (Stand 21.12.2026):** Im 2. Lauf lag Sysmon-Telemetrie nur von Bob-PC vor. Nach der Nachinstallation auf DC-01 und Alice-PC ist die zentrale Ankunft im Wazuh-Archiv belegt (`E-026`). Der L3-Re-Run um `15:30Z` löste die erwartete Regel `92110` **9×** auf DC-01 aus (`E-027`); FP-Test (`E-028`) und Negativtest (`E-029`) sind dokumentiert. `92110` ist eine bestehende Wazuh-Regel und nicht scan-spezifisch; die PL-001-Entwurfsregeln bleiben `DRAFT`. Runbook: [`lab/fallakten/00-002/setup/05-dc-restore-sysmon-telemetry.md`](lab/fallakten/00-002/setup/05-dc-restore-sysmon-telemetry.md). Die Loop-Verifikation filtert auf stabile Agent-Namen.
 
 ## Fallakten
 
 | Fallakte | Thema | Status |
 |---|---|---|
 | `00-001` | LAB-00 Foundation | Infrastruktur eingerichtet / Baseline offen |
-| `00-002` | Network Discovery & Detection | Baseline + PL-001-Auswertung verifiziert / Sysmon nachinstalliert, zentraler Nachweis und L3-Re-Run ausstehend |
+| `00-002` | Network Discovery & Detection | L3-Re-Run verifiziert (`92110` hit, 9 Treffer) / FP- und Negativtest dokumentiert / PL-001-Regeln weiter DRAFT |
 
 Die Fallakten `00-003` bis `00-006` sind geplant. Die Website zeigt sie als
 Platzhalter.

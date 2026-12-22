@@ -262,5 +262,93 @@
     ],
     "macRedacted": false,
     "pathsShortened": false
+  },
+  {
+    "id": "E-026",
+    "title": "Sysmon-Zentralabdeckung 21.12.2026 (Wazuh-Archiv)",
+    "phase": "PL-001",
+    "kind": "json",
+    "file": "PL-001/E-026-sysmon-central-coverage-2026-12-21.json",
+    "url": "/evidence/fallakten/00-002/PL-001/E-026-sysmon-central-coverage-2026-12-21.json",
+    "bytes": 1548,
+    "preview": [
+      "{",
+      "  \"kind\": \"sysmon_central_coverage\",",
+      "  \"index\": \"wazuh-archives-*\",",
+      "  \"backend\": \"dashboard proxy (/api/console/proxy)\",",
+      "  \"query_window_utc\": {",
+      "    \"start\": \"2026-12-21T00:00:00Z\",",
+      "    \"end\": \"2026-12-21T23:59:59Z\"",
+      "  },",
+      "  \"filter\": \"data.win.system.channel = Microsoft-Windows-Sysmon/Operational\","
+    ],
+    "macRedacted": false,
+    "pathsShortened": false
+  },
+  {
+    "id": "E-027",
+    "title": "PL-001-L3 – Regel 92110 Hit (Run 20261221T153042Z)",
+    "phase": "PL-001",
+    "kind": "json",
+    "file": "PL-001/E-027-pl-001-l3-92110-hit-20261221T153042Z.json",
+    "url": "/evidence/fallakten/00-002/PL-001/E-027-pl-001-l3-92110-hit-20261221T153042Z.json",
+    "bytes": 3926,
+    "preview": [
+      "{",
+      "  \"kind\": \"pl001_l3_hit_verification\",",
+      "  \"run_id\": \"20261221T153042Z\",",
+      "  \"attack\": \"nd-003-service-discovery.sh\",",
+      "  \"window_utc\": {",
+      "    \"start\": \"2026-12-21T15:30:42Z\",",
+      "    \"end\": \"2026-12-21T15:31:11Z\"",
+      "  },",
+      "  \"rule_id\": \"92110\","
+    ],
+    "macRedacted": false,
+    "pathsShortened": false
+  },
+  {
+    "id": "E-028",
+    "title": "PL-001-L3 – False-Positive-Test 92110",
+    "phase": "PL-001",
+    "kind": "json",
+    "file": "PL-001/E-028-pl-001-l3-fp-92110-20261221T153439Z.json",
+    "url": "/evidence/fallakten/00-002/PL-001/E-028-pl-001-l3-fp-92110-20261221T153439Z.json",
+    "bytes": 1081,
+    "preview": [
+      "{",
+      "  \"kind\": \"pl001_l3_false_positive_test\",",
+      "  \"run_id\": \"20261221T153439Z\",",
+      "  \"loop\": \"PL-001-L3-fp\",",
+      "  \"attack\": \"nd-003-fp-winrm.sh\",",
+      "  \"window_utc\": {",
+      "    \"start\": \"2026-12-21T15:34:39Z\",",
+      "    \"end\": \"2026-12-21T15:34:54Z\"",
+      "  },"
+    ],
+    "macRedacted": false,
+    "pathsShortened": false
+  },
+  {
+    "id": "E-029",
+    "title": "PL-001-L3 – Negativtest 92110",
+    "phase": "PL-001",
+    "kind": "json",
+    "file": "PL-001/E-029-pl-001-l3-negative-92110-20261221T153519Z.json",
+    "url": "/evidence/fallakten/00-002/PL-001/E-029-pl-001-l3-negative-92110-20261221T153519Z.json",
+    "bytes": 793,
+    "preview": [
+      "{",
+      "  \"kind\": \"pl001_l3_negative_test\",",
+      "  \"run_id\": \"20261221T153519Z\",",
+      "  \"loop\": \"PL-001-L3-neg2\",",
+      "  \"attack\": \"nd-003-negative.sh\",",
+      "  \"window_utc\": {",
+      "    \"start\": \"2026-12-21T15:35:20Z\",",
+      "    \"end\": \"2026-12-21T15:35:35Z\"",
+      "  },"
+    ],
+    "macRedacted": false,
+    "pathsShortened": false
   }
 ]

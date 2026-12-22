@@ -5,13 +5,14 @@
 | **Case number** | CASE FILE 00-002 |
 | **Case type** | Purple Team / SOC Detection Engineering |
 | **Environment** | LAB-00 (`192.168.42.0/24` / domain `purpleteamlab.test`) |
-| **Status** | 21.12.2026 - baseline ND-001 to ND-004 re-run and verified via Wazuh API; PL-001 evaluation complete. Sysmon installed on DC-01 and Alice-PC after the run; central telemetry confirmation and L3 re-run pending. |
+| **Status** | 21.12.2026 - baseline ND-001 to ND-004 re-run and verified via Wazuh API. Sysmon installed on DC-01 and Alice-PC and centrally confirmed. L3 re-run at `15:30Z`: rule `92110` reproduced with 9 hits; FP and negative tests documented. PL-001 rules remain `DRAFT`. |
 | **Source system** | Kali Linux (`192.168.42.100`, interface `eth0`, Nmap `7.991`, `dig 9.20.31`) |
 | **Target systems** | DC-01 (`192.168.42.40`), Alice-PC (`192.168.42.31`), Bob-PC (`192.168.42.30`) |
-| **SIEM / telemetry** | Wazuh Manager (`192.168.42.20`, v4.14.7), Windows Event Logs, Sysmon (Bob-PC only in the 2nd run; DC-01 and Alice-PC installed afterwards, central confirmation pending), Suricata on `ubuntu-wazuh` |
+| **SIEM / telemetry** | Wazuh Manager (`192.168.42.20`, v4.14.7), Windows Event Logs, Sysmon (Bob-PC, DC-01, and Alice-PC centrally confirmed), Suricata on `ubuntu-wazuh` |
 
-> **Telemetry gap of the 2nd run — Sysmon installed on DC-01 and Alice-PC:**
-> On 21.12.2026 the Wazuh archive contained no `Microsoft-Windows-Sysmon/Operational` channel for DC-01 (`Agent 011`) or Alice-PC (`Agent 009`); Sysmon events came exclusively from Bob-PC (`847` events, `E-021`). The earlier Golden Baseline describes a local Sysmon installation on the Windows systems, but only Bob-PC delivered it centrally in the second run. Therefore the expected Sysmon `EID 3`-based Wazuh rule `92110` is **not reproduced** in `PL-001-L3` (`0` hits, `miss` instead of `hit`, exit 3). After the run, Sysmon was installed on DC-01 and Alice-PC; central confirmation in the Wazuh archive and the L3 re-run are still pending. Before presenting this as a detection success, the Sysmon service/installation, the `Microsoft-Windows-Sysmon/Operational` event channel, and `eventchannel` collection in the Wazuh agent must be confirmed and captured as evidence. Runbook: `lab/fallakten/00-002/setup/05-dc-restore-sysmon-telemetry.md`. The only new visibility in this run was Suricata default rule `86601` with 5 L3 service-probe alerts (`E-025`); it does not substitute for endpoint proof.
+> **Telemetry restored and L3 re-run evidenced:**
+> In the 2nd run (`10:07Z`) the Wazuh archive contained no `Microsoft-Windows-Sysmon/Operational` channel for DC-01 (`Agent 011`) or Alice-PC (`Agent 009`); Sysmon events came only from Bob-PC (`E-021`). After reinstalling Sysmon, central arrival is confirmed (`E-026`): Alice-PC delivers Sysmon from `11:29:25Z`, DC-01 from `14:51:02Z`; in the L3 window `15:30:42`–`15:31:11Z`, 14 Sysmon events from DC-01 and 8 from Alice-PC arrived.
+> The L3 re-run (`RUN_ID 20261221T153042Z`) triggered the expected rule `92110` **9×** on DC-01 (`15:30:51`–`15:30:58Z`, destination `192.168.42.40:5985`). The first verification at `15:30:59Z` ran before the indexing buffer and reported `miss`; the repeat at `15:34:01Z` proves `hit` (`E-027`). A single non-scan WinRM request triggers the same rule (`E-028`), while connections to `445/tcp`/`389/tcp` remain without an `92110` hit (`E-029`). The telemetry gap is closed, but the rule's missing scan specificity is confirmed as `F-003`; the PL-001 draft rules remain `DRAFT`.
 
 ---
 
@@ -21,9 +22,9 @@ This case file examines the visibility and detectability of controlled network-d
 
 **Overall result (ND-001 to ND-004, run on 21.12.2026):** On 21.12.2026 all four discovery phases were performed again: host discovery (`ND-001`, `10:07:51`–`10:07:53Z`), TCP SYN port scanning (`ND-002`, `10:07:53`–`10:08:04Z`), service discovery (`ND-003`, `10:08:04`–`10:08:11Z`), and DNS/AD enumeration (`ND-004`, `10:08:11Z`). From the attacker's perspective, all steps yielded a complete infrastructure and Active Directory picture: 6 reachable hosts, 13 open TCP ports on DC-01 (including `22/tcp`), service banners including domain `purpleteamlab.test`, and DNS SRV data with SOA serial `89`.
 
-On the target side, **none** of the expected Wazuh rules produced a hit. In particular, the WinRM rule `92110` known from the earlier baseline was expected in `PL-001-L3` but was **not reproduced**: on 21.12.2026 there were no Sysmon events for DC-01 or Alice-PC; Sysmon telemetry was present only from Bob-PC. The only observed detection came from the Suricata sensor on `ubuntu-wazuh`: Wazuh default rule `86601` captured 5 alerts for the service probes from `PL-001-L3` (4× Nmap User-Agent on `5985/tcp`, 1× Applayer mismatch on `135/tcp`). These alerts are clearly attributable to `L3` and do not count as hits for `L2` or `L4`; due to the 15-second indexing buffer they fall into overlapping query windows.
+In the 2nd run, **none** of the expected Wazuh rules produced a hit. In particular, the WinRM rule `92110` known from the earlier baseline was expected in `PL-001-L3` but was **not reproduced**, because DC-01 and Alice-PC had no Sysmon events; Sysmon telemetry was present only from Bob-PC. The only observed detection came from the Suricata sensor on `ubuntu-wazuh`: Wazuh default rule `86601` captured 5 alerts for the service probes from `PL-001-L3` (4× Nmap User-Agent on `5985/tcp`, 1× Applayer mismatch on `135/tcp`). These alerts are clearly attributable to `L3` and do not count as hits for `L2` or `L4`; due to the 15-second indexing buffer they fall into overlapping query windows.
 
-PL-001 is therefore evidenced as a **baseline loop with verified API evaluation**, but not yet as a completed detection success: `L1`, `L2`, and `L4` are expected `miss` results, while `L3` deviates from expectation `hit` (exit 3). The new PL-001 rules remain `DRAFT`; a re-run after restoring DC-01 Sysmon telemetry and after rule deployment is still pending.
+After the Sysmon reinstallation, `L3` was repeated at `15:30Z`: central Sysmon arrival is confirmed (`E-026`), and rule `92110` hit **9×** on DC-01 (`E-027`). A single non-scan WinRM request triggered the same rule (`E-028`, FP evidence), while connections to `445/tcp`/`389/tcp` stayed without an `92110` hit (`E-029`, negative test). Endpoint telemetry for `L3` therefore works, but the rule is not scan-specific. `L1`, `L2`, and `L4` remain expected `miss` results from the baseline run. The PL-001 draft rules remain `DRAFT` until tuning and a complete re-run are evidenced.
 
 ---
 
@@ -36,8 +37,8 @@ PL-001 is therefore evidenced as a **baseline loop with verified API evaluation*
 | **Kali Linux** | Attacker / scan source | `192.168.42.100` | `006` | `4.14.7` | Active (`eth0` UP) |
 | **Wazuh Manager / Sensor** | Central SIEM instance, Suricata log source (`ubuntu-wazuh`) | `192.168.42.20` | `000` | `4.14.7` | Active; `/var/log/suricata/eve.json` |
 | **Bob-PC** | Windows client (pilot system) | `192.168.42.30` | `010` | `4.14.7` | `active`; Sysmon telemetry present |
-| **Alice-PC** | Windows client | `192.168.42.31` | `009` | `4.14.7` | `active`; no Sysmon telemetry on 21.12.2026 |
-| **DC-01** | Domain controller | `192.168.42.40` | `011` | `4.14.7` | `active`; no Sysmon telemetry on 21.12.2026 |
+| **Alice-PC** | Windows client | `192.168.42.31` | `009` | `4.14.7` | `active`; Sysmon reinstalled, centrally confirmed from `11:29Z` (`E-026`) |
+| **DC-01** | Domain controller | `192.168.42.40` | `011` | `4.14.7` | `active`; Sysmon reinstalled, centrally confirmed from `14:51Z` (`E-026`) |
 
 The agent IDs were updated after the endpoints re-enrolled (`009`, `010`, `011`). Verification therefore filters by stable agent names `Alice-PC`, `BOB-PC`, and `DC01`; the sensor is queried separately via `ubuntu-wazuh` and `/var/log/suricata/eve.json`.
 
@@ -108,7 +109,19 @@ In addition, network-based visibility via the Suricata sensor on `ubuntu-wazuh` 
   * **Network sensor (default rule `86601`, not a PL-001 custom rule):** `5` alerts on `ubuntu-wazuh` (agent `000`, `/var/log/suricata/eve.json`). The Suricata events are at `10:08:11.739685Z`–`10:08:11.907328Z`; Wazuh ingestion into the index occurred about 2 s later at `10:08:13.248Z`–`10:08:13.249Z`.
     * 4× SID `2024364` *ET SCAN Possible Nmap User-Agent Observed*: `192.168.42.100` (ports `57004`, `57008`, `57010`, `57024`) -> `192.168.42.40:5985`; HTTP `GET /nmaplowercheck1797847691`, `POST /sdk`, `GET /evox/about`, `GET /HNAP1`; User-Agent `Nmap Scripting Engine`; response `404`.
     * 1× SID `2260000` *SURICATA Applayer Mismatch protocol both directions*: `192.168.42.100:33365` -> `192.168.42.40:135`.
-  * **Assessment:** The sensor alerts clearly originate from the service probing in `PL-001-L3`. Due to the 15-s tail buffer they also appear in the query windows of `L2` and `L4`; they are not L2 SYN or L4 DNS detections. The earlier observation of a `92110` alert from the first baseline is not reproducible with the current telemetry state.
+  * **Assessment:** The sensor alerts clearly originate from the service probing in `PL-001-L3`. Due to the 15-s tail buffer they also appear in the query windows of `L2` and `L4`; they are not L2 SYN or L4 DNS detections. The earlier observation of a `92110` alert from the first baseline was not reproducible in the 2nd run due to missing DC-01 Sysmon telemetry; after the reinstallation it was reproduced in the re-run (section 3.3.1).
+
+#### 3.3.1 L3 re-run after Sysmon reinstallation (Run `20261221T153042Z`)
+
+* **Time and duration:** 21.12.2026, `15:30:42Z`–`15:30:56Z`; recorded loop duration `14` s.
+* **Command:** `attack/nd-003-service-discovery.sh` (unchanged from the 2nd run): `nmap -sV` against Bob-PC/Alice-PC (`135/tcp`) and DC-01 (`53,88,135,139,389,445,464,593,636,3268,3269,5985`).
+* **Result (raw data in the run directory):** DC-01 again with 13 open ports including `5985/tcp` (Microsoft HTTPAPI httpd 2.0); clients `135/tcp` filtered.
+* **Central telemetry (evidence E-026):** In the L3 window `15:30:42`–`15:31:11Z`, `14` Sysmon events from DC-01 and `8` from Alice-PC arrived. For the full day 21.12.2026 the archive holds `2262` Sysmon events from Alice-PC (from `11:29:25Z`) and `243` from DC-01 (from `14:51:02Z`), including `EID 3` (network connection), `EID 1` (process), and `EID 22` (DNS query).
+* **Detection (evidence E-027):** Rule `92110` (*Detected WinRM activity from 192.168.42.10 to 192.168.42.40*) hit **9×** on DC-01 between `15:30:51.588Z` and `15:30:58.255Z`, each time `EID 3` on destination port `5985`. Window verification: `hit` expected/observed, `9` rule hits, `12` endpoint context, `5` sensor context, `matched=true`.
+  * **Indexing buffer:** The first verification at `15:30:59Z` ran before the indexing buffer and reported `miss` (0 hits). The repeat at `15:34:01Z` against the same window proves `hit`; both are documented in the loop log.
+  * **Source IP:** The alerts name `192.168.42.10` (NAT/management view), not the Kali address `192.168.42.100`. The rule therefore does not attribute the attacker host.
+* **False-positive test (evidence E-028, run `20261221T153439Z`):** A single non-scan WinRM client request (`curl` HTTP `GET /wsman` on `5985/tcp`, response `405`) triggered rule `92110` **1×**. This proves the rule captures any WinRM connection and does not separate scan behavior from normal WinRM traffic (`F-003`).
+* **Negative test (evidence E-029, run `20261221T153519Z`):** TCP connections to `445/tcp` and `389/tcp` on DC-01 produced `8` endpoint context events but **0** hits of rule `92110` (`miss` expected/observed, `matched=true`). An earlier negative run in the same window as the FP test was discarded due to window overlap; the correction note is in the loop log.
 
 ### 3.4 ND-004 DNS & Active Directory Discovery (`purpleteamlab.test`)
 
@@ -142,10 +155,10 @@ In addition, network-based visibility via the Suricata sensor on `ubuntu-wazuh` 
   * **Impact:** An attacker can map open services and domain-controller roles (`22`, `53`, `88`, `389`, `445`, `5985`) without triggering a SIEM warning on the Windows targets.
   * **Recommendation:** Enable Windows Firewall drop logging (`pfirewall.log`) with forwarding to Wazuh, test draft rules `100110`/`100111` against real telemetry, and introduce Suricata SYN rule `1000002`.
 
-* **F-003 WinRM rule `92110` not reproduced; DC-01 without Sysmon telemetry; service probes visible only via default Suricata `86601`:**
-  * **Observation:** `PL-001-L3` expected a `92110` hit (as in the earlier baseline) but observed `0` hits. The daily evaluation (`E-021`) shows missing Sysmon events on DC-01 and Alice-PC; only Bob-PC delivered Sysmon data. At the same time, Wazuh default rule `86601` captured five Suricata alerts for the Nmap service probes on `5985/tcp` and `135/tcp` (`E-025`).
-  * **Impact:** The expected WinRM false-positive discussion cannot be evaluated without DC-01 Sysmon telemetry; endpoint visibility for WinRM connections is also missing on DC-01. The network sensor sees the probe character but provides no session/authentication correlation and produces duplicate assignments due to overlapping 15-s windows.
-  * **Recommendation:** Restore Sysmon collection and agent configuration on DC-01 (and Alice-PC) and repeat the L3 run; then specifically tune `92110` with a local child rule and correlate it with session context (draft `100120`/`100121`). Add Suricata rule `1000004` (`DRAFT`) and default `86601` as network context and validate against negative tests in the loop log.
+* **F-003 WinRM rule `92110` fires but is not scan-specific (FP confirmed); missing telemetry from the 2nd run is now resolved:**
+  * **Observation:** In the 2nd run, `PL-001-L3` expected a `92110` hit but observed `0` hits because DC-01 and Alice-PC delivered no Sysmon events to Wazuh (`E-021`). After `Sysmon` was reinstalled, central arrival is confirmed (`E-026`) and the L3 re-run triggered `92110` **9×** on DC-01 (`E-027`). A single WinRM client request without a scan triggered the same rule **1×** (`E-028`), while connections to `445/tcp`/`389/tcp` remained without an `92110` hit (`E-029`). The alerts name `192.168.42.10` as the source (NAT/management view). In addition, Wazuh default rule `86601` captured five Suricata alerts for the Nmap service probes in the 2nd run (`E-025`).
+  * **Impact:** Endpoint visibility for WinRM now works, but `92110` reacts to any connection to `5985/tcp`; legitimate administrative WinRM use produces the same alert picture (false-positive noise), and a source allowlist for `.10` would also hide the scan due to the NAT view. The network sensor sees the probe character (`86601`, Nmap UA) but provides no session/authentication correlation and creates duplicate assignments through overlapping 15-s windows.
+  * **Recommendation:** Tune `92110` with local child rules (draft `100120`/`100121`), keyed not on source IP but on connection patterns/scan indicators (connection bursts, Nmap UA, missing session). Add Suricata rule `1000004` (`DRAFT`) and default `86601` as network context. Validate every change with another FP and negative test in the loop log.
 
 * **F-004 Missing telemetry for unauthenticated DNS and AD SRV discovery (`ND-004`):**
   * **Observation:** The three `dig` queries returned zone, DC hostname (`dc01.purpleteamlab.test`), SOA serial `89`, and LDAP (`389/tcp`) and Kerberos SRV (`88/tcp`). No DNS/Sysmon event occurred on DC-01; the L4 window contained only background context and the sensor alerts originating from L3.
@@ -160,16 +173,16 @@ In addition, network-based visibility via the Suricata sensor on `ubuntu-wazuh` 
 |---|---|---|---|---|---|
 | **ND-001** | Host discovery (`nmap -sn`, ARP) | 6 active hosts identified in subnet | `miss`, rule hits `0`, target context `0`; no Sysmon EID 3 | `0` alerts | Endpoint telemetry does not cover Layer-2 ARP sweeps (`F-001`). |
 | **ND-002** | Port discovery (`nmap -sS`) | Clients: 1000 ports filtered; DC-01: 13 open ports incl. `22` and `5985` | Rule `100111`: `0` hits, expected/observed `miss`; context `1` (background); no Sysmon EID 3 | `5` alerts (`86601`) originating from L3 | Half-open SYN scans remain blind without firewall drop logging/NIDS (`F-002`). |
-| **ND-003** | Service discovery (`nmap -sV`) | Banners, domain, OS, and server time identified | Rule `92110`: `0` hits, expected `hit`, observed `miss`; context `3` (background); DC-01 without Sysmon | `5` alerts (`86601`: 4× Nmap UA, 1× Applayer mismatch) | Missing DC-01 Sysmon telemetry prevents reproduction of `92110`; sensor captures probes (`F-003`). |
+| **ND-003** | Service discovery (`nmap -sV`) | Banners, domain, OS, and server time identified | 2nd run: `92110` `0` hits (Sysmon missing); re-run `15:30Z`: `92110` **`9` hits** (`hit`), context `12`, sensor `5`; FP test `1` hit, negative test `0` hits | `5` alerts (`86601`: 4× Nmap UA, 1× Applayer mismatch) in the 2nd run; `5` in the re-run | Telemetry confirmed after Sysmon reinstall; `92110` fires but is not scan-specific (FP confirmed, `F-003`). |
 | **ND-004** | DNS/AD discovery (`dig`, UDP/53) | `SOA` serial `89`, LDAP (`389`) and Kerberos SRV (`88`) received | No rule mapping; expected/observed `miss`; context `3` (background); no DNS event | `5` alerts (`86601`) from L3, no DNS alerts | Unauthenticated DNS/AD reconnaissance is blind without DNS query logging (`F-004`). |
 
-**Overall conclusion for detection engineering in LAB-00:** The second baseline confirms gaps F-001, F-002, and F-004. For F-003, the expected Wazuh hit `92110` cannot be reproduced due to missing DC-01 Sysmon telemetry; as the only new visibility, the Suricata sensor on `ubuntu-wazuh` detects the service probes via default rule `86601`. For reliable detection, LAB-00 needs (1) restored Sysmon telemetry on DC-01 and Alice-PC, (2) Windows Firewall drop logging for rejected scan packets, (3) DNS query logging on the domain controller, and (4) the controlled re-run of the PL-001 draft rules with hit and negative tests.
+**Overall conclusion for detection engineering in LAB-00:** The second baseline confirms gaps F-001, F-002, and F-004. For F-003, the expected Wazuh hit `92110` was not reproducible in the 2nd run due to missing DC-01 Sysmon telemetry; after the Sysmon reinstallation, central telemetry is confirmed and `92110` was reproduced with 9 hits in the re-run. However, the FP test shows the rule captures any WinRM traffic and is not scan-specific. The Suricata sensor on `ubuntu-wazuh` sees the service probes via default rule `86601`. For reliable detection, LAB-00 needs (1) `92110` tuning with FP and negative tests, (2) Windows Firewall drop logging for rejected scan packets, (3) DNS query logging on the domain controller, and (4) the controlled re-run of the PL-001 draft rules with hit and negative tests.
 
 ---
 
 ## 6. Evidence register
 
-**Note on numbering:** E-001 to E-013 document the earlier measurement series from 09–10 December 2026 and are superseded by the second run on 21.12.2026; the raw data from that period no longer exists. Current evidence is E-014 to E-025. Evidence IDs are not reused.
+**Note on numbering:** E-001 to E-013 document the earlier measurement series from 09–10 December 2026 and are superseded by the second run on 21.12.2026; the raw data from that period no longer exists. Current evidence is E-014 to E-029. Evidence IDs are not reused. **Convention:** `E-xxx` denotes evidence (proof artifact, also in the CSILinux CMS); `F-xxx` denotes a finding or monitoring gap. The two number ranges are separate.
 
 | ID | Evidence / artefact | Source | Documented statement / status |
 |---|---|---|---|
@@ -183,7 +196,7 @@ In addition, network-based visibility via the Suricata sensor on `ubuntu-wazuh` 
 | **E-008** | Threat-hunting & alert review ND-002 | Wazuh Dashboard | Historical predecessor evidence; superseded by E-017 |
 | **E-009** | Nmap service-discovery outputs | Kali Linux | Historical predecessor evidence; superseded by E-018/E-019 |
 | **E-010** | Kali `sudo` archive entry ND-003 | `wazuh-archives-4.x-2026.12.10` | Historical predecessor evidence; not separately curated in 2nd run |
-| **E-011** | DC-01 Sysmon `EID 3` & Wazuh Rule `92110` | First measurement series | Historical predecessor evidence; not reproduced in 2nd run (see E-020/E-021) |
+| **E-011** | DC-01 Sysmon `EID 3` & Wazuh Rule `92110` | First measurement series | Historical predecessor evidence; not reproduced in 2nd run (see E-020/E-021), reproduced in the L3 re-run (E-027) |
 | **E-012** | DNS & AD SRV queries (`ND-004_DNS_Discovery.txt`) | Kali Linux | Historical predecessor evidence; superseded by E-022 |
 | **E-013** | Threat-hunting review ND-004 | Wazuh Archives | Historical predecessor evidence; superseded by E-023/E-025 |
 | **E-014** | Nmap host-discovery output (`E-014-nd-001-host-discovery.nmap`) | Kali Linux | 6 reachable hosts on 21.12.2026; runtime `1.95` s |
@@ -198,6 +211,21 @@ In addition, network-based visibility via the Suricata sensor on `ubuntu-wazuh` 
 | **E-023** | Wazuh verification ND-004 (`E-023-nd-004-wazuh-verify.json`) | Dashboard proxy | No rule mapping; `miss`; target context `3` (background), sensor `5` (from L3) |
 | **E-024** | PL-001 verification overview (`E-024-pl-001-verify-run-20261221T100751Z.json`) | Dashboard proxy | L1/L2/L4 `matched=true`, L3 `matched=false`; valid name-based check `10:16:25`–`10:16:27Z` |
 | **E-025** | Suricata default alerts L3 (`E-025-pl-001-l3-suricata-86601-extract.json`) | `wazuh-alerts-*`, `ubuntu-wazuh` | 5× rule `86601`: 4× Nmap UA on `5985/tcp`, 1× Applayer mismatch on `135/tcp`; event time `10:08:11.739`–`.907Z` |
+| **E-026** | Sysmon central coverage 21.12.2026 (`E-026-sysmon-central-coverage-2026-12-21.json`) | `wazuh-archives-*` | Alice-PC `2262` Sysmon events (from `11:29:25Z`), DC-01 `243` (from `14:51:02Z`); L3 window: `14` DC-01 + `8` Alice-PC; channels/EIDs incl. `3`, `1`, `22` |
+| **E-027** | PL-001-L3 hit `92110` (`E-027-pl-001-l3-92110-hit-20261221T153042Z.json`) | `wazuh-alerts-*`, run `20261221T153042Z` | Re-run `15:30Z`: rule `92110` **9×** on DC-01 (`15:30:51`–`15:30:58Z`, `5985/tcp`, source IP `192.168.42.10`); `hit`, context `12`, sensor `5`, `matched=true` |
+| **E-028** | PL-001-L3 FP test `92110` (`E-028-pl-001-l3-fp-92110-20261221T153439Z.json`) | `wazuh-alerts-*`, run `20261221T153439Z` | Single WinRM request (`GET /wsman`, HTTP `405`) → **1×** `92110`; proves missing scan specificity (`F-003`) |
+| **E-029** | PL-001-L3 negative test `92110` (`E-029-pl-001-l3-negative-92110-20261221T153519Z.json`) | `wazuh-alerts-*`, run `20261221T153519Z` | `445/tcp` + `389/tcp` → **0** `92110` hits with `8` endpoint context events; `miss`, `matched=true` |
+
+### 6.1 Mapping finding (F) ↔ evidence (E) and CSILinux CMS
+
+In the CSILinux CMS, proof files carry the prefix `E` (evidence). This matches the evidence register of this case file; findings remain separate and carry `F`.
+
+| Finding | Core statement | Supporting evidence (CMS `E-xxx`) |
+|---|---|---|
+| **F-001** | ARP-based host discovery remains blind at endpoint/sensor level | `E-014`, `E-015` |
+| **F-002** | Half-open SYN scan produces no target event; `100111` without a hit | `E-016`, `E-017` |
+| **F-003** | `92110` fires after telemetry proof but is not scan-specific (FP) | `E-020`, `E-021`, `E-025`, `E-026`, `E-027`, `E-028`, `E-029` |
+| **F-004** | Unauthenticated DNS/AD SRV discovery stays blind without DNS query logging | `E-022`, `E-023` |
 
 ---
 
@@ -225,13 +253,25 @@ The documented state from ND-001 to ND-004 is the **baseline**. PL-001 turns it 
 
 **Window and sensor note:** The query window includes a 15-second indexing buffer after attack end. As a result, consecutive loop windows overlap (L2/L3 from `10:08:04`–`10:08:19Z`, L3/L4 from `10:08:11`–`10:08:26Z`). Target context (DC-01 rules `61102`, `60106`, `60137`) and sensor alerts (`86601`) are therefore listed separately and do not decide the verdict for loops without a rule ID. The five `86601` alerts temporally and semantically belong to the L3 service probes.
 
-### 7.2 Status and next steps
+### 7.2 L3 re-run and rule validation (runs `20261221T153042Z`, `20261221T153439Z`, `20261221T153519Z`)
 
-**Status:** The PL-001 baseline run and API verification are complete. None of the draft rules is `TESTED`; all rules in `detection/` remain `DRAFT`. The expected L3 detection `92110` can only be tested again once DC-01 delivers Sysmon events to Wazuh again. Findings F-001 to F-004 and the baseline results ND-001 to ND-004 remain the documented starting point.
+After the Sysmon reinstallation, `L3` was repeated in a targeted way and extended with an FP and a negative test:
+
+| Test | Run ID | Attack | Expectation / rule | Result | Rule hits | Target context | Sensor context | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| **Positive (L3 re-run)** | `20261221T153042Z` | `nd-003-service-discovery.sh` | `hit` / `92110` | `hit` (`matched`) | **`9`** | `12` | `5` | `E-026`, `E-027` |
+| **False positive** | `20261221T153439Z` | `nd-003-fp-winrm.sh` | `hit` / `92110` (FP evidence) | `hit` | **`1`** | `2` | `2` | `E-028` |
+| **Negative** | `20261221T153519Z` | `nd-003-negative.sh` | `miss` / `92110` | `miss` (`matched`) | **`0`** | `8` | `0` | `E-029` |
+
+**Notes:** The first L3 verification at `15:30:59Z` ran before the indexing buffer (`0` hits) and was corrected at `15:34:01Z` against the same window with `9` hits. An earlier negative run in the same window as the FP test was discarded as an overlap; the valid run is the isolated `20261221T153519Z`. The `92110` alerts name `192.168.42.10` as the source (NAT view).
+
+### 7.3 Status and next steps
+
+**Status:** The PL-001 baseline run and API verification are complete. Central Sysmon arrival from DC-01 and Alice-PC is confirmed (`E-026`), the L3 hit `92110` is reproduced (`E-027`), and FP and negative tests are documented (`E-028`, `E-029`). None of the PL-001 draft rules is `TESTED`; all rules in `detection/` remain `DRAFT`. `92110` is an existing Wazuh rule, not a PL-001 custom rule.
 
 **Next steps:**
 
-1. After installing Sysmon on DC-01 and Alice-PC, prove central arrival in the Wazuh archive and the agent configuration; secure daily coverage as evidence (`E-026`).
-2. Repeat PL-001-L3 with expected `92110` hit and a subsequent negative/false-positive test.
+1. Tune `92110` with draft child rules `100120`/`100121` (connection patterns/scan indicators instead of a source allowlist) and evidence another FP and negative test.
+2. Re-check baseline `L1`/`L2`/`L4` with the now-available Sysmon telemetry: whether `L2` now produces Sysmon `EID 3` on DC-01 and whether `L4` becomes visible as Sysmon `EID 22` (DNS query).
 3. Test firewall drop logging (`setup/01`), DNS logging (`setup/02`), and the PL-001 rules (`100110`/`100111`, `100120`/`100121`, `100130`–`100132`, Suricata `1000002`–`1000004`) against real telemetry and document in the loop log.
-4. Keep raw evidence in `lab/fallakten/00-002/runs/20261221T100751Z/` (gitignored); curated extracts are under `docs/fallakten/evidence/00-002/`.
+4. Keep raw evidence in `lab/fallakten/00-002/runs/` (gitignored); curated extracts are under `docs/fallakten/evidence/00-002/`.

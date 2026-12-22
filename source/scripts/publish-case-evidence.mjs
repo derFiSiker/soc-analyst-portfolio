@@ -32,6 +32,10 @@ const titles = {
   "E-023": "ND-004 – Wazuh-API-Verifikation",
   "E-024": "PL-001 – Verifikationsübersicht Run 20261221T100751Z",
   "E-025": "PL-001-L3 – Suricata-Default-Alerts 86601",
+  "E-026": "Sysmon-Zentralabdeckung 21.12.2026 (Wazuh-Archiv)",
+  "E-027": "PL-001-L3 – Regel 92110 Hit (Run 20261221T153042Z)",
+  "E-028": "PL-001-L3 – False-Positive-Test 92110",
+  "E-029": "PL-001-L3 – Negativtest 92110",
 };
 
 async function walk(directory) {

@@ -27,8 +27,8 @@
     "id": "network-discovery",
     "number": "00-002",
     "title": "Network Discovery & Detection",
-    "status": "Baseline + PL-001-Auswertung verifiziert / Sysmon auf DC-01 und Alice-PC nachinstalliert, zentraler Nachweis und L3-Re-Run ausstehend",
-    "statusEn": "Baseline and PL-001 evaluation verified / Sysmon installed on DC-01 and Alice-PC, central confirmation and L3 re-run pending",
+    "status": "L3-Re-Run verifiziert (92110 hit, 9 Treffer) / FP- und Negativtest dokumentiert / PL-001-Regeln weiter DRAFT",
+    "statusEn": "L3 re-run verified (92110 hit, 9 hits) / false-positive and negative tests documented / PL-001 rules remain DRAFT",
     "statusKey": "in-arbeit",
     "date": "21.12.2026",
     "tags": [

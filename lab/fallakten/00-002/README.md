@@ -4,23 +4,23 @@ Werkzeuge für den Loop **Attack → Detect → Lücke → Regel → Re-Run → 
 zur Fallakte 00-002. Die inhaltliche Doku bleibt in
 `docs/fallakten/Fallakte 00-002.md`; hier liegen Skripte, Setup und Loop-Log.
 
-**Offener Telemetrie-Nachweis:** Im 2. Lauf am 21.12.2026 lieferten DC-01
-(`Agent 011`) und Alice-PC (`Agent 009`) keine Sysmon-Events; im Wazuh-Archiv
-fehlt bei beiden der Kanal `Microsoft-Windows-Sysmon/Operational` (nur Bob-PC:
-`847` Events, `E-021`). Sysmon wurde danach auf DC-01 und Alice-PC
-nachinstalliert; der zentrale Nachweis im Manager/Archiv und die Prüfung der
-Agent-`eventchannel`-Konfiguration stehen noch aus:
-[`setup/05-dc-restore-sysmon-telemetry.md`](setup/05-dc-restore-sysmon-telemetry.md).
-Solange der Nachweis fehlt, ist `PL-001-L3` nicht als Hit belegt.
+**Telemetrie nachgewiesen, L3-Re-Run belegt:** Im 2. Lauf am 21.12.2026
+lieferten DC-01 (`Agent 011`) und Alice-PC (`Agent 009`) keine Sysmon-Events
+(nur Bob-PC: `847` Events, `E-021`). Nach der Sysmon-Nachinstallation ist die
+zentrale Ankunft im Wazuh-Archiv belegt (`E-026`): Alice-PC ab `11:29Z`,
+DC-01 ab `14:51Z`. Der L3-Re-Run (`20261221T153042Z`) löste Regel `92110`
+**9×** auf DC-01 aus (`E-027`). Ein einzelner WinRM-Request löste dieselbe
+Regel aus (`E-028`, FP), Verbindungen auf `445/tcp`/`389/tcp` nicht
+(`E-029`, Negativtest). `92110` ist eine bestehende Wazuh-Regel und nicht
+scan-spezifisch; die PL-001-Entwurfsregeln bleiben `DRAFT`.
 
 **Portfolio-Stand:** Die ND-001–ND-004-Baseline wurde am 21.12.2026 erneut
-durchgeführt und per Wazuh-API verifiziert (Run `20261221T100751Z`). PL-001 ist
-als Baseline-Loop mit verifizierter API-Auswertung belegt: L1/L2/L4 sind
-erwartungsgemäße `miss`-Ergebnisse; L3 wich wegen der fehlenden
-DC-01-Sysmon-Telemetrie von `hit` ab (Exit 3). Die einzige neue Sichtbarkeit
-war die Default-Suricata-Regel `86601` mit 5 L3-Service-Probe-Alerts auf
-`ubuntu-wazuh`. Die neuen PL-001-Regeln bleiben `DRAFT`, bis ein Hit- und ein
-Negativ-/FP-Run belegt sind.
+durchgeführt und per Wazuh-API verifiziert (Run `20261221T100751Z`): L1/L2/L4
+sind erwartungsgemäße `miss`-Ergebnisse; L3 wich im 2. Lauf wegen fehlender
+DC-01-Sysmon-Telemetrie von `hit` ab und wurde im Re-Run `20261221T153042Z`
+mit `hit` (9 Treffer) reproduziert. Die Default-Suricata-Regel `86601` erfasste
+5 L3-Service-Probe-Alerts auf `ubuntu-wazuh`. Die PL-001-Regeln bleiben
+`DRAFT`, bis Tuning (FP) und ein vollständiger Re-Run belegt sind.
 
 ## Voraussetzungen
 
@@ -38,6 +38,10 @@ Negativ-/FP-Run belegt sind.
 | L3 | F-003 | `attack/nd-003-service-discovery.sh` | WinRM-Probe (FP-Tuning) | Wazuh `100120`/`100121`, Suricata `1000004` |
 | L4 | F-004 | `attack/nd-004-dns-discovery.sh` | DNS-/AD-SRV-Abfrage | Suricata `1000003`, Wazuh `100130`–`100132` |
 
+**Testskripte für L3:** `attack/nd-003-fp-winrm.sh` (einzelner WinRM-Request,
+FP-Nachweis) und `attack/nd-003-negative.sh` (TCP auf `445/tcp`/`389/tcp`,
+Negativtest). Beide laufen ohne `sudo`.
+
 ## Ausführung
 
 Immer im Verzeichnis `lab/fallakten/00-002`:
@@ -50,7 +54,7 @@ DRY_RUN=1 bash attack/nd-002-port-discovery.sh
 ./run-all.sh
 
 # 2) Nach Sysmon-Nachinstallation auf DC-01/Alice-PC zentrale Telemetrie
-#    nachweisen (offener Nachweis für L3/92110):
+#    nachweisen (E-026, erledigt):
 #    siehe setup/05-dc-restore-sysmon-telemetry.md
 #
 # 3) Wazuh-Zugang für die Verifikation hinterlegen (einmalig)
@@ -83,12 +87,12 @@ Wazuh-Indexer über das Dashboard-Proxying ab (`/api/console/proxy`, Zugänge in
 Ergebnis wird unten an `loop-log.md` angehängt. Kontext- und Sensor-Alerts sind
 informativ und entscheiden bei Loops ohne Regel-ID nicht über das Ergebnis.
 
-> **Bekannte L3-Abweichung / offener Nachweis:** `run-all.sh` erwartet für L3
-> weiterhin einen `92110`-Treffer. Solange DC-01 keine Sysmon-Telemetrie an
-> Wazuh liefert (am 21.12.2026 kein Kanal `Microsoft-Windows-Sysmon/Operational`;
-> Sysmon danach nachinstalliert), bleibt der L3-Lauf `miss` und
-> `verify-run.sh` endet mit Exit 3. Das ist der dokumentierte Umgebungs-Gap und
-> kein stillschweigend angepasster Erfolg. Nachweis:
+> **L3-Stand:** `run-all.sh` erwartet für L3 weiterhin einen `92110`-Treffer.
+> Im 2. Lauf (`20261221T100751Z`) blieb L3 `miss` (Exit 3), weil DC-01 und
+> Alice-PC keine Sysmon-Events lieferten. Nach der Sysmon-Nachinstallation ist
+> die zentrale Ankunft belegt (`E-026`); der L3-Re-Run (`20261221T153042Z`)
+> lieferte `hit` mit 9 Treffern (`E-027`). FP- und Negativtest: `E-028`,
+> `E-029`. Die PL-001-Entwurfsregeln bleiben `DRAFT`. Nachweis:
 > `setup/05-dc-restore-sysmon-telemetry.md`.
 
 > **Hinweis:** Das Manager-API (`:55000`) liefert keine Alerts. Alerts liegen
