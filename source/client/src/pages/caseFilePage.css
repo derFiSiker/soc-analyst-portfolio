@@ -75,9 +75,9 @@
 .casefile-evidence-placeholder strong { color: #aeb4ba; font: 500 9px/1.5 "JetBrains Mono",monospace; letter-spacing: .05em; text-transform: uppercase; }
 .casefile-evidence-placeholder span { color: #d3d5d8; font: 400 12px/1.5 "JetBrains Mono",monospace; overflow-wrap: anywhere; }
 .casefile-evidence-placeholder.is-historical { border-bottom-style: dotted; background: repeating-linear-gradient(135deg,rgba(174,180,186,.03) 0 10px,transparent 10px 20px),#08090b; color: #8e9499; }
-.casefile-document .casefile-evidence-preview { height: 150px; overflow: hidden; padding: 13px 15px; border-bottom: 1px solid #303438; background: linear-gradient(180deg,#0a0c0e,#070809); }
-.casefile-document .casefile-evidence-preview pre { margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; white-space: pre-wrap; }
-.casefile-document .casefile-evidence-preview code { display: block; padding: 0; border: 0; background: transparent; color: #b8c1b8; font: 400 9px/1.65 "JetBrains Mono",monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+.casefile-evidence-preview { height: 150px; overflow: hidden; padding: 13px 15px; border-bottom: 1px solid #303438; background: linear-gradient(180deg,#0a0c0e,#070809); }
+.casefile-evidence-preview pre { margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; white-space: pre-wrap; }
+.casefile-evidence-preview code { display: block; padding: 0; border: 0; background: transparent; color: #b8c1b8; font: 400 9px/1.65 "JetBrains Mono",monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
 .casefile-evidence-link { display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 9px; color: var(--case-yellow); font: 500 9px/1.4 "JetBrains Mono",monospace; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
 .casefile-evidence-link:hover { color: #fff3a0; text-decoration: underline; text-underline-offset: 3px; }
 .casefile-evidence-link:focus-visible { outline: 2px solid var(--case-yellow); outline-offset: 3px; }
@@ -220,4 +220,180 @@
   .casefile-progress i, .casefile-toc-progress em { transition: none; }
   .casefile-pager-link { transition: none; }
   .casefile-pager-link:hover { transform: none; }
+}
+
+/* === Paged dossier: finite sheets, chapter register, page-turn controls === */
+.casefile-page { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+.casefile-page .casefile-topbar { position: relative; flex: none; }
+.casefile-progress { position: absolute; z-index: 45; }
+.casefile-progress i { transition: width 180ms cubic-bezier(.23,1,.32,1); }
+.casefile-workspace { flex: 1; min-height: 0; display: grid; grid-template-columns: 310px minmax(0,1fr); }
+
+.casefile-register { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 20px 20px 18px 24px; overflow-y: auto; border-right: 1px solid #2d3235; background: radial-gradient(ellipse at 20% 0%, rgba(253,225,0,.06), transparent 18rem), #0c0e10; scrollbar-width: thin; scrollbar-color: #726914 #101214; }
+.casefile-cover { position: relative; flex: none; isolation: isolate; overflow: hidden; padding: 16px 15px 14px; border: 1px solid #303438; border-left: 4px solid var(--case-yellow); background: linear-gradient(135deg, rgba(253,225,0,.09), transparent 55%), #111416; }
+.casefile-cover .r3f-layer { position: absolute; z-index: -1; inset: 0; opacity: .5; pointer-events: none; }
+.casefile-cover .r3f-layer canvas { width: 100% !important; height: 100% !important; }
+.casefile-cover > *:not(.r3f-layer) { position: relative; z-index: 1; }
+.casefile-cover .casefile-kicker { margin: 0 0 12px; font-size: 8px; }
+.casefile-cover-number { display: block; margin: 0 0 8px; color: transparent; font: 400 clamp(46px,4.2vw,70px)/.85 "Anton", sans-serif; letter-spacing: .03em; -webkit-text-stroke: 1px rgba(253,225,0,.7); text-shadow: 0 0 22px rgba(253,225,0,.13); }
+.casefile-cover h1 { margin: 0 0 12px; color: #f0f1f3; font: 400 clamp(20px,1.9vw,28px)/1.02 "Anton", sans-serif; letter-spacing: .01em; text-transform: uppercase; }
+.casefile-cover-status { display: grid; gap: 5px; max-height: 92px; margin: 0; padding-top: 8px; overflow-y: auto; border-top: 1px solid rgba(253,225,0,.25); color: #b7bbc0; font: 500 8px/1.5 "JetBrains Mono", monospace; letter-spacing: .02em; scrollbar-width: thin; scrollbar-color: #726914 transparent; }
+.casefile-cover-status span { color: var(--case-yellow); letter-spacing: .12em; text-transform: uppercase; }
+
+.casefile-tabs { display: flex; flex-direction: column; gap: 9px; min-height: 0; }
+.casefile-tabs .casefile-toc-label { display: block; margin: 0; color: var(--case-yellow); font: 500 9px/1.4 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.casefile-tabs .casefile-toc-list { display: grid; gap: 5px; margin: 0; padding: 0; overflow: visible; list-style: none; }
+.casefile-tabs button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #2f3438; border-left: 2px solid transparent; background: rgba(17,20,22,.78); color: #b6bac0; font: inherit; text-align: left; cursor: pointer; transition: border-color 140ms ease, background 140ms ease, color 140ms ease; }
+.casefile-tabs button span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 11px/1.3 "Space Grotesk", sans-serif; }
+.casefile-tabs button b { flex: none; color: #7d848a; font: 500 7px/1.3 "JetBrains Mono", monospace; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.casefile-tabs button:hover { border-color: #59625a; color: #fff; }
+.casefile-tabs button:focus-visible, .casefile-reader-actions button:focus-visible, .casefile-reader-foot button:focus-visible, .casefile-register-top:focus-visible { outline: 2px solid var(--case-yellow); outline-offset: 2px; }
+.casefile-tabs button.is-active { border-color: rgba(253,225,0,.45); border-left-color: var(--case-yellow); background: linear-gradient(90deg, rgba(253,225,0,.14), rgba(253,225,0,.03)); color: #fff; }
+.casefile-tabs button.is-active b { color: var(--case-yellow); }
+
+.casefile-register-foot { display: grid; gap: 9px; margin-top: auto; padding-top: 12px; border-top: 1px solid #2d3235; }
+.casefile-register-progress { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 8px; color: #9a9fa5; font: 500 8px/1.4 "JetBrains Mono", monospace; letter-spacing: .07em; text-transform: uppercase; }
+.casefile-register-progress b { color: var(--case-yellow); font-weight: 500; }
+.casefile-register-progress i { grid-column: 1 / -1; display: block; height: 3px; overflow: hidden; background: #24282b; }
+.casefile-register-progress em { display: block; height: 100%; background: linear-gradient(90deg, var(--case-yellow), #FF2E4D); transition: width 180ms cubic-bezier(.23,1,.32,1); }
+.casefile-turn-hint { margin: 0; color: #6f757b; font: 500 8px/1.4 "JetBrains Mono", monospace; letter-spacing: .04em; }
+.casefile-register-top { width: fit-content; padding: 0; border: 0; background: transparent; color: #a0a4a9; font: 500 8px/1.4 "JetBrains Mono", monospace; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+.casefile-register-top:hover { color: var(--case-yellow); }
+.casefile-register-foot .casefile-toc-back { padding-top: 0; border-top: 0; font-size: 8px; }
+
+.casefile-reader { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: radial-gradient(ellipse at 78% 0%, rgba(253,225,0,.055), transparent 30rem), #090a0c; }
+.casefile-reader-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 11px clamp(18px,3vw,38px); border-bottom: 1px solid #292d31; background: rgba(10,12,14,.84); }
+.casefile-reader-folio { display: grid; gap: 4px; min-width: 0; }
+.casefile-reader-folio span { color: var(--case-yellow); font: 500 8px/1.2 "JetBrains Mono", monospace; letter-spacing: .13em; text-transform: uppercase; }
+.casefile-reader-folio strong { overflow: hidden; color: #8e959b; font: 500 8px/1.35 "JetBrains Mono", monospace; letter-spacing: .05em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+.casefile-reader-actions { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.casefile-reader-sheet-title { max-width: min(38vw, 480px); margin-right: 8px; overflow: hidden; color: #c8ccd0; font: 500 10px/1.3 "Space Grotesk", sans-serif; text-overflow: ellipsis; white-space: nowrap; }
+.casefile-reader-actions button { display: grid; flex: none; width: 36px; height: 36px; padding: 0; place-items: center; border: 1px solid #383d42; background: #121518; color: #e7e9ec; cursor: pointer; transition: border-color 140ms ease, background 140ms ease, color 140ms ease; }
+.casefile-reader-actions button:hover:not(:disabled) { border-color: var(--case-yellow); background: rgba(253,225,0,.08); color: var(--case-yellow); }
+.casefile-reader-actions button:disabled { opacity: .28; cursor: not-allowed; }
+
+.casefile-sheet-scroll { flex: 1; min-height: 0; padding: clamp(14px,1.8vw,22px) clamp(14px,3.2vw,42px) 18px; overflow-y: auto; scrollbar-color: #726914 #101214; scrollbar-width: thin; }
+.casefile-sheet { width: min(100%, 1040px); margin: 0 auto; padding: clamp(16px,2.1vw,26px) clamp(18px,2.8vw,42px); border: 1px solid #2f3438; border-top: 2px solid var(--case-yellow); background: linear-gradient(145deg, rgba(20,22,25,.98), rgba(10,11,13,.98)); box-shadow: 0 24px 80px rgba(0,0,0,.35); animation: sheet-enter 260ms cubic-bezier(.23,1,.32,1) both; }
+@keyframes sheet-enter { from { opacity: 0; transform: translateY(10px) scale(.995); } to { opacity: 1; transform: none; } }
+
+.casefile-sheet .casefile-document { width: 100%; max-width: none; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.casefile-sheet .casefile-document h2 { margin-top: 0; }
+.casefile-sheet .casefile-document h2:first-child, .casefile-sheet .casefile-document h3:first-child { margin-top: 0; }
+.casefile-sheet .casefile-document h3 { margin-top: 22px; }
+.casefile-sheet .casefile-document h4 { margin: 22px 0 12px; padding-left: 11px; border-left: 2px solid var(--case-yellow); color: #e6e8eb; font: 600 clamp(14px,1.5vw,18px)/1.25 "Space Grotesk", sans-serif; }
+.casefile-sheet .casefile-document > :first-child { margin-top: 0; }
+.casefile-sheet .casefile-document table { margin-top: 10px; margin-bottom: 18px; }
+.casefile-sheet .casefile-document p:last-child, .casefile-sheet .casefile-document ul:last-child, .casefile-sheet .casefile-document ol:last-child, .casefile-sheet .casefile-document table:last-child { margin-bottom: 0; }
+.casefile-sheet .casefile-document h2, .casefile-sheet .casefile-document h3, .casefile-sheet .casefile-document h4 { scroll-margin-top: 12px; }
+
+.casefile-sheet-coverhead { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #343a3f; }
+.casefile-sheet-coverhead > span { display: block; margin-bottom: 11px; color: var(--case-yellow); font: 500 9px/1.4 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+.casefile-sheet-coverhead h2 { margin: 0 0 14px; color: #f0f1f3; font: 400 clamp(32px,4vw,56px)/.98 "Anton", sans-serif; letter-spacing: .01em; text-transform: uppercase; }
+.casefile-sheet-coverhead p { display: grid; gap: 5px; margin: 0; color: #b9bdc2; font: 500 10px/1.55 "JetBrains Mono", monospace; }
+.casefile-sheet-coverhead p span { color: var(--case-yellow); font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
+.casefile-sheet .casefile-timeline { margin-bottom: 20px; }
+.casefile-sheet .casefile-purple-loop { margin: 0; }
+.casefile-sheet .casefile-evidence { margin-top: 0; padding-top: 0; border-top: 0; }
+.casefile-sheet .casefile-evidence h2 { margin-top: 0; }
+.casefile-sheet .casefile-evidence-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+
+.casefile-reader-foot { flex: none; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: stretch; gap: 12px; padding: 9px clamp(18px,3vw,38px); border-top: 1px solid #292d31; background: rgba(10,12,14,.93); }
+.casefile-reader-foot .casefile-pager-link { display: grid; gap: 5px; min-width: 0; padding: 8px 12px; border: 1px solid #34383d; background: rgba(9,10,12,.7); color: #c6c9cd; font: inherit; text-align: left; cursor: pointer; transform: none; transition: border-color 140ms ease, background 140ms ease; }
+.casefile-reader-foot .casefile-pager-link:hover:not(:disabled) { border-color: var(--case-yellow); background: rgba(253,225,0,.06); transform: none; }
+.casefile-reader-foot .casefile-pager-link:disabled { opacity: .3; cursor: not-allowed; }
+.casefile-reader-foot .casefile-pager-link span { display: inline-flex; align-items: center; gap: 6px; color: var(--case-yellow); font: 500 8px/1.3 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
+.casefile-reader-foot .casefile-pager-link strong { overflow: hidden; color: #eef0f2; font: 500 11px/1.4 "Space Grotesk", sans-serif; text-overflow: ellipsis; white-space: nowrap; }
+.casefile-reader-foot .casefile-pager-link.is-next { text-align: right; }
+.casefile-reader-foot .casefile-pager-link.is-next span { justify-content: flex-end; }
+.casefile-folio-dots { display: flex; align-items: center; gap: 4px; padding: 0 4px; }
+.casefile-folio-dots i { width: 5px; height: 5px; border: 1px solid #596168; border-radius: 50%; }
+.casefile-folio-dots i.is-active { border-color: var(--case-yellow); background: var(--case-yellow); box-shadow: 0 0 8px rgba(253,225,0,.7); }
+
+@media (max-width: 900px) {
+  .casefile-workspace { grid-template-columns: 1fr; grid-template-rows: auto minmax(0,1fr); }
+  .casefile-register { display: block; padding: 0; overflow: visible; border-right: 0; border-bottom: 1px solid #2d3235; }
+  .casefile-cover, .casefile-register-foot { display: none; }
+  .casefile-tabs { flex-direction: row; align-items: center; gap: 9px; padding: 8px 12px; overflow-x: auto; scrollbar-width: none; }
+  .casefile-tabs::-webkit-scrollbar { display: none; }
+  .casefile-tabs .casefile-toc-label { flex: none; margin: 0; font-size: 8px; }
+  .casefile-tabs .casefile-toc-list { display: flex; gap: 6px; width: max-content; }
+  .casefile-tabs button { gap: 7px; width: auto; padding: 7px 9px; border-left-width: 1px; }
+  .casefile-tabs button span { max-width: 150px; font-size: 10px; }
+  .casefile-tabs button b { display: none; }
+  .casefile-reader-head { padding: 8px 14px; }
+  .casefile-reader-sheet-title { display: none; }
+  .casefile-sheet-scroll { padding: 12px 10px 18px; }
+  .casefile-sheet { padding: 18px 14px 20px; }
+  .casefile-reader-foot { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; padding: 8px 10px; }
+  .casefile-folio-dots { display: none; }
+  .casefile-reader-foot .casefile-pager-link { padding: 7px 9px; }
+  .casefile-reader-foot .casefile-pager-link strong { font-size: 10px; }
+  .casefile-sheet .casefile-evidence-grid { grid-template-columns: 1fr; gap: 10px; }
+  .casefile-sheet .casefile-evidence-preview { height: 78px; padding: 8px 10px; }
+  .casefile-sheet .casefile-evidence-preview code { font-size: 8px; line-height: 1.45; }
+  .casefile-sheet .casefile-evidence-body { padding: 9px 11px 10px; }
+  .casefile-sheet .casefile-evidence-body p { margin-bottom: 5px; font-size: 11px; line-height: 1.45; }
+  .casefile-sheet-evidence .casefile-evidence-card:nth-child(odd), .casefile-sheet-evidence .casefile-evidence-card:nth-child(even) { transform: none; }
+}
+@media (max-width: 600px) {
+  .casefile-page .casefile-topbar { min-height: 60px; }
+  .casefile-sheet .casefile-document h2 { font-size: clamp(22px,7vw,30px); }
+  .casefile-sheet .casefile-document p, .casefile-sheet .casefile-document li { font-size: 12px; line-height: 1.6; }
+  .casefile-sheet .casefile-document table { margin-bottom: 12px; }
+  .casefile-sheet-coverhead h2 { font-size: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .casefile-sheet { animation: none; }
+  .casefile-progress i, .casefile-register-progress em { transition: none; }
+}
+
+@media (max-height: 800px) and (min-width: 901px) {
+  .casefile-sheet-scroll { padding-top: 10px; padding-bottom: 12px; }
+  .casefile-sheet { padding-top: 15px; padding-bottom: 15px; }
+  .casefile-sheet .casefile-document p, .casefile-sheet .casefile-document li { font-size: 12.5px; line-height: 1.62; }
+  .casefile-sheet .casefile-document th, .casefile-sheet .casefile-document td { padding: 8px 9px; }
+  .casefile-reader-head { padding-top: 7px; padding-bottom: 7px; }
+  .casefile-reader-foot { padding-top: 6px; padding-bottom: 6px; }
+}
+
+/* Mobile topbar + pager refinements */
+.casefile-return-short { display: none; }
+.casefile-brand span { min-width: 0; }
+.casefile-brand b, .casefile-brand em { white-space: nowrap; }
+@media (max-width: 600px) {
+  .casefile-page .casefile-topbar { gap: 10px; padding: 8px 12px; }
+  .casefile-page .casefile-brand { gap: 8px; min-width: 0; }
+  .casefile-page .casefile-brand em { display: none; }
+  .casefile-page .casefile-topbar-actions { gap: 7px; }
+  .casefile-page .casefile-repository { display: none; }
+  .casefile-return-long { display: none; }
+  .casefile-return-short { display: inline; }
+  .casefile-page .casefile-return { font-size: 8px; white-space: nowrap; }
+  .casefile-page .casefile-tabs { padding: 7px 10px; }
+  .casefile-page .casefile-reader-head { padding: 7px 12px; gap: 10px; }
+  .casefile-page .casefile-reader-foot { padding: 7px 9px; }
+  .casefile-page .casefile-pager-link span { font-size: 7px; letter-spacing: .06em; }
+  .casefile-page .casefile-pager-link strong { font-size: 9px; }
+}
+@media (min-width: 601px) {
+  .casefile-return-short { display: none; }
+}
+
+/* Compact evidence register: six artefacts per binder sheet on desktop */
+.casefile-sheet .casefile-evidence-note { margin-bottom: 10px; font-size: 11px; line-height: 1.55; }
+.casefile-sheet .casefile-evidence-grid { margin-top: 12px; gap: 12px; }
+.casefile-sheet .casefile-evidence-preview { height: 98px; padding: 8px 11px; }
+.casefile-sheet .casefile-evidence-preview code { font-size: 8px; line-height: 1.5; }
+.casefile-sheet .casefile-evidence-placeholder { min-height: 98px; gap: 4px; padding: 9px 11px; }
+.casefile-sheet .casefile-evidence-placeholder strong { font-size: 7.5px; line-height: 1.4; }
+.casefile-sheet .casefile-evidence-placeholder span { font-size: 10px; line-height: 1.4; }
+.casefile-sheet .casefile-evidence-body { padding: 9px 11px 9px; }
+.casefile-sheet .casefile-evidence-body p { margin-bottom: 5px; font-size: 10.5px; line-height: 1.45; }
+.casefile-sheet .casefile-evidence-id { font-size: 8px; }
+.casefile-sheet .casefile-evidence-path { font-size: 8px; line-height: 1.4; }
+@media (max-width: 900px) {
+  .casefile-sheet .casefile-evidence-preview { height: 82px; }
+  .casefile-sheet .casefile-evidence-placeholder { min-height: 82px; }
+  .casefile-sheet .casefile-evidence-body p { font-size: 11px; line-height: 1.45; }
+  .casefile-sheet .casefile-evidence-body { padding: 9px 11px 10px; }
 }
